@@ -1,0 +1,223 @@
+{
+  "production_stopped": true,
+  "production_stopped_utc": "2026-12-07T12:50:43Z",
+  "profiles": {
+    "qwen4": {
+      "gate": {
+        "profile": "qwen4",
+        "endpoint": "http://127.0.0.1:18797/v1",
+        "model": "qwen4-iq4xs-poly",
+        "model_listed": true,
+        "context": 65536,
+        "slots": 1,
+        "smoke": {
+          "http_status": 200,
+          "seconds": 6.09,
+          "finish_reason": "stop",
+          "reasoning_content_chars": 3176,
+          "usage": {
+            "prompt_tokens": 89,
+            "completion_tokens": 983,
+            "total_tokens": 1072,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "reasoning_tokens": null,
+          "answer_excerpt": "**The binding constraint is peak-hour track capacity in train-paths, set by the minimum safe headway (signaling block/interlocking separation), not the raw train count.** Check it by taking the busiest hour's train count, dividing by the nu"
+        },
+        "high_reasoning_applied": true,
+        "vram_used": 21975752704,
+        "checked_utc": "2026-12-07T12:50:59Z"
+      },
+      "a": {
+        "destination": "dot/round2/runs/qwen4/star-v2a",
+        "return_code": 0,
+        "seconds": 272.5,
+        "complete": true
+      }
+    },
+    "unsloth_iq4xs": {
+      "gate": {
+        "profile": "unsloth_iq4xs",
+        "endpoint": "http://127.0.0.1:18715/v1",
+        "model": "qwen4-35b-a3b-unsloth-ud-iq4-xs",
+        "model_listed": true,
+        "context": 65536,
+        "slots": 1,
+        "smoke": {
+          "http_status": 200,
+          "seconds": 8.4,
+          "finish_reason": "stop",
+          "reasoning_content_chars": 2554,
+          "usage": {
+            "completion_tokens": 799,
+            "prompt_tokens": 89,
+            "total_tokens": 888,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "reasoning_tokens": null,
+          "answer_excerpt": "The constraint that settles it is **per-track occupancy on the most heavily loaded track**, not the aggregate 41 \u00d7 960 = 39,360 track-minutes \u2014 capacity is not fungible across paths that don't share a corridor or platform face. Check it by,"
+        },
+        "high_reasoning_applied": true,
+        "vram_used": 23831191552,
+        "checked_utc": "2026-12-07T12:56:04Z"
+      },
+      "a": {
+        "destination": "dot/round2/runs/unsloth_iq4xs/star-v2a",
+        "return_code": 0,
+        "seconds": 452.3,
+        "complete": true
+      }
+    },
+    "unsloth_iq3xxs": {
+      "gate": {
+        "profile": "unsloth_iq3xxs",
+        "endpoint": "http://127.0.0.1:18715/v1",
+        "model": "qwen4-35b-a3b-unsloth-ud-iq3_xxs",
+        "model_listed": true,
+        "context": 65536,
+        "slots": 1,
+        "smoke": {
+          "http_status": 200,
+          "seconds": 16.84,
+          "finish_reason": "stop",
+          "reasoning_content_chars": 3043,
+          "usage": {
+            "completion_tokens": 919,
+            "prompt_tokens": 89,
+            "total_tokens": 1008,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "reasoning_tokens": null,
+          "answer_excerpt": "**The binding constraint is peak-hour path capacity on the single busiest track/section (including its platform and junction interfaces), not the 41-track aggregate.** Aggregate capacity is never the issue here: 3,000 trains over 960 minute"
+        },
+        "high_reasoning_applied": true,
+        "vram_used": 12970070016,
+        "checked_utc": "2026-12-07T13:04:32Z"
+      },
+      "a": {
+        "destination": "dot/round2/runs/unsloth_iq3xxs/star-v2a",
+        "return_code": 0,
+        "seconds": 943.6,
+        "complete": true
+      }
+    },
+    "unsloth_q4kxl": {
+      "gate": {
+        "profile": "unsloth_q4kxl",
+        "endpoint": "http://127.0.0.1:18715/v1",
+        "model": "qwen4-35b-a3b-unsloth-ud-q4_k_xl",
+        "model_listed": true,
+        "context": 65536,
+        "slots": 1,
+        "smoke": {
+          "http_status": 200,
+          "seconds": 24.28,
+          "finish_reason": "stop",
+          "reasoning_content_chars": 8100,
+          "usage": {
+            "completion_tokens": 1964,
+            "prompt_tokens": 89,
+            "total_tokens": 2053,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "reasoning_tokens": null,
+          "answer_excerpt": "The single constraint is bottleneck track capacity: the busiest track/block must accept all assigned train paths without violating minimum separation/occupancy. Check it by converting train paths into occupancy intervals per track segment a"
+        },
+        "high_reasoning_applied": true,
+        "vram_used": 24562520064,
+        "checked_utc": "2026-12-07T13:21:00Z"
+      },
+      "a": {
+        "destination": "dot/round2/runs/unsloth_q4kxl/star-v2a",
+        "return_code": 0,
+        "seconds": 647.8,
+        "complete": true
+      }
+    },
+    "unsloth_q5kxl": {
+      "gate": {
+        "profile": "unsloth_q5kxl",
+        "endpoint": "http://127.0.0.1:18715/v1",
+        "model": "qwen4-35b-a3b-unsloth-ud-q5_k_xl",
+        "model_listed": true,
+        "context": 65536,
+        "slots": 1,
+        "smoke": {
+          "http_status": 200,
+          "seconds": 9.65,
+          "finish_reason": "stop",
+          "reasoning_content_chars": 1471,
+          "usage": {
+            "completion_tokens": 553,
+            "prompt_tokens": 89,
+            "total_tokens": 642,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "reasoning_tokens": null,
+          "answer_excerpt": "**The binding constraint is the peak-hour capacity of the single most heavily loaded track (or its throat/platform), not the 41-track aggregate** \u2014 spare capacity on one track cannot substitute for a bottleneck elsewhere. Check it by routin"
+        },
+        "high_reasoning_applied": true,
+        "vram_used": 23994019840,
+        "checked_utc": "2026-12-07T13:32:59Z"
+      },
+      "a": {
+        "destination": "dot/round2/runs/unsloth_q5kxl/star-v2a",
+        "return_code": 0,
+        "seconds": 805.2,
+        "complete": true
+      }
+    },
+    "unsloth_q6kxl": {
+      "gate": {
+        "profile": "unsloth_q6kxl",
+        "endpoint": "http://127.0.0.1:18715/v1",
+        "model": "qwen4-35b-a3b-unsloth-ud-q6_k_xl",
+        "model_listed": true,
+        "context": 65536,
+        "slots": 1,
+        "smoke": {
+          "http_status": 200,
+          "seconds": 15.3,
+          "finish_reason": "stop",
+          "reasoning_content_chars": 2660,
+          "usage": {
+            "completion_tokens": 831,
+            "prompt_tokens": 89,
+            "total_tokens": 920,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "reasoning_tokens": null,
+          "answer_excerpt": "**The binding constraint is the train-path capacity of the single busiest bottleneck \u2014 a platform face, throat, or single-line section \u2014 during the peak hour, not the 41-track total.** Check it by taking peak-hour demand (daily total \u00d7 a pe"
+        },
+        "high_reasoning_applied": true,
+        "vram_used": 23596261376,
+        "checked_utc": "2026-12-07T13:47:53Z"
+      },
+      "a": {
+        "destination": "dot/round2/runs/unsloth_q6kxl/star-v2a",
+        "return_code": 0,
+        "seconds": 607.9,
+        "complete": true
+      },
+      "b": {
+        "destination": "dot/round2/runs/unsloth_q6kxl/star-v2b",
+        "complete": true,
+        "reused": true
+      }
+    }
+  },
+  "production_restored": true,
+  "production_restored_utc": "2026-12-07T13:58:49Z"
+}

@@ -27,7 +27,11 @@ We would rather publish the weaknesses than have someone else find them.
 ## Deployment comparisons
 
 - The seven profiles are not a controlled quantization study. Strata, PolyStrata and llama.cpp HIP are different engines; IQ3_XXS also differs in KV type, MTP, expert placement and load mode. Scores are deployment results on one GPU, not a ranking of quantizations in general.
-- Qwen4 and Qwen3.8 differ ~23× in latency and ~12× in reasoning text at the same requested effort. That is reported as an observed behaviour of these deployments, not as an intrinsic model property.
+- Each product cell is 28 scored items. A difference of five or fewer passes is inside sampling noise; only larger gaps (for example IQ4_XS 8→16 after the interface fix) should be read as effects.
+- **The star product as originally built had an interface defect, not a data defect.** A single arrival-only `on_time` column with no departure counterpart, `HHMM` strings with no format hint, and generic `carrier_code`/`network_code` names caused direction and time-window errors. The rebuild (`experiments/star_v2`) keeps the star structure and fixes only the interface: 71→86 of 196. The original 71 remains the published as-run number; the 86 is a separate follow-up and is labelled as such.
+- The first rebuild attempt had a column-rename bug (`marketing_flight_number`→`flight_number`, taxi/divert columns suffixed `_minutes`) that caused binder failures on Q17/Q19/Q24. Those batches are preserved as `star-v2a-prefix*` and excluded from every number; the rebuild was re-gated on parity and on those three questions before rerunning.
+- The denormalised wide-table variant (B) scored 32/56 on the two profiles where it ran, against A 28/56 on the same profiles. The difference is within noise, so neither structure is declared better.
+- Qwen4 and Qwen3.8 differ ~23× in latency and ~12× in reasoning text at the same requested effort. That is an observed behaviour of these deployments, not an intrinsic model property.
 - One GPU, one data set, 24 questions. Nothing here is a general leaderboard.
 
 ## Reporting

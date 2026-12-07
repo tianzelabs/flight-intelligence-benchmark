@@ -23,7 +23,9 @@ Four products, identical data, identical questions:
 
 Telling the model what a column *means* changed nothing. Telling it that on-time rate is `sum(on_time) / sum(platform operations)`, not the average of monthly rates, helped every model.
 
-And the physical star schema did not add accuracy on top of the semantics. It scored below “raw + MetricFlow” on all seven deployments. Modelling your tables is not the same as modelling the question.
+And the physical star schema did not add accuracy on top of the semantics. As first built it scored below “raw + MetricFlow” on all seven deployments — but that was our interface, not the star. When we rebuilt it with explicit arrival/departure flags, TIME clocks and unambiguous carrier/network names, it moved from 71/196 to 86/196, essentially level with the semantic-only product (85/196).
+
+The lesson is not “star schemas don’t work”. It is that a data model without unambiguous names and units is itself a source of wrong answers — and the model will happily use `on_time` for departures if nothing tells it not to.
 
 ## 3. The intelligence product can be small, disposable, and separate from the warehouse
 

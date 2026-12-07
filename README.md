@@ -18,6 +18,8 @@ The question behind it: when a model has to answer a real business question, how
 | Unsloth Q5_K_XL | UD-Q5_K_XL | 38/112 | 44/112 | 20 s |
 | Qwen4 PolyStrata | UD-IQ4_XS | 37/112 | 40/112 | 7 s |
 
+\* As first built. A follow-up with the same star structure but an unambiguous interface scored 86/196 — see below and [the experiment](dot/round2/experiments/star_v2/RESULT.md).
+
 “Guard-corrected” re-executes only the attempts the frozen SQL allowlist rejected for harmless read-only functions (`EXISTS`, `REGEXP_EXTRACT`, `LPAD`, …); everything else is identical.
 
 **What moved the score more: the product, not the model.**
@@ -27,12 +29,12 @@ The question behind it: when a model has to answer a real business question, how
 | Raw detail only | tables, column names, types | 87/196 (44%) |
 | Raw + full column dictionary | + 228 official field descriptions | 77/196 (39%) |
 | Raw + MetricFlow semantics | + 16 metric formulas, no star schema | **94/196 (48%)** |
-| Star schema + MetricFlow | pre-joined star, materialized `on_time`, metric catalog | 77/196 (39%) |
+| Star schema + MetricFlow | pre-joined star, materialized `on_time`, metric catalog | 77/196 (39%)* |
 
 Two findings worth arguing about:
 
 1. **A column dictionary changed nothing; metric definitions did.** Telling the model what a column *means* did not help. Telling it the denominator and aggregation — `on_time_rate = sum(on_time) / sum(1)` — helped every model.
-2. **The physical star schema did not add accuracy on top of the semantics.** It was below “raw + MetricFlow” for all seven deployments. Modelling the tables is not the same as modelling the question.
+2. **The physical star schema did not add accuracy on top of the semantics.** As built, it was below “raw + MetricFlow” for all seven deployments. That turned out to be an interface problem, not a structural one: a follow-up rebuilt the star with explicit `arr_on_time`/`dep_on_time`, `TIME` clocks, block labels and unambiguous carrier/network names, and it moved from **71/196 to 86/196** (raw + MetricFlow: 85/196), with the gain concentrated in the direction/time questions (Q23 0→7, Q07 1→6). Modelling the tables is still not the same as modelling the question — but a star is not inherently worse, it was under-specified. See [the interface experiment](dot/round2/experiments/star_v2/RESULT.md).
 
 Also: Qwen4 was ~23× faster than Qwen3.8 but 20 items worse; it produced roughly one-twelfth as much reasoning text at the same requested `reasoning_effort: high`, and that was not truncation (all completions ended normally). On multi-step definitional questions, “parity” did not reproduce.
 
