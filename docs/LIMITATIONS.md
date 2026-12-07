@@ -34,6 +34,11 @@ We would rather publish the weaknesses than have someone else find them.
 - Qwen4 and Qwen3.8 differ ~23× in latency and ~12× in reasoning text at the same requested effort. That is an observed behaviour of these deployments, not an intrinsic model property.
 - One GPU, one data set, 24 questions. Nothing here is a general leaderboard.
 
+## Engine
+
+- The five Qwen4 tiers were also run on Strata/PolyStrata to separate engine from model. The build used was the installed PolyStrata (`sha 472e96d`, q4-lite 0.1.75.1, gfx1100); the named `strata-poly` 0.1.66 would not load Qwen4. Accuracy did not change significantly with the engine (paired McNemar p 0.10–1.00); latency fell 1.6–3×. Engine results are reported in `evidence/strata/` and are not merged into the primary matrix.
+- Strata's own Qwen4 quality check lists the RX 7900 XT as passing 12 of 36 prompts. Our card is a 7900 XTX on the same architecture and is not on their validated list, so accuracy results here carry that caveat.
+
 ## Reporting
 
 - All reported scores are as-run under the frozen protocol, with the two sensitivity passes (guard correction and grading hardening) published beside them. The hardened pass flipped three fail→pass cases (categorical case and one ordering rule) and no pass→fail.

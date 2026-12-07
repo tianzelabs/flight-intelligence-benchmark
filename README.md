@@ -38,6 +38,20 @@ Two findings worth arguing about:
 
 Also: Qwen4 was ~23× faster than Qwen3.8 but 20 items worse; it produced roughly one-twelfth as much reasoning text at the same requested `reasoning_effort: high`, and that was not truncation (all completions ended normally). On multi-step definitional questions, “parity” did not reproduce.
 
+### Same tiers, different engine
+
+Five Qwen4 tiers were rerun on Strata/PolyStrata (same prompts, same 112 attempts per tier, 65k context, experts auto-placed on the CPU):
+
+| Tier | Strata | llama.cpp | Strata median / p95 | llama.cpp median / p95 |
+|---|---:|---:|---:|---:|
+| Q5_K_XL | 39 | 38 | 11.0 / 28.7 s | 19.7 / 61.0 s |
+| Q6_K_XL | 39 | 48 | 12.3 / 34.5 s | 22.9 / 63.8 s |
+| Q4_K_XL | 47 | 42 | 11.1 / 33.8 s | 15.3 / 56.3 s |
+| IQ3_XXS | 42 | 46 | 7.9 / 23.1 s | 24.3 / 73.6 s |
+| IQ4_XS | 46 | 41 | 7.1 / 19.5 s | 12.3 / 29.0 s |
+
+Accuracy does not change with the engine: no tier differs significantly (paired McNemar p from 0.10 to 1.00; the Q6 gap of 9 passes is p=0.095). What changes is speed — every tier is 1.6–3× faster on Strata, and the tail latency roughly halves. Full evidence: [STRATA-MATRIX.md](dot/round2/evidence/strata/STRATA-MATRIX.md).
+
 ## The four products
 
 All four read the same 24 months of BTS On-Time Performance data (13,926,960 operating rows; 14,825,707 marketing rows; 2023-01 to 2024-12) through DuckDB, call a local Qwen endpoint from SQL (`ai_provider_call`), and execute the returned SQL behind a read-only guard.

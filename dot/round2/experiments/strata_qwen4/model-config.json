@@ -1,0 +1,57 @@
+{
+ "strata_q5kxl": {
+  "base_url": "http://127.0.0.1:18797/v1",
+  "model": "qwen4-q5kxl-strata",
+  "parameters": {
+   "temperature": 0.0,
+   "top_p": 1.0,
+   "max_tokens": 16384,
+   "reasoning_effort": "high"
+  },
+  "api_key_env": "DOT_QWEN4_API_KEY"
+ },
+ "strata_q6kxl": {
+  "base_url": "http://127.0.0.1:18798/v1",
+  "model": "qwen4-q6kxl-strata",
+  "parameters": {
+   "temperature": 0.0,
+   "top_p": 1.0,
+   "max_tokens": 16384,
+   "reasoning_effort": "high"
+  },
+  "api_key_env": "DOT_QWEN4_API_KEY"
+ },
+ "strata_q4kxl": {
+  "base_url": "http://127.0.0.1:18799/v1",
+  "model": "qwen4-q4kxl-strata",
+  "parameters": {
+   "temperature": 0.0,
+   "top_p": 1.0,
+   "max_tokens": 16384,
+   "reasoning_effort": "high"
+  },
+  "api_key_env": "DOT_QWEN4_API_KEY"
+ },
+ "strata_iq3xxs": {
+  "base_url": "http://127.0.0.1:18800/v1",
+  "model": "qwen4-iq3xxs-strata",
+  "parameters": {
+   "temperature": 0.0,
+   "top_p": 1.0,
+   "max_tokens": 16384,
+   "reasoning_effort": "high"
+  },
+  "api_key_env": "DOT_QWEN4_API_KEY"
+ },
+ "strata_iq4xs": {
+  "base_url": "http://127.0.0.1:18801/v1",
+  "model": "qwen4-iq4xs-strata",
+  "parameters": {
+   "temperature": 0.0,
+   "top_p": 1.0,
+   "max_tokens": 16384,
+   "reasoning_effort": "high"
+  },
+  "api_key_env": "DOT_QWEN4_API_KEY"
+ }
+}
