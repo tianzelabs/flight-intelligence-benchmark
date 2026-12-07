@@ -40,7 +40,7 @@ Also: Qwen4 was ~23× faster than Qwen3.8 but 20 items worse; it produced roughl
 
 ### Same tiers, different engine
 
-Five Qwen4 tiers were rerun on Strata/PolyStrata (same prompts, same 112 attempts per tier, 65k context, experts auto-placed on the CPU):
+Five Qwen4 tiers were rerun on PolyStrata (generic GGUF build, same prompts, 112 attempts per tier, 65k context, experts auto-placed on the CPU):
 
 | Tier | Strata | llama.cpp | Strata median / p95 | llama.cpp median / p95 |
 |---|---:|---:|---:|---:|

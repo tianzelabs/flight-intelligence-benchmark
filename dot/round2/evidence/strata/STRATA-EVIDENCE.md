@@ -40,6 +40,14 @@ Strata's best tier is Q4_K_XL (47/112); llama.cpp's best is Q6_K_XL (48/112). Ev
 - IQ3_XXS: `Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf` `5dd9d1b30830d9573649aa1d2d2e5a6533e2f6c8eba27bd6e042c6a2adb50ecb`; `Qwen4-35B-A3B-UD-IQ3_XXS-00002-of-00002.gguf` `419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4`
 - IQ4_XS: `Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf` `513d029c8c267ee07c9d6742dd9958629bb73d4046604524ce3a6734b813120c`; `Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf` `419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4`
 
+### Engine version context (coordinator message, 2026-12-07)
+
+- The dedicated Qwen4 component is `/home/user/.local/share/poly-eval/strata-components/shapes/q4_lite/engine/0.1.75.1-linux-x86_64-hip-rx7900`: BUILD.json `version 0.1.75.1`, source `f-amd-vision ecd2427a19c2`, variant `rx7900`, gfx1100/gfx1101/gfx1102, hipBLASLt 100200; `strata --version` prints `strata 0.1.75.1`. Recorded verbatim in `q4lite-0.1.75.1-build.txt`.
+- That component is pack-based: `strata generate --pack DIR --tokens ...` (the installed preset passes `--pack`, `--native`, `--ple-gguf`), and it has no generic `--model FILE.gguf` server path. The only Qwen4 pack installed is `strata-data/packs/qwen4-35b-a3b-ud-iq3_xxs`; there is no pack for UD-Q5_K_XL, UD-Q6_K_XL, UD-Q4_K_XL or the IQ4_XS file. The five GGUF tiers therefore ran on the generic PolyStrata engine from the `src/terminal` tree (product 0.2.20 source, binary sha `472e96d...`), which is the PolyStrata build that served the published qwen4 row - not on any engine under `~/.local/share/strata/components`.
+- The 0.1.66 binary named in the task (`poly-eval/engine/strata-poly`) is older than both and did not reach READY on Qwen4; its failure is recorded above.
+- No `strata update` was run at any point; production was restored from its captured argv/env, not updated.
+- Public caveat from Strata's own Qwen4 check: the RX 7900 XT passed 12 of 36 prompts. The accuracy numbers here are therefore card- and deployment-specific and should be read with that context, not as a general Qwen4 ranking.
+
 ## Feasibility gate (UD-Q5_K_XL)
 
 - `/v1/models` lists `qwen4-q5kxl-strata`; one real high-reasoning completion returned HTTP 200 in 9.8 s, 943 completion tokens, 2762 reasoning characters.

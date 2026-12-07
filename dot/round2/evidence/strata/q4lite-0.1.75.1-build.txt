@@ -1,0 +1,21 @@
+{
+ "version": "0.1.75.1",
+ "source": "f-amd-vision ecd2427a19c2",
+ "variant": "rx7900",
+ "archs": [
+  "gfx1100",
+  "gfx1101",
+  "gfx1102"
+ ],
+ "portable": true,
+ "vision": "gpu",
+ "vision_cpu": "strata-vision",
+ "vision_gpu": "strata-vision-hip",
+ "vision_archs": [
+  "gfx1100",
+  "gfx1101",
+  "gfx1102"
+ ],
+ "hipblaslt_version": 100200
+}
+strata 0.1.75.1

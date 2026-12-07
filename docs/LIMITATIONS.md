@@ -36,7 +36,7 @@ We would rather publish the weaknesses than have someone else find them.
 
 ## Engine
 
-- The five Qwen4 tiers were also run on Strata/PolyStrata to separate engine from model. The build used was the installed PolyStrata (`sha 472e96d`, q4-lite 0.1.75.1, gfx1100); the named `strata-poly` 0.1.66 would not load Qwen4. Accuracy did not change significantly with the engine (paired McNemar p 0.10–1.00); latency fell 1.6–3×. Engine results are reported in `evidence/strata/` and are not merged into the primary matrix.
+- The five Qwen4 tiers were also run on PolyStrata to separate engine from model. The build used is the generic GGUF PolyStrata from the 0.2.20 source tree (`sha 472e96d`), the same build behind the published qwen4 row; the named `strata-poly` 0.1.66 would not load Qwen4. The pack-based q4-lite 0.1.75.1 component on the machine is not usable for these tiers: it needs prepared packs and only an IQ3_XXS pack is installed. Accuracy did not change significantly with the engine (paired McNemar p 0.10–1.00); latency fell 1.6–3×. Engine results are reported in `evidence/strata/` and are not merged into the primary matrix.
 - Strata's own Qwen4 quality check lists the RX 7900 XT as passing 12 of 36 prompts. Our card is a 7900 XTX on the same architecture and is not on their validated list, so accuracy results here carry that caveat.
 
 ## Reporting
