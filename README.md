@@ -4,6 +4,8 @@ A blind benchmark of **seven local Qwen deployments** against **four DuckDB data
 
 The question behind it: when a model has to answer a real business question, how much of the outcome comes from the **model**, and how much from the **semantics you hand it**?
 
+> **Status note (2026-12-08).** The matrix below is a **one-shot** benchmark: one model call, one SELECT per question. That measures single-shot SQL generation, not the workspace product this project is about. A newer evaluation lets the model query repeatedly in a DuckDB workspace, build temporary intermediate state, read errors and iterate before submitting the final answer. Interactive results will be reported separately, and the one-shot numbers stay here as a baseline.
+
 ## Headline results
 
 784 attempts, one question at a time, temperature 0, high reasoning, identical frozen prompts.
