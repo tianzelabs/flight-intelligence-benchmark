@@ -1,0 +1,619 @@
+{
+  "tier": "strata_balanced",
+  "products": {
+    "star_v3": {
+      "attempts": 28,
+      "passes": 8,
+      "accuracy": 0.2857,
+      "per_item": {
+        "Q01": false,
+        "Q02": false,
+        "Q03": false,
+        "Q04F": false,
+        "Q04": false,
+        "Q05": true,
+        "Q06": false,
+        "Q07F": false,
+        "Q07": false,
+        "Q08": false,
+        "Q09": false,
+        "Q10": false,
+        "Q11": false,
+        "Q12": false,
+        "Q13": true,
+        "Q14": false,
+        "Q15": true,
+        "Q16": false,
+        "Q17": true,
+        "Q18F": true,
+        "Q18": true,
+        "Q19": false,
+        "Q20": false,
+        "Q21F": true,
+        "Q21": false,
+        "Q22": true,
+        "Q23": false,
+        "Q24": false
+      },
+      "latency_seconds": {
+        "median": 12.5,
+        "p95": 41.2,
+        "max": 50.466
+      },
+      "reasoning_chars": {
+        "median": 3954,
+        "max": 21937
+      },
+      "completion_tokens": {
+        "median": 1350,
+        "mean": 1739.5
+      },
+      "error_types": {
+        "result_shape": 10,
+        "business_grain": 5,
+        "business_denominator": 4,
+        "value_or_formula": 1
+      }
+    },
+    "star_v3_1": {
+      "attempts": 28,
+      "passes": 15,
+      "accuracy": 0.5357,
+      "per_item": {
+        "Q01": true,
+        "Q02": true,
+        "Q03": false,
+        "Q04F": true,
+        "Q04": true,
+        "Q05": false,
+        "Q06": false,
+        "Q07F": false,
+        "Q07": true,
+        "Q08": true,
+        "Q09": false,
+        "Q10": false,
+        "Q11": true,
+        "Q12": false,
+        "Q13": true,
+        "Q14": true,
+        "Q15": false,
+        "Q16": true,
+        "Q17": true,
+        "Q18F": true,
+        "Q18": true,
+        "Q19": false,
+        "Q20": false,
+        "Q21F": true,
+        "Q21": false,
+        "Q22": true,
+        "Q23": false,
+        "Q24": false
+      },
+      "latency_seconds": {
+        "median": 11.0,
+        "p95": 38.8,
+        "max": 56.438
+      },
+      "reasoning_chars": {
+        "median": 3360,
+        "max": 23387
+      },
+      "completion_tokens": {
+        "median": 1290,
+        "mean": 1565.8
+      },
+      "error_types": {
+        "result_shape": 3,
+        "business_denominator": 3,
+        "business_grain": 5,
+        "value_or_formula": 2
+      }
+    },
+    "raw_only": {
+      "attempts": 28,
+      "passes": 10,
+      "accuracy": 0.3571,
+      "per_item": {
+        "Q01": true,
+        "Q02": true,
+        "Q03": false,
+        "Q04F": true,
+        "Q04": false,
+        "Q05": false,
+        "Q06": true,
+        "Q07F": false,
+        "Q07": false,
+        "Q08": false,
+        "Q09": false,
+        "Q10": false,
+        "Q11": false,
+        "Q12": false,
+        "Q13": false,
+        "Q14": false,
+        "Q15": false,
+        "Q16": false,
+        "Q17": true,
+        "Q18F": true,
+        "Q18": true,
+        "Q19": true,
+        "Q20": false,
+        "Q21F": true,
+        "Q21": false,
+        "Q22": true,
+        "Q23": false,
+        "Q24": false
+      },
+      "latency_seconds": {
+        "median": 13.1,
+        "p95": 48.4,
+        "max": 90.152
+      },
+      "reasoning_chars": {
+        "median": 4750,
+        "max": 40446
+      },
+      "completion_tokens": {
+        "median": 1498,
+        "mean": 2299.9
+      },
+      "error_types": {
+        "result_shape": 4,
+        "business_denominator": 3,
+        "request_or_sql_rejection": 2,
+        "value_or_formula": 6,
+        "business_grain": 3
+      }
+    },
+    "raw_metadata": {
+      "attempts": 28,
+      "passes": 12,
+      "accuracy": 0.4286,
+      "per_item": {
+        "Q01": true,
+        "Q02": false,
+        "Q03": false,
+        "Q04F": true,
+        "Q04": false,
+        "Q05": false,
+        "Q06": false,
+        "Q07F": false,
+        "Q07": true,
+        "Q08": false,
+        "Q09": false,
+        "Q10": false,
+        "Q11": false,
+        "Q12": false,
+        "Q13": false,
+        "Q14": false,
+        "Q15": false,
+        "Q16": true,
+        "Q17": true,
+        "Q18F": true,
+        "Q18": true,
+        "Q19": true,
+        "Q20": false,
+        "Q21F": true,
+        "Q21": true,
+        "Q22": true,
+        "Q23": false,
+        "Q24": true
+      },
+      "latency_seconds": {
+        "median": 14.4,
+        "p95": 45.3,
+        "max": 76.581
+      },
+      "reasoning_chars": {
+        "median": 3967,
+        "max": 32965
+      },
+      "completion_tokens": {
+        "median": 1301,
+        "mean": 1842.8
+      },
+      "error_types": {
+        "business_denominator": 3,
+        "result_shape": 7,
+        "value_or_formula": 3,
+        "query_execution": 2,
+        "business_grain": 1
+      }
+    },
+    "raw_semantic": {
+      "attempts": 28,
+      "passes": 12,
+      "accuracy": 0.4286,
+      "per_item": {
+        "Q01": true,
+        "Q02": false,
+        "Q03": false,
+        "Q04F": true,
+        "Q04": true,
+        "Q05": true,
+        "Q06": false,
+        "Q07F": false,
+        "Q07": true,
+        "Q08": false,
+        "Q09": false,
+        "Q10": false,
+        "Q11": false,
+        "Q12": false,
+        "Q13": false,
+        "Q14": false,
+        "Q15": false,
+        "Q16": false,
+        "Q17": true,
+        "Q18F": true,
+        "Q18": true,
+        "Q19": true,
+        "Q20": false,
+        "Q21F": true,
+        "Q21": true,
+        "Q22": true,
+        "Q23": false,
+        "Q24": false
+      },
+      "latency_seconds": {
+        "median": 8.3,
+        "p95": 26.7,
+        "max": 67.184
+      },
+      "reasoning_chars": {
+        "median": 2618,
+        "max": 27614
+      },
+      "completion_tokens": {
+        "median": 930,
+        "mean": 1549.6
+      },
+      "error_types": {
+        "business_grain": 4,
+        "result_shape": 7,
+        "request_or_sql_rejection": 2,
+        "value_or_formula": 2,
+        "query_execution": 1
+      }
+    },
+    "star_semantic_v1": {
+      "attempts": 28,
+      "passes": 6,
+      "accuracy": 0.2143,
+      "per_item": {
+        "Q01": false,
+        "Q02": false,
+        "Q03": false,
+        "Q04F": true,
+        "Q04": true,
+        "Q05": false,
+        "Q06": false,
+        "Q07F": false,
+        "Q07": false,
+        "Q08": false,
+        "Q09": false,
+        "Q10": false,
+        "Q11": false,
+        "Q12": false,
+        "Q13": false,
+        "Q14": false,
+        "Q15": false,
+        "Q16": true,
+        "Q17": false,
+        "Q18F": false,
+        "Q18": true,
+        "Q19": false,
+        "Q20": false,
+        "Q21F": true,
+        "Q21": false,
+        "Q22": true,
+        "Q23": false,
+        "Q24": false
+      },
+      "latency_seconds": {
+        "median": 10.1,
+        "p95": 31.9,
+        "max": 62.15
+      },
+      "reasoning_chars": {
+        "median": 3632,
+        "max": 23599
+      },
+      "completion_tokens": {
+        "median": 1095,
+        "mean": 1713.0
+      },
+      "error_types": {
+        "request_or_sql_rejection": 9,
+        "result_shape": 7,
+        "business_denominator": 1,
+        "value_or_formula": 2,
+        "business_grain": 3
+      }
+    }
+  },
+  "flips_v3_to_v31": {
+    "Q01": {
+      "v3": false,
+      "v3_1": true,
+      "delta": 1
+    },
+    "Q02": {
+      "v3": false,
+      "v3_1": true,
+      "delta": 1
+    },
+    "Q03": {
+      "v3": false,
+      "v3_1": false,
+      "delta": 0
+    },
+    "Q04F": {
+      "v3": false,
+      "v3_1": true,
+      "delta": 1
+    },
+    "Q04": {
+      "v3": false,
+      "v3_1": true,
+      "delta": 1
+    },
+    "Q05": {
+      "v3": true,
+      "v3_1": false,
+      "delta": -1
+    },
+    "Q06": {
+      "v3": false,
+      "v3_1": false,
+      "delta": 0
+    },
+    "Q07F": {
+      "v3": false,
+      "v3_1": false,
+      "delta": 0
+    },
+    "Q07": {
+      "v3": false,
+      "v3_1": true,
+      "delta": 1
+    },
+    "Q08": {
+      "v3": false,
+      "v3_1": true,
+      "delta": 1
+    },
+    "Q09": {
+      "v3": false,
+      "v3_1": false,
+      "delta": 0
+    },
+    "Q10": {
+      "v3": false,
+      "v3_1": false,
+      "delta": 0
+    },
+    "Q11": {
+      "v3": false,
+      "v3_1": true,
+      "delta": 1
+    },
+    "Q12": {
+      "v3": false,
+      "v3_1": false,
+      "delta": 0
+    },
+    "Q13": {
+      "v3": true,
+      "v3_1": true,
+      "delta": 0
+    },
+    "Q14": {
+      "v3": false,
+      "v3_1": true,
+      "delta": 1
+    },
+    "Q15": {
+      "v3": true,
+      "v3_1": false,
+      "delta": -1
+    },
+    "Q16": {
+      "v3": false,
+      "v3_1": true,
+      "delta": 1
+    },
+    "Q17": {
+      "v3": true,
+      "v3_1": true,
+      "delta": 0
+    },
+    "Q18F": {
+      "v3": true,
+      "v3_1": true,
+      "delta": 0
+    },
+    "Q18": {
+      "v3": true,
+      "v3_1": true,
+      "delta": 0
+    },
+    "Q19": {
+      "v3": false,
+      "v3_1": false,
+      "delta": 0
+    },
+    "Q20": {
+      "v3": false,
+      "v3_1": false,
+      "delta": 0
+    },
+    "Q21F": {
+      "v3": true,
+      "v3_1": true,
+      "delta": 0
+    },
+    "Q21": {
+      "v3": false,
+      "v3_1": false,
+      "delta": 0
+    },
+    "Q22": {
+      "v3": true,
+      "v3_1": true,
+      "delta": 0
+    },
+    "Q23": {
+      "v3": false,
+      "v3_1": false,
+      "delta": 0
+    },
+    "Q24": {
+      "v3": false,
+      "v3_1": false,
+      "delta": 0
+    }
+  },
+  "flips_star_to_v31": {
+    "Q01": {
+      "star_semantic": false,
+      "v3_1": true,
+      "delta": 1
+    },
+    "Q02": {
+      "star_semantic": false,
+      "v3_1": true,
+      "delta": 1
+    },
+    "Q03": {
+      "star_semantic": false,
+      "v3_1": false,
+      "delta": 0
+    },
+    "Q04F": {
+      "star_semantic": true,
+      "v3_1": true,
+      "delta": 0
+    },
+    "Q04": {
+      "star_semantic": true,
+      "v3_1": true,
+      "delta": 0
+    },
+    "Q05": {
+      "star_semantic": false,
+      "v3_1": false,
+      "delta": 0
+    },
+    "Q06": {
+      "star_semantic": false,
+      "v3_1": false,
+      "delta": 0
+    },
+    "Q07F": {
+      "star_semantic": false,
+      "v3_1": false,
+      "delta": 0
+    },
+    "Q07": {
+      "star_semantic": false,
+      "v3_1": true,
+      "delta": 1
+    },
+    "Q08": {
+      "star_semantic": false,
+      "v3_1": true,
+      "delta": 1
+    },
+    "Q09": {
+      "star_semantic": false,
+      "v3_1": false,
+      "delta": 0
+    },
+    "Q10": {
+      "star_semantic": false,
+      "v3_1": false,
+      "delta": 0
+    },
+    "Q11": {
+      "star_semantic": false,
+      "v3_1": true,
+      "delta": 1
+    },
+    "Q12": {
+      "star_semantic": false,
+      "v3_1": false,
+      "delta": 0
+    },
+    "Q13": {
+      "star_semantic": false,
+      "v3_1": true,
+      "delta": 1
+    },
+    "Q14": {
+      "star_semantic": false,
+      "v3_1": true,
+      "delta": 1
+    },
+    "Q15": {
+      "star_semantic": false,
+      "v3_1": false,
+      "delta": 0
+    },
+    "Q16": {
+      "star_semantic": true,
+      "v3_1": true,
+      "delta": 0
+    },
+    "Q17": {
+      "star_semantic": false,
+      "v3_1": true,
+      "delta": 1
+    },
+    "Q18F": {
+      "star_semantic": false,
+      "v3_1": true,
+      "delta": 1
+    },
+    "Q18": {
+      "star_semantic": true,
+      "v3_1": true,
+      "delta": 0
+    },
+    "Q19": {
+      "star_semantic": false,
+      "v3_1": false,
+      "delta": 0
+    },
+    "Q20": {
+      "star_semantic": false,
+      "v3_1": false,
+      "delta": 0
+    },
+    "Q21F": {
+      "star_semantic": true,
+      "v3_1": true,
+      "delta": 0
+    },
+    "Q21": {
+      "star_semantic": false,
+      "v3_1": false,
+      "delta": 0
+    },
+    "Q22": {
+      "star_semantic": true,
+      "v3_1": true,
+      "delta": 0
+    },
+    "Q23": {
+      "star_semantic": false,
+      "v3_1": false,
+      "delta": 0
+    },
+    "Q24": {
+      "star_semantic": false,
+      "v3_1": false,
+      "delta": 0
+    }
+  },
+  "net_v3_to_v31": 7,
+  "net_star_to_v31": 9
+}

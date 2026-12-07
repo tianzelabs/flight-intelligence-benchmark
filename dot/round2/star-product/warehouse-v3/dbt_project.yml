@@ -1,0 +1,8 @@
+name: bts_star_v3
+version: '3.0.0'
+config-version: 2
+profile: bts_star_v3
+model-paths: ["models"]
+models:
+  bts_star_v3:
+    +materialized: view

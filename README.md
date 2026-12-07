@@ -52,6 +52,23 @@ Five Qwen4 tiers were rerun on PolyStrata (generic GGUF build, same prompts, 112
 
 Accuracy does not change with the engine: no tier differs significantly (paired McNemar p from 0.10 to 1.00; the Q6 gap of 9 passes is p=0.095). What changes is speed — every tier is 1.6–3× faster on Strata, and the tail latency roughly halves. Full evidence: [STRATA-MATRIX.md](dot/round2/evidence/strata/STRATA-MATRIX.md).
 
+### Star v3: Kimball design and MetricFlow
+
+The star was rebuilt a third time as a proper Kimball dimensional warehouse: explicit grain, conformed dimensions, role-playing origin/destination and departure/arrival time-block dimensions, a junk disruption dimension, and a flight × cause **delay-equivalents fact** so the report's proportional allocation is materialised instead of left to the model. MetricFlow was rebuilt over it with role-playing entities, explicit ratio metrics and two saved queries that compile and execute.
+
+On the official Strata 0.2.28 engine with the official Balanced pack (28 items per product):
+
+| Product | Passes | Median latency |
+|---|---:|---:|
+| **star v3.1 (Kimball + MetricFlow)** | **15/28** | 11.0 s |
+| star v3 (first build) | 8/28 | 12.5 s |
+| raw_semantic | 12/28 | 8.3 s |
+| raw_metadata | 12/28 | 14.4 s |
+| raw_only | 10/28 | 13.1 s |
+| star_semantic (v1 star) | 6/28 | 10.1 s |
+
+The equivalents fact moved Q13/Q14, the role-playing time-block views moved Q07/Q08, and a short-network/component label fix moved Q01/Q02/Q04/Q11/Q16. This is one tier and 28 items, so the +3 over raw_semantic is inside noise; the +9 over the original star is the clearer signal. [Design](dot/round2/experiments/star_v3/DESIGN.md) · [Result](dot/round2/experiments/star_v3/RESULT.md)
+
 ## The four products
 
 All four read the same 24 months of BTS On-Time Performance data (13,926,960 operating rows; 14,825,707 marketing rows; 2023-01 to 2024-12) through DuckDB, call a local Qwen endpoint from SQL (`ai_provider_call`), and execute the returned SQL behind a read-only guard.

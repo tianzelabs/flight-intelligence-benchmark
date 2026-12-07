@@ -34,6 +34,12 @@ We would rather publish the weaknesses than have someone else find them.
 - Qwen4 and Qwen3.8 differ ~23× in latency and ~12× in reasoning text at the same requested effort. That is an observed behaviour of these deployments, not an intrinsic model property.
 - One GPU, one data set, 24 questions. Nothing here is a general leaderboard.
 
+## Star v3
+
+- The v3 comparison is one official engine tier (Balanced pack) and 28 items per product, so differences of five or fewer passes are inside noise. The +9 over the original star is larger than that; the +3 over raw_semantic is not.
+- Four remaining v3 failures are model-side, not schema-side: a short carrier label (Q05), cause code versus name (Q15), an omitted network filter (Q12), and choosing the origin/departure role for arrival questions (Q09/Q10).
+- The equivalents fact is built with the report's proportional allocation; its July numerators reconcile to the printed Table 7/7A values in `experiments/star_v3/parity.json`.
+
 ## Engine
 
 - The five Qwen4 tiers were also run on PolyStrata to separate engine from model. The build used is the generic GGUF PolyStrata from the 0.2.20 source tree (`sha 472e96d`), the same build behind the published qwen4 row; the named `strata-poly` 0.1.66 would not load Qwen4. The pack-based q4-lite 0.1.75.1 component on the machine is not usable for these tiers: it needs prepared packs and only an IQ3_XXS pack is installed. Accuracy did not change significantly with the engine (paired McNemar p 0.10–1.00); latency fell 1.6–3×. Engine results are reported in `evidence/strata/` and are not merged into the primary matrix.

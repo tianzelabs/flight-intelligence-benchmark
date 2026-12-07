@@ -1,0 +1,828 @@
+version: 2
+
+# Role-playing dimensions are exposed as distinct semantic dimension models over
+# the star's role-playing views (dim_origin_airport, dim_destination_airport,
+# dim_scheduled_departure_block, dim_scheduled_arrival_block). The role is part
+# of the entity and column name, so the two roles cannot be confused and every
+# reference is a supported two-part <entity>__<dimension> name.
+semantic_models:
+  # ------------------------------------------------------------------ dimensions
+  - name: carrier
+    description: One row per operating carrier, conformed across the reporting and marketing universes.
+    model: ref('dim_carrier')
+    entities:
+      - name: carrier
+        type: primary
+        expr: carrier_key
+    dimensions:
+      - name: carrier_code
+        description: IATA operating-carrier code.
+        type: categorical
+      - name: carrier_name
+        type: categorical
+
+  - name: origin_airport
+    description: Origin role of the airport dimension.
+    model: ref('dim_origin_airport')
+    entities:
+      - name: origin_airport
+        type: primary
+        expr: origin_airport_key
+    dimensions:
+      - name: origin_code
+        description: IATA origin airport code.
+        type: categorical
+      - name: origin_city
+        type: categorical
+      - name: origin_state
+        type: categorical
+
+  - name: destination_airport
+    description: Destination role of the airport dimension.
+    model: ref('dim_destination_airport')
+    entities:
+      - name: destination_airport
+        type: primary
+        expr: destination_airport_key
+    dimensions:
+      - name: destination_code
+        description: IATA destination airport code.
+        type: categorical
+      - name: destination_city
+        type: categorical
+      - name: destination_state
+        type: categorical
+
+  - name: diversion_airport
+    description: Diversion role of the airport dimension.
+    model: ref('dim_diversion_airport')
+    entities:
+      - name: diversion_airport
+        type: primary
+        expr: diversion_airport_key
+    dimensions:
+      - name: diversion_code
+        type: categorical
+      - name: diversion_city
+        type: categorical
+      - name: diversion_state
+        type: categorical
+
+  - name: scheduled_departure_block
+    description: Departure role of the DOT local scheduled block dimension.
+    model: ref('dim_scheduled_departure_block')
+    entities:
+      - name: scheduled_departure_block
+        type: primary
+        expr: scheduled_departure_block_key
+    dimensions:
+      - name: departure_block
+        description: DOT scheduled departure block label such as '0600-0659'. Never parsed from HHMM.
+        type: categorical
+      - name: departure_start_minute
+        type: categorical
+      - name: departure_end_minute
+        type: categorical
+      - name: departure_block_hour
+        type: categorical
+      - name: departure_is_overnight
+        type: categorical
+
+  - name: scheduled_arrival_block
+    description: Arrival role of the DOT local scheduled block dimension.
+    model: ref('dim_scheduled_arrival_block')
+    entities:
+      - name: scheduled_arrival_block
+        type: primary
+        expr: scheduled_arrival_block_key
+    dimensions:
+      - name: arrival_block
+        description: DOT scheduled arrival block label such as '0900-0959'.
+        type: categorical
+      - name: arrival_start_minute
+        type: categorical
+      - name: arrival_end_minute
+        type: categorical
+      - name: arrival_block_hour
+        type: categorical
+      - name: arrival_is_overnight
+        type: categorical
+
+  - name: disruption
+    description: Junk dimension of cancellation code, cancellation reason and disruption flags.
+    model: ref('dim_disruption')
+    entities:
+      - name: disruption
+        type: primary
+        expr: disruption_key
+    dimensions:
+      - name: cancellation_code
+        type: categorical
+      - name: cancellation_reason
+        type: categorical
+      - name: disruption_type
+        type: categorical
+      - name: cancelled_flag
+        type: categorical
+      - name: diverted_flag
+        type: categorical
+
+  - name: marketing_component
+    description: Mainline versus branded partner for a marketing network.
+    model: ref('dim_marketing_component')
+    entities:
+      - name: marketing_component
+        type: primary
+        expr: component_key
+    dimensions:
+      - name: component_code
+        type: categorical
+      - name: component_name
+        type: categorical
+
+  - name: marketing_network
+    description: Marketing (ticketing) network, distinct from the operating carrier.
+    model: ref('dim_marketing_network')
+    entities:
+      - name: marketing_network
+        type: primary
+        expr: network_key
+    dimensions:
+      - name: network_code
+        type: categorical
+      - name: network_name
+        type: categorical
+
+  - name: delay_cause
+    description: The five attributed delay causes behind Table 7/7A.
+    model: ref('dim_delay_cause')
+    entities:
+      - name: delay_cause
+        type: primary
+        expr: cause_key
+    dimensions:
+      - name: cause_code
+        type: categorical
+      - name: cause_name
+        type: categorical
+      - name: report_table
+        type: categorical
+
+  # ------------------------------------------------------------------ facts
+  - name: flight_operations
+    description: >-
+      Reporting (operating-carrier) universe. Grain is one row per scheduled
+      flight operation. Foreign keys to the conformed dimensions, degenerate
+      flight number, and additive measures only.
+    model: ref('flight_operations')
+    defaults:
+      agg_time_dimension: flight_date
+    entities:
+      - name: flight_operation
+        type: primary
+        expr: operation_key
+      - name: carrier
+        type: foreign
+        expr: carrier_key
+      - name: origin_airport
+        type: foreign
+        expr: origin_airport_key
+      - name: destination_airport
+        type: foreign
+        expr: destination_airport_key
+      - name: scheduled_departure_block
+        type: foreign
+        expr: scheduled_departure_block_key
+      - name: scheduled_arrival_block
+        type: foreign
+        expr: scheduled_arrival_block_key
+      - name: disruption
+        type: foreign
+        expr: disruption_key
+    dimensions:
+      - name: flight_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: flight_number
+        description: Degenerate dimension carried on the fact.
+        type: categorical
+    measures:
+      - name: scheduled_flights
+        description: One per scheduled flight operation. Denominator for every rate.
+        agg: sum
+        expr: scheduled_flights
+      - name: arr_on_time_flights
+        description: Operated, non-diverted arrivals under 15 minutes late.
+        agg: sum
+        expr: arr_on_time
+      - name: dep_on_time_flights
+        description: Operated departures on time (DepDel15 = 0); cancelled are never on time.
+        agg: sum
+        expr: dep_on_time
+      - name: cancelled_flights
+        agg: sum
+        expr: cancelled
+      - name: diverted_flights
+        agg: sum
+        expr: diverted
+      - name: arr_delayed_flights
+        description: Operated, non-diverted arrivals at least 15 minutes late.
+        agg: sum
+        expr: arr_delayed_15
+      - name: carrier_delay_minutes
+        agg: sum
+        expr: carrier_delay_minutes
+      - name: weather_delay_minutes
+        agg: sum
+        expr: weather_delay_minutes
+      - name: nas_delay_minutes
+        agg: sum
+        expr: nas_delay_minutes
+      - name: security_delay_minutes
+        agg: sum
+        expr: security_delay_minutes
+      - name: late_aircraft_delay_minutes
+        agg: sum
+        expr: late_aircraft_delay_minutes
+      - name: distance_miles
+        agg: sum
+        expr: distance_miles
+
+  - name: marketing_operations
+    description: >-
+      Marketing (ticketing-network) universe. Grain is one row per scheduled
+      flight operation sold by a marketing network, including branded partners.
+    model: ref('marketing_operations')
+    defaults:
+      agg_time_dimension: flight_date
+    entities:
+      - name: marketing_operation
+        type: primary
+        expr: marketing_operation_key
+      - name: marketing_network
+        type: foreign
+        expr: network_key
+      - name: operating_carrier
+        type: foreign
+        expr: operating_carrier_key
+      - name: origin_airport
+        type: foreign
+        expr: origin_airport_key
+      - name: destination_airport
+        type: foreign
+        expr: destination_airport_key
+      - name: scheduled_departure_block
+        type: foreign
+        expr: scheduled_departure_block_key
+      - name: scheduled_arrival_block
+        type: foreign
+        expr: scheduled_arrival_block_key
+      - name: disruption
+        type: foreign
+        expr: disruption_key
+      - name: marketing_component
+        type: foreign
+        expr: component_key
+      - name: diversion_airport
+        type: foreign
+        expr: diversion_airport_key
+    dimensions:
+      - name: flight_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: marketing_flight_number
+        type: categorical
+      - name: operating_flight_number
+        type: categorical
+    measures:
+      - name: marketed_flights
+        description: One per scheduled marketed operation. Denominator for marketed rates.
+        agg: sum
+        expr: scheduled_flights
+      - name: marketed_arr_on_time_flights
+        agg: sum
+        expr: arr_on_time
+      - name: marketed_dep_on_time_flights
+        agg: sum
+        expr: dep_on_time
+      - name: marketed_cancelled_flights
+        agg: sum
+        expr: cancelled
+      - name: marketed_diverted_flights
+        agg: sum
+        expr: diverted
+      - name: marketed_arr_delayed_flights
+        agg: sum
+        expr: arr_delayed_15
+      - name: marketed_nas_delay_minutes
+        agg: sum
+        expr: nas_delay_minutes
+      - name: marketed_late_aircraft_delay_minutes
+        agg: sum
+        expr: late_aircraft_delay_minutes
+      - name: marketed_distance_miles
+        agg: sum
+        expr: distance_miles
+      - name: taxi_out_minutes
+        agg: sum
+        expr: taxi_out_minutes
+      - name: taxi_in_minutes
+        agg: sum
+        expr: taxi_in_minutes
+      - name: longest_origin_return_minutes
+        agg: sum
+        expr: longest_origin_return_minutes
+      - name: diversion_longest_minutes
+        agg: sum
+        expr: diversion_longest_minutes
+
+  - name: delay_equivalents
+    description: >-
+      Derived fact. Grain is one row per delayed flight operation x attributed
+      cause. equivalent_flights is the report's proportional allocation and sums
+      to one per attributed delayed arrival across its five causes.
+    model: ref('delay_equivalents')
+    defaults:
+      agg_time_dimension: flight_date
+    entities:
+      - name: delay_equivalent
+        type: primary
+        expr: "concat(operation_key, '-', cause_key)"
+      - name: carrier
+        type: foreign
+        expr: carrier_key
+      - name: origin_airport
+        type: foreign
+        expr: origin_airport_key
+      - name: destination_airport
+        type: foreign
+        expr: destination_airport_key
+      - name: delay_cause
+        type: foreign
+        expr: cause_key
+    dimensions:
+      - name: flight_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: cause_code
+        type: categorical
+      - name: cause_name
+        type: categorical
+    measures:
+      - name: equivalent_flights
+        description: Table 7/7A allocated flight-equivalents.
+        agg: sum
+        expr: equivalent_flights
+      - name: attributed_delay_minutes
+        agg: sum
+        expr: delay_minutes
+      - name: nas_equivalent_flights
+        description: NAS-attributed equivalents only.
+        agg: sum
+        expr: "CASE WHEN cause_code = 'NAS' THEN equivalent_flights ELSE 0 END"
+      - name: late_aircraft_equivalent_flights
+        agg: sum
+        expr: "CASE WHEN cause_code = 'LATE_AIRCRAFT' THEN equivalent_flights ELSE 0 END"
+      - name: weather_equivalent_flights
+        agg: sum
+        expr: "CASE WHEN cause_code = 'WEATHER' THEN equivalent_flights ELSE 0 END"
+
+  - name: marketing_delay_equivalents
+    description: >-
+      Marketing-grain derived fact: one row per delayed marketing operation x
+      attributed cause.
+    model: ref('marketing_delay_equivalents')
+    defaults:
+      agg_time_dimension: flight_date
+    entities:
+      - name: marketing_delay_equivalent
+        type: primary
+        expr: "concat(marketing_operation_key, '-', cause_key)"
+      - name: marketing_network
+        type: foreign
+        expr: network_key
+      - name: operating_carrier
+        type: foreign
+        expr: operating_carrier_key
+      - name: origin_airport
+        type: foreign
+        expr: origin_airport_key
+      - name: destination_airport
+        type: foreign
+        expr: destination_airport_key
+      - name: marketing_component
+        type: foreign
+        expr: component_key
+      - name: delay_cause
+        type: foreign
+        expr: cause_key
+    dimensions:
+      - name: flight_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: cause_code
+        type: categorical
+      - name: cause_name
+        type: categorical
+    measures:
+      - name: marketed_equivalent_flights
+        agg: sum
+        expr: equivalent_flights
+      - name: marketed_attributed_delay_minutes
+        agg: sum
+        expr: delay_minutes
+      - name: marketed_nas_equivalent_flights
+        agg: sum
+        expr: "CASE WHEN cause_code = 'NAS' THEN equivalent_flights ELSE 0 END"
+      - name: marketed_late_aircraft_equivalent_flights
+        agg: sum
+        expr: "CASE WHEN cause_code = 'LATE_AIRCRAFT' THEN equivalent_flights ELSE 0 END"
+
+  - name: flight_equivalent_rates
+    description: >-
+      Metric-layer bridge over flight_operations: one row per operating flight
+      with the five allocated equivalent measures and the scheduled denominator,
+      so equivalent-percent-of-scheduled is a ratio metric.
+    model: ref('flight_equivalent_rates')
+    defaults:
+      agg_time_dimension: flight_date
+    entities:
+      - name: flight_equivalent_rate
+        type: primary
+        expr: operation_key
+      - name: carrier
+        type: foreign
+        expr: carrier_key
+      - name: origin_airport
+        type: foreign
+        expr: origin_airport_key
+      - name: destination_airport
+        type: foreign
+        expr: destination_airport_key
+    dimensions:
+      - name: flight_date
+        type: time
+        type_params:
+          time_granularity: day
+    measures:
+      - name: equivalent_rate_scheduled_flights
+        agg: sum
+        expr: scheduled_flights
+      - name: flight_nas_equivalent_flights
+        agg: sum
+        expr: nas_equivalent_flights
+      - name: flight_late_aircraft_equivalent_flights
+        agg: sum
+        expr: late_aircraft_equivalent_flights
+
+  - name: marketing_equivalent_rates
+    description: >-
+      Marketing metric-layer bridge: one row per marketing operation with the
+      five allocated equivalent measures, the scheduled denominator and the
+      mainline/partner component.
+    model: ref('marketing_equivalent_rates')
+    defaults:
+      agg_time_dimension: flight_date
+    entities:
+      - name: marketing_equivalent_rate
+        type: primary
+        expr: marketing_operation_key
+      - name: marketing_network
+        type: foreign
+        expr: network_key
+      - name: operating_carrier
+        type: foreign
+        expr: operating_carrier_key
+      - name: marketing_component
+        type: foreign
+        expr: component_key
+      - name: origin_airport
+        type: foreign
+        expr: origin_airport_key
+      - name: destination_airport
+        type: foreign
+        expr: destination_airport_key
+    dimensions:
+      - name: flight_date
+        type: time
+        type_params:
+          time_granularity: day
+    measures:
+      - name: marketed_equivalent_rate_scheduled_flights
+        agg: sum
+        expr: scheduled_flights
+      - name: marketed_nas_equivalent_rate_flights
+        agg: sum
+        expr: nas_equivalent_flights
+      - name: marketed_late_aircraft_equivalent_rate_flights
+        agg: sum
+        expr: late_aircraft_equivalent_flights
+
+# -------------------------------------------------------------------- metrics
+metrics:
+  - name: scheduled_flights
+    label: Scheduled flights
+    description: Scheduled flight operations (reporting universe).
+    type: simple
+    type_params:
+      measure: scheduled_flights
+  - name: arr_on_time_flights
+    label: On-time arrivals
+    type: simple
+    type_params:
+      measure: arr_on_time_flights
+  - name: dep_on_time_flights
+    label: On-time departures
+    type: simple
+    type_params:
+      measure: dep_on_time_flights
+  - name: cancelled_flights
+    label: Cancelled flights
+    type: simple
+    type_params:
+      measure: cancelled_flights
+  - name: diverted_flights
+    label: Diverted flights
+    type: simple
+    type_params:
+      measure: diverted_flights
+  - name: arr_delayed_flights
+    label: Delayed arrivals
+    type: simple
+    type_params:
+      measure: arr_delayed_flights
+  - name: carrier_delay_minutes
+    label: Carrier delay minutes
+    type: simple
+    type_params:
+      measure: carrier_delay_minutes
+  - name: weather_delay_minutes
+    label: Weather delay minutes
+    type: simple
+    type_params:
+      measure: weather_delay_minutes
+  - name: nas_delay_minutes
+    label: NAS delay minutes
+    type: simple
+    type_params:
+      measure: nas_delay_minutes
+  - name: security_delay_minutes
+    label: Security delay minutes
+    type: simple
+    type_params:
+      measure: security_delay_minutes
+  - name: late_aircraft_delay_minutes
+    label: Late aircraft delay minutes
+    type: simple
+    type_params:
+      measure: late_aircraft_delay_minutes
+  - name: distance_miles
+    label: Distance miles
+    type: simple
+    type_params:
+      measure: distance_miles
+
+  - name: arr_on_time_rate
+    label: Arrival on-time rate
+    description: arr_on_time_flights / scheduled_flights.
+    type: ratio
+    type_params:
+      numerator: arr_on_time_flights
+      denominator: scheduled_flights
+  - name: dep_on_time_rate
+    label: Departure on-time rate
+    description: dep_on_time_flights / scheduled_flights.
+    type: ratio
+    type_params:
+      numerator: dep_on_time_flights
+      denominator: scheduled_flights
+  - name: cancellation_rate
+    label: Cancellation rate
+    description: cancelled_flights / scheduled_flights.
+    type: ratio
+    type_params:
+      numerator: cancelled_flights
+      denominator: scheduled_flights
+  - name: diversion_rate
+    label: Diversion rate
+    description: diverted_flights / scheduled_flights.
+    type: ratio
+    type_params:
+      numerator: diverted_flights
+      denominator: scheduled_flights
+
+  - name: marketed_flights
+    label: Marketed flights
+    type: simple
+    type_params:
+      measure: marketed_flights
+  - name: marketed_arr_on_time_flights
+    label: Marketed on-time arrivals
+    type: simple
+    type_params:
+      measure: marketed_arr_on_time_flights
+  - name: marketed_cancelled_flights
+    label: Marketed cancelled flights
+    type: simple
+    type_params:
+      measure: marketed_cancelled_flights
+  - name: marketed_diverted_flights
+    label: Marketed diverted flights
+    type: simple
+    type_params:
+      measure: marketed_diverted_flights
+  - name: marketed_arr_on_time_rate
+    label: Marketed arrival on-time rate
+    type: ratio
+    type_params:
+      numerator: marketed_arr_on_time_flights
+      denominator: marketed_flights
+  - name: marketed_cancellation_rate
+    label: Marketed cancellation rate
+    type: ratio
+    type_params:
+      numerator: marketed_cancelled_flights
+      denominator: marketed_flights
+  - name: marketed_diversion_rate
+    label: Marketed diversion rate
+    type: ratio
+    type_params:
+      numerator: marketed_diverted_flights
+      denominator: marketed_flights
+
+  - name: equivalent_flights
+    label: Equivalent flights
+    description: Allocated Table 7/7A flight-equivalents.
+    type: simple
+    type_params:
+      measure: equivalent_flights
+  - name: attributed_delay_minutes
+    label: Attributed delay minutes
+    type: simple
+    type_params:
+      measure: attributed_delay_minutes
+  - name: nas_equivalent_flights
+    label: NAS equivalent flights
+    type: simple
+    type_params:
+      measure: nas_equivalent_flights
+  - name: late_aircraft_equivalent_flights
+    label: Late aircraft equivalent flights
+    type: simple
+    type_params:
+      measure: late_aircraft_equivalent_flights
+  - name: weather_equivalent_flights
+    label: Weather equivalent flights
+    type: simple
+    type_params:
+      measure: weather_equivalent_flights
+  - name: cause_share_nas
+    label: NAS cause share
+    description: NAS equivalents / all attributed equivalents (Table 7A cause share).
+    type: ratio
+    type_params:
+      numerator: nas_equivalent_flights
+      denominator: equivalent_flights
+  - name: cause_share_late_aircraft
+    label: Late aircraft cause share
+    type: ratio
+    type_params:
+      numerator: late_aircraft_equivalent_flights
+      denominator: equivalent_flights
+  - name: cause_share_weather
+    label: Weather cause share
+    type: ratio
+    type_params:
+      numerator: weather_equivalent_flights
+      denominator: equivalent_flights
+
+  - name: marketed_equivalent_flights
+    label: Marketed equivalent flights
+    type: simple
+    type_params:
+      measure: marketed_equivalent_flights
+  - name: marketed_nas_equivalent_flights
+    label: Marketed NAS equivalent flights
+    type: simple
+    type_params:
+      measure: marketed_nas_equivalent_flights
+  - name: marketed_late_aircraft_equivalent_flights
+    label: Marketed late aircraft equivalent flights
+    type: simple
+    type_params:
+      measure: marketed_late_aircraft_equivalent_flights
+  - name: marketed_cause_share_nas
+    label: Marketed NAS cause share
+    type: ratio
+    type_params:
+      numerator: marketed_nas_equivalent_flights
+      denominator: marketed_equivalent_flights
+  - name: marketed_cause_share_late_aircraft
+    label: Marketed late aircraft cause share
+    type: ratio
+    type_params:
+      numerator: marketed_late_aircraft_equivalent_flights
+      denominator: marketed_equivalent_flights
+
+  - name: equivalent_rate_scheduled_flights
+    label: Equivalent rate scheduled flights
+    type: simple
+    type_params:
+      measure: equivalent_rate_scheduled_flights
+  - name: flight_nas_equivalent_flights
+    label: Flight NAS equivalent flights
+    type: simple
+    type_params:
+      measure: flight_nas_equivalent_flights
+  - name: flight_late_aircraft_equivalent_flights
+    label: Flight late aircraft equivalent flights
+    type: simple
+    type_params:
+      measure: flight_late_aircraft_equivalent_flights
+  - name: nas_equivalent_rate
+    label: NAS equivalent rate
+    description: NAS equivalents / scheduled operations (Table 7A equivalent percent).
+    type: ratio
+    type_params:
+      numerator: flight_nas_equivalent_flights
+      denominator: equivalent_rate_scheduled_flights
+  - name: late_aircraft_equivalent_rate
+    label: Late aircraft equivalent rate
+    type: ratio
+    type_params:
+      numerator: flight_late_aircraft_equivalent_flights
+      denominator: equivalent_rate_scheduled_flights
+
+  - name: marketed_equivalent_rate_scheduled_flights
+    label: Marketed equivalent rate scheduled flights
+    type: simple
+    type_params:
+      measure: marketed_equivalent_rate_scheduled_flights
+  - name: marketed_nas_equivalent_rate_flights
+    label: Marketed NAS equivalent rate flights
+    type: simple
+    type_params:
+      measure: marketed_nas_equivalent_rate_flights
+  - name: marketed_late_aircraft_equivalent_rate_flights
+    label: Marketed late aircraft equivalent rate flights
+    type: simple
+    type_params:
+      measure: marketed_late_aircraft_equivalent_rate_flights
+  - name: marketed_nas_equivalent_rate
+    label: Marketed NAS equivalent rate
+    type: ratio
+    type_params:
+      numerator: marketed_nas_equivalent_rate_flights
+      denominator: marketed_equivalent_rate_scheduled_flights
+  - name: marketed_late_aircraft_equivalent_rate
+    label: Marketed late aircraft equivalent rate
+    type: ratio
+    type_params:
+      numerator: marketed_late_aircraft_equivalent_rate_flights
+      denominator: marketed_equivalent_rate_scheduled_flights
+
+# -------------------------------------------------------------- saved queries
+saved_queries:
+  - name: monthly_carrier_rate
+    label: Monthly carrier rate
+    description: >-
+      Monthly on-time arrival rate by operating carrier, with the scheduled
+      denominator. The canonical carrier trend query.
+    query_params:
+      metrics:
+        - arr_on_time_rate
+        - scheduled_flights
+      group_by:
+        - "TimeDimension('metric_time', 'month')"
+        - "Dimension('carrier__carrier_code')"
+      where:
+        - "{{ TimeDimension('metric_time', 'month') }} >= '2024-01-01'"
+        - "{{ TimeDimension('metric_time', 'month') }} < '2024-08-01'"
+    exports:
+      - name: monthly_carrier_rate
+        config:
+          export_as: table
+
+  - name: airport_block_comparison
+    label: Airport block comparison
+    description: >-
+      Departure on-time rate by origin airport and DOT scheduled departure
+      block, with the scheduled denominator. The hour-of-day airport comparison.
+    query_params:
+      metrics:
+        - dep_on_time_rate
+        - scheduled_flights
+      group_by:
+        - "Dimension('origin_airport__origin_code')"
+        - "Dimension('scheduled_departure_block__departure_block')"
+      where:
+        - "{{ TimeDimension('metric_time', 'day') }} >= '2024-07-01'"
+        - "{{ TimeDimension('metric_time', 'day') }} < '2024-08-01'"
+    exports:
+      - name: airport_block_comparison
+        config:
+          export_as: table

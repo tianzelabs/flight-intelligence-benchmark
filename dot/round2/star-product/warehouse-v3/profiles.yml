@@ -1,0 +1,12 @@
+bts_star_v3:
+  target: warehouse
+  outputs:
+    warehouse:
+      type: duckdb
+      path: "{{ env_var('STAR_V3_SEMANTIC_DB') }}"
+      schema: semantic_v3
+      threads: 4
+      attach:
+        - path: "{{ env_var('STAR_V3_DB') }}"
+          alias: star
+          read_only: true

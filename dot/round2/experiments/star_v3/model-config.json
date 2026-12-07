@@ -1,0 +1,13 @@
+{
+ "strata_balanced_v3": {
+  "base_url": "http://127.0.0.1:18802/v1",
+  "model": "qwen4-balanced-strata",
+  "parameters": {
+   "temperature": 0.0,
+   "top_p": 1.0,
+   "max_tokens": 16384,
+   "reasoning_effort": "high"
+  },
+  "api_key_env": "DOT_QWEN4_API_KEY"
+ }
+}
