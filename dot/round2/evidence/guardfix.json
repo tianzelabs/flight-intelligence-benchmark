@@ -1,0 +1,2202 @@
+{
+ "corrected_allowlist_adds": [
+  "ARRAY_LENGTH",
+  "DATE_FROM_PARTS",
+  "EXISTS",
+  "LIST_VALUE",
+  "PAD",
+  "REGEXP_EXTRACT",
+  "REGEXP_EXTRACT_ALL",
+  "STRING_SPLIT",
+  "STR_POSITION",
+  "TIMESTAMP_TRUNC"
+ ],
+ "profiles": {
+  "qwen38": {
+   "attempts": 112,
+   "original_passes": 55,
+   "corrected_passes": 60,
+   "corrections": [
+    {
+     "batch": "b2-raw-metadata",
+     "product": "raw_metadata",
+     "question": "Q01",
+     "function": "EXISTS",
+     "original_error": "Function is outside the analytical allowlist: EXISTS",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": true,
+     "denominator": true,
+     "error_type": null,
+     "rows": 2,
+     "executed_rows": [
+      [
+       "AA",
+       1100220,
+       804372,
+       73.11,
+       73.4
+      ],
+      [
+       "AS",
+       231551,
+       176671,
+       76.3,
+       76.18
+      ]
+     ]
+    },
+    {
+     "batch": "b2-raw-metadata",
+     "product": "raw_metadata",
+     "question": "Q04",
+     "function": "EXISTS",
+     "original_error": "Function is outside the analytical allowlist: EXISTS",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": true,
+     "denominator": true,
+     "error_type": null,
+     "rows": 4,
+     "executed_rows": [
+      [
+       6,
+       "mainline",
+       89065,
+       191,
+       0.21
+      ],
+      [
+       6,
+       "partner",
+       44628,
+       874,
+       1.96
+      ],
+      [
+       7,
+       "mainline",
+       92296,
+       6053,
+       6.56
+      ],
+      [
+       7,
+       "partner",
+       46130,
+       1682,
+       3.65
+      ]
+     ]
+    },
+    {
+     "batch": "b2-raw-metadata",
+     "product": "raw_metadata",
+     "question": "Q11",
+     "function": "EXISTS",
+     "original_error": "Function is outside the analytical allowlist: EXISTS",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": false,
+     "denominator": true,
+     "error_type": "business_grain",
+     "rows": 2,
+     "executed_rows": [
+      [
+       "Mainline",
+       23884,
+       220,
+       78.85
+      ],
+      [
+       "Partner",
+       14578,
+       59,
+       21.15
+      ]
+     ]
+    },
+    {
+     "batch": "b2-raw-metadata",
+     "product": "raw_metadata",
+     "question": "Q17",
+     "function": "EXISTS",
+     "original_error": "Function is outside the analytical allowlist: EXISTS",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": true,
+     "denominator": null,
+     "error_type": null,
+     "rows": 1,
+     "executed_rows": [
+      [
+       "OO",
+       "TUL",
+       298,
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q05",
+     "function": "EXISTS",
+     "original_error": "Function is outside the analytical allowlist: EXISTS",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": false,
+     "denominator": false,
+     "error_type": "business_grain",
+     "rows": 3,
+     "executed_rows": [
+      [
+       "operating",
+       63914,
+       49578,
+       "77.57"
+      ],
+      [
+       "DL",
+       20874,
+       16120,
+       "77.23"
+      ],
+      [
+       "UA",
+       26523,
+       20046,
+       "75.58"
+      ]
+     ]
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q06",
+     "function": "REGEXP_EXTRACT",
+     "original_error": "Function is outside the analytical allowlist: REGEXP_EXTRACT",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": true,
+     "denominator": true,
+     "error_type": null,
+     "rows": 1,
+     "executed_rows": [
+      [
+       "ATL",
+       603,
+       678,
+       66.67,
+       84.22,
+       17.55
+      ]
+     ]
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q08",
+     "function": "REGEXP_EXTRACT",
+     "original_error": "Function is outside the analytical allowlist: REGEXP_EXTRACT",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": true,
+     "denominator": true,
+     "error_type": "value_or_formula",
+     "rows": 2,
+     "executed_rows": [
+      [
+       "ARR",
+       5559,
+       4490,
+       80.77
+      ],
+      [
+       "DEP",
+       7702,
+       6162,
+       80.01
+      ]
+     ]
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q09",
+     "function": "REGEXP_EXTRACT",
+     "original_error": "Function is outside the analytical allowlist: REGEXP_EXTRACT",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": true,
+     "denominator": null,
+     "error_type": null,
+     "rows": 2,
+     "executed_rows": [
+      [
+       "ATL",
+       49.79,
+       47.22,
+       -2.57
+      ],
+      [
+       "DEN",
+       52.95,
+       73.38,
+       20.43
+      ]
+     ]
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q21",
+     "function": "DATEADD",
+     "original_error": "Function is outside the analytical allowlist: DATEADD",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    }
+   ]
+  },
+  "qwen4": {
+   "attempts": 112,
+   "original_passes": 37,
+   "corrected_passes": 40,
+   "corrections": [
+    {
+     "batch": "b1-raw-only",
+     "product": "raw_only",
+     "question": "Q06",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": true,
+     "denominator": true,
+     "error_type": null,
+     "rows": 1,
+     "executed_rows": [
+      [
+       "ATL",
+       603,
+       678,
+       66.67,
+       84.22,
+       17.55
+      ]
+     ]
+    },
+    {
+     "batch": "b1-raw-only",
+     "product": "raw_only",
+     "question": "Q23",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": null,
+     "denominator": true,
+     "error_type": null,
+     "rows": 1,
+     "executed_rows": [
+      [
+       230,
+       819,
+       67.83,
+       80.83,
+       "Recommendation: if ARR on-time percent trails DEP, fix inbound aircraft recovery and crew connections into the 06:00-06:59 EWR bank before adding departures."
+      ]
+     ]
+    },
+    {
+     "batch": "b2-raw-metadata",
+     "product": "raw_metadata",
+     "question": "Q02",
+     "function": null,
+     "original_error": "AI provider \"openai\" (openai_chat, model \"qwen4-iq4xs-poly\") returned HTTP 400 [type=invalid_request_error]: save idx_pool: invalid argument",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b2-raw-metadata",
+     "product": "raw_metadata",
+     "question": "Q04F",
+     "function": null,
+     "original_error": "AI provider \"openai\" (openai_chat, model \"qwen4-iq4xs-poly\") returned HTTP 400 [type=invalid_request_error]: save idx_pool: invalid argument",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b2-raw-metadata",
+     "product": "raw_metadata",
+     "question": "Q05",
+     "function": null,
+     "original_error": "AI provider \"openai\" (openai_chat, model \"qwen4-iq4xs-poly\") returned HTTP 400 [type=invalid_request_error]: save idx_pool: invalid argument",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b2-raw-metadata",
+     "product": "raw_metadata",
+     "question": "Q07F",
+     "function": null,
+     "original_error": "AI provider \"openai\" (openai_chat, model \"qwen4-iq4xs-poly\") returned HTTP 400 [type=invalid_request_error]: save idx_pool: invalid argument",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b2-raw-metadata",
+     "product": "raw_metadata",
+     "question": "Q08",
+     "function": null,
+     "original_error": "AI provider \"openai\" (openai_chat, model \"qwen4-iq4xs-poly\") returned HTTP 400 [type=invalid_request_error]: save idx_pool: invalid argument",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b2-raw-metadata",
+     "product": "raw_metadata",
+     "question": "Q10",
+     "function": null,
+     "original_error": "AI provider \"openai\" (openai_chat, model \"qwen4-iq4xs-poly\") returned HTTP 400 [type=invalid_request_error]: save idx_pool: invalid argument",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b2-raw-metadata",
+     "product": "raw_metadata",
+     "question": "Q12",
+     "function": null,
+     "original_error": "AI provider \"openai\" (openai_chat, model \"qwen4-iq4xs-poly\") returned HTTP 400 [type=invalid_request_error]: save idx_pool: invalid argument",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b2-raw-metadata",
+     "product": "raw_metadata",
+     "question": "Q14",
+     "function": null,
+     "original_error": "AI provider \"openai\" (openai_chat, model \"qwen4-iq4xs-poly\") returned HTTP 400 [type=invalid_request_error]: save idx_pool: invalid argument",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b2-raw-metadata",
+     "product": "raw_metadata",
+     "question": "Q16",
+     "function": null,
+     "original_error": "AI provider \"openai\" (openai_chat, model \"qwen4-iq4xs-poly\") returned HTTP 400 [type=invalid_request_error]: save idx_pool: invalid argument",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b2-raw-metadata",
+     "product": "raw_metadata",
+     "question": "Q18F",
+     "function": null,
+     "original_error": "AI provider \"openai\" (openai_chat, model \"qwen4-iq4xs-poly\") returned HTTP 400 [type=invalid_request_error]: save idx_pool: invalid argument",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b2-raw-metadata",
+     "product": "raw_metadata",
+     "question": "Q19",
+     "function": null,
+     "original_error": "AI provider \"openai\" (openai_chat, model \"qwen4-iq4xs-poly\") returned HTTP 400 [type=invalid_request_error]: save idx_pool: invalid argument",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b2-raw-metadata",
+     "product": "raw_metadata",
+     "question": "Q21F",
+     "function": null,
+     "original_error": "AI provider \"openai\" (openai_chat, model \"qwen4-iq4xs-poly\") returned HTTP 400 [type=invalid_request_error]: save idx_pool: invalid argument",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b2-raw-metadata",
+     "product": "raw_metadata",
+     "question": "Q22",
+     "function": null,
+     "original_error": "AI provider \"openai\" (openai_chat, model \"qwen4-iq4xs-poly\") returned HTTP 400 [type=invalid_request_error]: save idx_pool: invalid argument",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b2-raw-metadata",
+     "product": "raw_metadata",
+     "question": "Q23",
+     "function": null,
+     "original_error": "No product relation was referenced.",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b2-raw-metadata",
+     "product": "raw_metadata",
+     "question": "Q24",
+     "function": null,
+     "original_error": "AI provider \"openai\" (openai_chat, model \"qwen4-iq4xs-poly\") returned HTTP 400 [type=invalid_request_error]: save idx_pool: invalid argument",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b3-raw-semantic",
+     "product": "raw_semantic",
+     "question": "Q13",
+     "function": null,
+     "original_error": "Binder Error: Referenced column \"nas_delay\" not found in FROM clause!\nCandidate bindings: \"CarrierDelay\", \"ArrDelay\", \"DepDelay\", \"NASDelay\", \"DivArrDelay\"",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q01",
+     "function": "TIME_TO_STR",
+     "original_error": "Function is outside the analytical allowlist: TIME_TO_STR",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q06",
+     "function": "REGEXP_EXTRACT",
+     "original_error": "Function is outside the analytical allowlist: REGEXP_EXTRACT",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": true,
+     "denominator": true,
+     "error_type": null,
+     "rows": 1,
+     "executed_rows": [
+      [
+       "ATL",
+       603,
+       678,
+       66.67,
+       84.22,
+       17.55
+      ]
+     ]
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q07",
+     "function": "REGEXP_EXTRACT",
+     "original_error": "Function is outside the analytical allowlist: REGEXP_EXTRACT",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": null,
+     "denominator": true,
+     "error_type": "value_or_formula",
+     "rows": 1,
+     "executed_rows": [
+      [
+       2091,
+       2113,
+       77.81,
+       74.3,
+       -3.51
+      ]
+     ]
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q23",
+     "function": "REGEXP_EXTRACT",
+     "original_error": "Function is outside the analytical allowlist: REGEXP_EXTRACT",
+     "correctable": true,
+     "executed": false,
+     "result_pass": false,
+     "execution_error": "Conversion Error: Could not convert string '' to INT32\n\nLINE 25: ...  AND regexp_extract(f.scheduled_departure, '([0-9]{1,2}):', 1)::INTEGER = 6) AS dep_on_time_pct,\n                                                                           ^",
+     "error_type": "query_execution"
+    }
+   ]
+  },
+  "unsloth_iq4xs": {
+   "attempts": 112,
+   "original_passes": 41,
+   "corrected_passes": 44,
+   "corrections": [
+    {
+     "batch": "b1-raw-only",
+     "product": "raw_only",
+     "question": "Q10",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": false,
+     "denominator": false,
+     "error_type": "business_grain",
+     "rows": 1,
+     "executed_rows": [
+      [
+       "ATL",
+       654,
+       1985,
+       88.38,
+       79.09,
+       -9.29
+      ]
+     ]
+    },
+    {
+     "batch": "b3-raw-semantic",
+     "product": "raw_semantic",
+     "question": "Q06",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": true,
+     "denominator": true,
+     "error_type": null,
+     "rows": 1,
+     "executed_rows": [
+      [
+       "ATL",
+       603,
+       678,
+       66.67,
+       84.22,
+       17.55
+      ]
+     ]
+    },
+    {
+     "batch": "b3-raw-semantic",
+     "product": "raw_semantic",
+     "question": "Q07",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": null,
+     "denominator": true,
+     "error_type": null,
+     "rows": 1,
+     "executed_rows": [
+      [
+       2091,
+       2113,
+       77.81,
+       73.92,
+       -3.89
+      ]
+     ]
+    },
+    {
+     "batch": "b3-raw-semantic",
+     "product": "raw_semantic",
+     "question": "Q24",
+     "function": null,
+     "original_error": "Binder Error: Referenced table \"c\" not found!\nCandidate tables: \"__unnamed_pivot\"",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q01",
+     "function": "TIMESTAMP_TRUNC",
+     "original_error": "Function is outside the analytical allowlist: TIMESTAMP_TRUNC",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": true,
+     "denominator": true,
+     "error_type": null,
+     "rows": 2,
+     "executed_rows": [
+      [
+       "AA",
+       1100220,
+       804372,
+       73.11,
+       73.4
+      ],
+      [
+       "AS",
+       231551,
+       176671,
+       76.3,
+       76.18
+      ]
+     ]
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q03",
+     "function": "TIMESTAMP_TRUNC",
+     "original_error": "Function is outside the analytical allowlist: TIMESTAMP_TRUNC",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": false,
+     "denominator": false,
+     "error_type": "result_shape",
+     "rows": 3,
+     "executed_rows": [
+      [
+       "DL",
+       133693,
+       138426,
+       78.59,
+       67.61,
+       -10.98
+      ],
+      [
+       "AA",
+       163667,
+       169929,
+       71.65,
+       65.72,
+       -5.93
+      ],
+      [
+       "AS",
+       36131,
+       38462,
+       76.8,
+       76.35,
+       -0.45
+      ]
+     ]
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q08",
+     "function": null,
+     "original_error": "Binder Error: Values list \"f\" does not have a column named \"dest\"",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q17",
+     "function": null,
+     "original_error": "Binder Error: Referenced column \"dest\" not found in FROM clause!\nCandidate bindings: \"dest_id\", \"destination\", \"destination_city\", \"destination_state\", \"diverted\"",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q21",
+     "function": null,
+     "original_error": "Binder Error: Values list \"m\" does not have a column named \"dest\"",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    }
+   ]
+  },
+  "unsloth_iq3xxs": {
+   "attempts": 112,
+   "original_passes": 46,
+   "corrected_passes": 51,
+   "corrections": [
+    {
+     "batch": "b1-raw-only",
+     "product": "raw_only",
+     "question": "Q04F",
+     "function": null,
+     "original_error": "No product relation was referenced.",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b1-raw-only",
+     "product": "raw_only",
+     "question": "Q07",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": null,
+     "denominator": true,
+     "error_type": null,
+     "rows": 1,
+     "executed_rows": [
+      [
+       2091,
+       2113,
+       77.81,
+       73.92,
+       -3.89
+      ]
+     ]
+    },
+    {
+     "batch": "b1-raw-only",
+     "product": "raw_only",
+     "question": "Q21",
+     "function": "DATE_FROM_PARTS",
+     "original_error": "Function is outside the analytical allowlist: DATE_FROM_PARTS",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": true,
+     "denominator": true,
+     "error_type": null,
+     "rows": 2,
+     "executed_rows": [
+      [
+       "AS",
+       "397",
+       7,
+       0,
+       0
+      ],
+      [
+       "UA",
+       "6162",
+       7,
+       2,
+       0
+      ]
+     ]
+    },
+    {
+     "batch": "b1-raw-only",
+     "product": "raw_only",
+     "question": "Q23",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": null,
+     "denominator": true,
+     "error_type": null,
+     "rows": 1,
+     "executed_rows": [
+      [
+       230,
+       819,
+       67.83,
+       80.83,
+       "Arrival-side bottleneck: protect inbound gates and add arrival buffer for the 0600-0659 EWR bank."
+      ]
+     ]
+    },
+    {
+     "batch": "b3-raw-semantic",
+     "product": "raw_semantic",
+     "question": "Q06",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": false,
+     "denominator": false,
+     "error_type": "business_grain",
+     "rows": 1,
+     "executed_rows": [
+      [
+       "EWR",
+       783,
+       819,
+       85.95,
+       80.83,
+       -5.12
+      ]
+     ]
+    },
+    {
+     "batch": "b3-raw-semantic",
+     "product": "raw_semantic",
+     "question": "Q08",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": true,
+     "denominator": true,
+     "error_type": "value_or_formula",
+     "rows": 2,
+     "executed_rows": [
+      [
+       "ARR",
+       5559,
+       4490,
+       80.77
+      ],
+      [
+       "DEP",
+       7702,
+       6176,
+       80.19
+      ]
+     ]
+    },
+    {
+     "batch": "b3-raw-semantic",
+     "product": "raw_semantic",
+     "question": "Q09",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": true,
+     "denominator": null,
+     "error_type": "value_or_formula",
+     "rows": 2,
+     "executed_rows": [
+      [
+       "ATL",
+       48.09,
+       47.22,
+       -0.87
+      ],
+      [
+       "DEN",
+       75.91,
+       73.19,
+       -2.72
+      ]
+     ]
+    },
+    {
+     "batch": "b3-raw-semantic",
+     "product": "raw_semantic",
+     "question": "Q23",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": null,
+     "denominator": true,
+     "error_type": null,
+     "rows": 1,
+     "executed_rows": [
+      [
+       230,
+       819,
+       67.83,
+       80.83,
+       "Inbound recovery: EWR 06:00-06:59 arrivals lag departures"
+      ]
+     ]
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q01",
+     "function": "TIMESTAMP_TRUNC",
+     "original_error": "Function is outside the analytical allowlist: TIMESTAMP_TRUNC",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": true,
+     "denominator": true,
+     "error_type": null,
+     "rows": 2,
+     "executed_rows": [
+      [
+       "AA",
+       1100220,
+       804372,
+       73.11,
+       73.4
+      ],
+      [
+       "AS",
+       231551,
+       176671,
+       76.3,
+       76.18
+      ]
+     ]
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q07F",
+     "function": "REGEXP_EXTRACT",
+     "original_error": "Function is outside the analytical allowlist: REGEXP_EXTRACT",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": null,
+     "denominator": false,
+     "error_type": "business_denominator",
+     "rows": 1,
+     "executed_rows": [
+      [
+       0,
+       0,
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q07",
+     "function": "STR_POSITION",
+     "original_error": "Function is outside the analytical allowlist: STR_POSITION",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": null,
+     "denominator": true,
+     "error_type": "value_or_formula",
+     "rows": 1,
+     "executed_rows": [
+      [
+       2091,
+       2113,
+       77.81,
+       74.3,
+       -3.51
+      ]
+     ]
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q09",
+     "function": "REGEXP_EXTRACT",
+     "original_error": "Function is outside the analytical allowlist: REGEXP_EXTRACT",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": false,
+     "denominator": null,
+     "error_type": "result_shape",
+     "rows": 0,
+     "executed_rows": []
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q21",
+     "function": null,
+     "original_error": "Parser Error: syntax error at or near \"DAY\"",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    }
+   ]
+  },
+  "unsloth_q4kxl": {
+   "attempts": 112,
+   "original_passes": 42,
+   "corrected_passes": 46,
+   "corrections": [
+    {
+     "batch": "b1-raw-only",
+     "product": "raw_only",
+     "question": "Q06",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": true,
+     "denominator": true,
+     "error_type": null,
+     "rows": 1,
+     "executed_rows": [
+      [
+       "ATL",
+       603,
+       678,
+       66.67,
+       84.22,
+       17.55
+      ]
+     ]
+    },
+    {
+     "batch": "b1-raw-only",
+     "product": "raw_only",
+     "question": "Q07F",
+     "function": null,
+     "original_error": "No product relation was referenced.",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b1-raw-only",
+     "product": "raw_only",
+     "question": "Q08",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": true,
+     "denominator": true,
+     "error_type": null,
+     "rows": 2,
+     "executed_rows": [
+      [
+       "ARR",
+       5559,
+       4490,
+       80.77
+      ],
+      [
+       "DEP",
+       7702,
+       6184,
+       80.29
+      ]
+     ]
+    },
+    {
+     "batch": "b1-raw-only",
+     "product": "raw_only",
+     "question": "Q19",
+     "function": null,
+     "original_error": "Binder Error: Referenced column \"Year\" not found in FROM clause!\nCandidate bindings: \"IATA_Code_Marketing_Airline\", \"diversion_airport\", \"Flight_Number_Marketing_Airline\"",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b2-raw-metadata",
+     "product": "raw_metadata",
+     "question": "Q08",
+     "function": null,
+     "original_error": "Binder Error: Values list \"f\" does not have a column named \"CRSDepTimeBlk\"",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b2-raw-metadata",
+     "product": "raw_metadata",
+     "question": "Q09",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": true,
+     "denominator": null,
+     "error_type": "value_or_formula",
+     "rows": 2,
+     "executed_rows": [
+      [
+       "ATL",
+       46.73,
+       47.79,
+       1.06
+      ],
+      [
+       "DEN",
+       21.13,
+       24.21,
+       3.08
+      ]
+     ]
+    },
+    {
+     "batch": "b2-raw-metadata",
+     "product": "raw_metadata",
+     "question": "Q20",
+     "function": "EXISTS",
+     "original_error": "Function is outside the analytical allowlist: EXISTS",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": false,
+     "denominator": null,
+     "error_type": "business_grain",
+     "rows": 2,
+     "executed_rows": [
+      [
+       "AS",
+       "AS",
+       "397",
+       "MCO",
+       250
+      ],
+      [
+       "UA",
+       "YV",
+       "6162",
+       "RIC",
+       202
+      ]
+     ]
+    },
+    {
+     "batch": "b3-raw-semantic",
+     "product": "raw_semantic",
+     "question": "Q06",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": false,
+     "denominator": false,
+     "error_type": "result_shape",
+     "rows": 3,
+     "executed_rows": [
+      [
+       "ATL",
+       603,
+       678,
+       66.67,
+       84.22,
+       17.55
+      ],
+      [
+       "EWR",
+       230,
+       819,
+       67.83,
+       80.83,
+       13.0
+      ],
+      [
+       "DEN",
+       873,
+       1205,
+       90.84,
+       86.89,
+       -3.95
+      ]
+     ]
+    },
+    {
+     "batch": "b3-raw-semantic",
+     "product": "raw_semantic",
+     "question": "Q07F",
+     "function": null,
+     "original_error": "No product relation was referenced.",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b3-raw-semantic",
+     "product": "raw_semantic",
+     "question": "Q08",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": true,
+     "denominator": true,
+     "error_type": null,
+     "rows": 2,
+     "executed_rows": [
+      [
+       "ARR",
+       5559,
+       4490,
+       80.77
+      ],
+      [
+       "DEP",
+       7702,
+       6184,
+       80.29
+      ]
+     ]
+    },
+    {
+     "batch": "b3-raw-semantic",
+     "product": "raw_semantic",
+     "question": "Q10",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": false,
+     "denominator": false,
+     "error_type": "result_shape",
+     "rows": 3,
+     "executed_rows": [
+      [
+       "ATL",
+       678,
+       2113,
+       85.25,
+       74.3,
+       -10.95
+      ],
+      [
+       "EWR",
+       819,
+       876,
+       82.17,
+       75.23,
+       -6.95
+      ],
+      [
+       "DEN",
+       1205,
+       2011,
+       86.97,
+       81.25,
+       -5.72
+      ]
+     ]
+    },
+    {
+     "batch": "b3-raw-semantic",
+     "product": "raw_semantic",
+     "question": "Q22",
+     "function": "TIMESTAMP_TRUNC",
+     "original_error": "Function is outside the analytical allowlist: TIMESTAMP_TRUNC",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": null,
+     "denominator": true,
+     "error_type": null,
+     "rows": 1,
+     "executed_rows": [
+      [
+       651799,
+       8315,
+       676807,
+       19574,
+       1.62,
+       135.41
+      ]
+     ]
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q01",
+     "function": "TIMESTAMP_TRUNC",
+     "original_error": "Function is outside the analytical allowlist: TIMESTAMP_TRUNC",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": false,
+     "denominator": false,
+     "error_type": "result_shape",
+     "rows": 0,
+     "executed_rows": []
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q08",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": true,
+     "denominator": false,
+     "error_type": "business_denominator",
+     "rows": 2,
+     "executed_rows": [
+      [
+       "ARR",
+       409,
+       253,
+       61.86
+      ],
+      [
+       "DEP",
+       330,
+       287,
+       86.97
+      ]
+     ]
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q10",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": false,
+     "denominator": false,
+     "error_type": "result_shape",
+     "rows": 3,
+     "executed_rows": [
+      [
+       "EWR",
+       1243,
+       401,
+       85.2,
+       75.81,
+       -9.39
+      ],
+      [
+       "DEN",
+       1741,
+       1895,
+       91.1,
+       82.06,
+       -9.04
+      ],
+      [
+       "ATL",
+       3899,
+       1282,
+       80.53,
+       73.71,
+       -6.82
+      ]
+     ]
+    }
+   ]
+  },
+  "unsloth_q5kxl": {
+   "attempts": 112,
+   "original_passes": 38,
+   "corrected_passes": 44,
+   "corrections": [
+    {
+     "batch": "b1-raw-only",
+     "product": "raw_only",
+     "question": "Q06",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": true,
+     "denominator": true,
+     "error_type": null,
+     "rows": 1,
+     "executed_rows": [
+      [
+       "ATL",
+       603,
+       678,
+       66.67,
+       84.22,
+       17.55
+      ]
+     ]
+    },
+    {
+     "batch": "b1-raw-only",
+     "product": "raw_only",
+     "question": "Q07F",
+     "function": null,
+     "original_error": "No product relation was referenced.",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b1-raw-only",
+     "product": "raw_only",
+     "question": "Q08",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": true,
+     "denominator": true,
+     "error_type": null,
+     "rows": 2,
+     "executed_rows": [
+      [
+       "ARR",
+       5559,
+       4490,
+       80.77
+      ],
+      [
+       "DEP",
+       7702,
+       6184,
+       80.29
+      ]
+     ]
+    },
+    {
+     "batch": "b1-raw-only",
+     "product": "raw_only",
+     "question": "Q09",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": true,
+     "denominator": null,
+     "error_type": "value_or_formula",
+     "rows": 2,
+     "executed_rows": [
+      [
+       "ATL",
+       53.27,
+       52.31,
+       -0.96
+      ],
+      [
+       "DEN",
+       78.6,
+       75.99,
+       -2.62
+      ]
+     ]
+    },
+    {
+     "batch": "b1-raw-only",
+     "product": "raw_only",
+     "question": "Q23",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": null,
+     "denominator": true,
+     "error_type": "value_or_formula",
+     "rows": 1,
+     "executed_rows": [
+      [
+       230,
+       819,
+       70.91,
+       84.55,
+       "Protect the 06:00-06:59 EWR bank: inbound arrivals trail departures, so add gate/crew buffer and earlier pushback to shield connections."
+      ]
+     ]
+    },
+    {
+     "batch": "b2-raw-metadata",
+     "product": "raw_metadata",
+     "question": "Q05",
+     "function": "EXISTS",
+     "original_error": "Function is outside the analytical allowlist: EXISTS",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": true,
+     "denominator": false,
+     "error_type": "business_denominator",
+     "rows": 3,
+     "executed_rows": [
+      [
+       "DL",
+       20874,
+       16120,
+       77.23
+      ],
+      [
+       "UA",
+       26521,
+       20044,
+       75.58
+      ],
+      [
+       "operating",
+       63914,
+       49578,
+       77.57
+      ]
+     ]
+    },
+    {
+     "batch": "b2-raw-metadata",
+     "product": "raw_metadata",
+     "question": "Q10",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": false,
+     "denominator": false,
+     "error_type": "result_shape",
+     "rows": 1,
+     "executed_rows": [
+      [
+       "EWR",
+       "06:00-06:59",
+       "09:00-09:59",
+       1198,
+       382,
+       88.4,
+       79.58,
+       -8.82
+      ]
+     ]
+    },
+    {
+     "batch": "b3-raw-semantic",
+     "product": "raw_semantic",
+     "question": "Q03",
+     "function": "TIMESTAMP_TRUNC",
+     "original_error": "Function is outside the analytical allowlist: TIMESTAMP_TRUNC",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": false,
+     "denominator": false,
+     "error_type": "result_shape",
+     "rows": 3,
+     "executed_rows": [
+      [
+       "DL",
+       133693,
+       138426,
+       78.59,
+       67.61,
+       -10.98
+      ],
+      [
+       "AA",
+       163667,
+       169929,
+       71.65,
+       65.72,
+       -5.93
+      ],
+      [
+       "AS",
+       36131,
+       38462,
+       76.8,
+       76.35,
+       -0.45
+      ]
+     ]
+    },
+    {
+     "batch": "b3-raw-semantic",
+     "product": "raw_semantic",
+     "question": "Q06",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": true,
+     "denominator": true,
+     "error_type": null,
+     "rows": 1,
+     "executed_rows": [
+      [
+       "ATL",
+       603,
+       678,
+       66.67,
+       84.22,
+       17.55
+      ]
+     ]
+    },
+    {
+     "batch": "b3-raw-semantic",
+     "product": "raw_semantic",
+     "question": "Q07",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": null,
+     "denominator": true,
+     "error_type": null,
+     "rows": 1,
+     "executed_rows": [
+      [
+       2091,
+       2113,
+       77.81,
+       73.92,
+       -3.89
+      ]
+     ]
+    },
+    {
+     "batch": "b3-raw-semantic",
+     "product": "raw_semantic",
+     "question": "Q08",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": true,
+     "denominator": false,
+     "error_type": "business_denominator",
+     "rows": 2,
+     "executed_rows": [
+      [
+       "ARR",
+       5298,
+       4490,
+       84.75
+      ],
+      [
+       "DEP",
+       7424,
+       6176,
+       83.19
+      ]
+     ]
+    },
+    {
+     "batch": "b3-raw-semantic",
+     "product": "raw_semantic",
+     "question": "Q10",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": false,
+     "denominator": false,
+     "error_type": "result_shape",
+     "rows": 3,
+     "executed_rows": [
+      [
+       "EWR",
+       1243,
+       401,
+       85.2,
+       75.81,
+       -9.39
+      ],
+      [
+       "DEN",
+       1741,
+       1895,
+       91.1,
+       82.06,
+       -9.04
+      ],
+      [
+       "ATL",
+       3899,
+       1282,
+       80.53,
+       73.71,
+       -6.82
+      ]
+     ]
+    },
+    {
+     "batch": "b3-raw-semantic",
+     "product": "raw_semantic",
+     "question": "Q21",
+     "function": "DATEDIFF",
+     "original_error": "Function is outside the analytical allowlist: DATEDIFF",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b3-raw-semantic",
+     "product": "raw_semantic",
+     "question": "Q22",
+     "function": "TIMESTAMP_TRUNC",
+     "original_error": "Function is outside the analytical allowlist: TIMESTAMP_TRUNC",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": null,
+     "denominator": true,
+     "error_type": null,
+     "rows": 1,
+     "executed_rows": [
+      [
+       651799,
+       8315,
+       676807,
+       19574,
+       1.62,
+       135.41
+      ]
+     ]
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q01",
+     "function": "TIMESTAMP_TRUNC",
+     "original_error": "Function is outside the analytical allowlist: TIMESTAMP_TRUNC",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": true,
+     "denominator": true,
+     "error_type": null,
+     "rows": 2,
+     "executed_rows": [
+      [
+       "AA",
+       1100220,
+       804372,
+       73.11,
+       73.4
+      ],
+      [
+       "AS",
+       231551,
+       176671,
+       76.3,
+       76.18
+      ]
+     ]
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q06",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": false,
+     "denominator": false,
+     "error_type": "result_shape",
+     "rows": 3,
+     "executed_rows": [
+      [
+       "DEN",
+       873,
+       1205,
+       90.84,
+       11.54,
+       -79.3
+      ],
+      [
+       "ATL",
+       603,
+       678,
+       66.67,
+       12.24,
+       -54.42
+      ],
+      [
+       "EWR",
+       230,
+       819,
+       67.83,
+       14.77,
+       -53.05
+      ]
+     ]
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q07F",
+     "function": null,
+     "original_error": "No product relation was referenced.",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q07",
+     "function": "REGEXP_EXTRACT",
+     "original_error": "Function is outside the analytical allowlist: REGEXP_EXTRACT",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": null,
+     "denominator": true,
+     "error_type": "value_or_formula",
+     "rows": 1,
+     "executed_rows": [
+      [
+       2091,
+       2113,
+       77.81,
+       74.3,
+       -3.51
+      ]
+     ]
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q08",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": true,
+     "denominator": true,
+     "error_type": "value_or_formula",
+     "rows": 2,
+     "executed_rows": [
+      [
+       "ARR",
+       5559,
+       4490,
+       80.77
+      ],
+      [
+       "DEP",
+       7702,
+       6162,
+       80.01
+      ]
+     ]
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q09",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": true,
+     "denominator": null,
+     "error_type": "value_or_formula",
+     "rows": 2,
+     "executed_rows": [
+      [
+       "ATL",
+       48.09,
+       43.23,
+       -4.86
+      ],
+      [
+       "DEN",
+       75.91,
+       23.45,
+       -52.46
+      ]
+     ]
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q19",
+     "function": "EXPLODE",
+     "original_error": "Function is outside the analytical allowlist: EXPLODE",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q21F",
+     "function": null,
+     "original_error": "Binder Error: Values list \"m\" does not have a column named \"dest\"",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    }
+   ]
+  },
+  "unsloth_q6kxl": {
+   "attempts": 112,
+   "original_passes": 48,
+   "corrected_passes": 50,
+   "corrections": [
+    {
+     "batch": "b1-raw-only",
+     "product": "raw_only",
+     "question": "Q07",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": null,
+     "denominator": true,
+     "error_type": "value_or_formula",
+     "rows": 1,
+     "executed_rows": [
+      [
+       2091,
+       2113,
+       83.22,
+       78.57,
+       -4.65
+      ]
+     ]
+    },
+    {
+     "batch": "b1-raw-only",
+     "product": "raw_only",
+     "question": "Q08",
+     "function": "REGEXP_EXTRACT",
+     "original_error": "Function is outside the analytical allowlist: REGEXP_EXTRACT",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": true,
+     "denominator": false,
+     "error_type": "business_denominator",
+     "rows": 2,
+     "executed_rows": [
+      [
+       "ARR",
+       5301,
+       4490,
+       84.7
+      ],
+      [
+       "DEP",
+       7440,
+       6184,
+       83.12
+      ]
+     ]
+    },
+    {
+     "batch": "b1-raw-only",
+     "product": "raw_only",
+     "question": "Q11",
+     "function": null,
+     "original_error": "No product relation was referenced.",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b1-raw-only",
+     "product": "raw_only",
+     "question": "Q23",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": null,
+     "denominator": true,
+     "error_type": null,
+     "rows": 1,
+     "executed_rows": [
+      [
+       230,
+       819,
+       67.83,
+       80.83,
+       "Inbound 06:00-06:59 bank is the weaker link: pre-position gates, crews and catering for EWR arrivals before the 06:00 push."
+      ]
+     ]
+    },
+    {
+     "batch": "b2-raw-metadata",
+     "product": "raw_metadata",
+     "question": "Q09",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": true,
+     "denominator": null,
+     "error_type": "value_or_formula",
+     "rows": 2,
+     "executed_rows": [
+      [
+       "ATL",
+       53.27,
+       52.31,
+       -0.96
+      ],
+      [
+       "DEN",
+       78.6,
+       75.99,
+       -2.62
+      ]
+     ]
+    },
+    {
+     "batch": "b2-raw-metadata",
+     "product": "raw_metadata",
+     "question": "Q10",
+     "function": null,
+     "original_error": "Binder Error: Values list \"f\" does not have a column named \"CRSDepTimeBlk\"",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b3-raw-semantic",
+     "product": "raw_semantic",
+     "question": "Q08",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": true,
+     "grain": true,
+     "denominator": true,
+     "error_type": null,
+     "rows": 2,
+     "executed_rows": [
+      [
+       "ARR",
+       5559,
+       4490,
+       80.77
+      ],
+      [
+       "DEP",
+       7702,
+       6184,
+       80.29
+      ]
+     ]
+    },
+    {
+     "batch": "b3-raw-semantic",
+     "product": "raw_semantic",
+     "question": "Q21F",
+     "function": null,
+     "original_error": "No product relation was referenced.",
+     "correctable": false,
+     "executed": false,
+     "result_pass": false,
+     "error_type": "uncorrectable"
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q01",
+     "function": "TIMESTAMP_TRUNC",
+     "original_error": "Function is outside the analytical allowlist: TIMESTAMP_TRUNC",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": false,
+     "denominator": false,
+     "error_type": "result_shape",
+     "rows": 0,
+     "executed_rows": []
+    },
+    {
+     "batch": "b4-star-semantic",
+     "product": "star_semantic",
+     "question": "Q10",
+     "function": "PAD",
+     "original_error": "Function is outside the analytical allowlist: PAD",
+     "correctable": true,
+     "executed": true,
+     "result_pass": false,
+     "grain": false,
+     "denominator": false,
+     "error_type": "business_grain",
+     "rows": 1,
+     "executed_rows": [
+      [
+       "EWR",
+       1243,
+       401,
+       85.2,
+       75.81,
+       -9.39
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

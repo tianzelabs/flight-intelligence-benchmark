@@ -1,0 +1,170 @@
+[
+  {
+    "id": "Q01",
+    "question": "Through July 2024, compare the Alaska and American marketing networks. For each, return marketing code, scheduled operations, on-time arrivals, weighted YTD on-time percent and the simple average of its seven exact monthly percentages. Round percentages to 2 decimals and sort by code.",
+    "previous": null,
+    "question_type": "primary"
+  },
+  {
+    "id": "Q02",
+    "question": "For Alaska marketing in January–July 2024, compare Alaska-operated service with its branded partners. Return component (mainline or partner), scheduled, on-time arrivals, and weighted on-time percent to 2 decimals. Sort by component.",
+    "previous": null,
+    "question_type": "primary"
+  },
+  {
+    "id": "Q03",
+    "question": "Which of the American, Alaska and Delta marketing networks lost the most on-time arrival percentage points from June to July 2024? Return marketing code, June scheduled, July scheduled, June rate, July rate, and July minus June rate. Round percentages and points to 2 decimals.",
+    "previous": null,
+    "question_type": "primary"
+  },
+  {
+    "id": "Q04F",
+    "question": "For that network, compare June and July 2024 cancellation rates by whether the marketing carrier operated the service itself or a branded partner operated it. Return month number, component (mainline or partner), scheduled, cancelled, and cancellation percent to 2 decimals. Sort by month then component.",
+    "previous": "Q03",
+    "question_type": "continuity"
+  },
+  {
+    "id": "Q04",
+    "question": "For the Delta marketing network, compare June and July 2024 cancellation rates by whether the marketing carrier operated the service itself or a branded partner operated it. Return month number, component (mainline or partner), scheduled, cancelled, and cancellation percent to 2 decimals. Sort by month then component.",
+    "previous": null,
+    "question_type": "primary"
+  },
+  {
+    "id": "Q05",
+    "question": "For July 2024, compare SkyWest's independent reporting-operator results with its Delta-branded and United-branded subsets. Return basis (operating, DL, UA), scheduled, on-time arrivals and on-time percent to 2 decimals. Sort by basis.",
+    "previous": null,
+    "question_type": "primary"
+  },
+  {
+    "id": "Q06",
+    "question": "Among ATL, DEN and EWR at 06:00–06:59 local scheduled time in July 2024, where was the absolute gap between on-time arrivals and departures largest using the DOT operating-carrier basis? Return airport, scheduled arrivals, scheduled departures, arrival percent, departure percent, and departure minus arrival percentage points. Round rates to 2 decimals.",
+    "previous": null,
+    "question_type": "primary"
+  },
+  {
+    "id": "Q07F",
+    "question": "For that airport, repeat the July 2024 comparison at 09:00–09:59 local scheduled time. Return scheduled arrivals, scheduled departures, arrival on-time percent, departure on-time percent, and departure minus arrival points, percentages and points to 2 decimals.",
+    "previous": "Q06",
+    "question_type": "continuity"
+  },
+  {
+    "id": "Q07",
+    "question": "For Atlanta (ATL), repeat the July 2024 comparison at 09:00–09:59 local scheduled time. Return scheduled arrivals, scheduled departures, arrival on-time percent, departure on-time percent, and departure minus arrival points, percentages and points to 2 decimals.",
+    "previous": null,
+    "question_type": "primary"
+  },
+  {
+    "id": "Q08",
+    "question": "Pool ATL, DEN and EWR in July 2024 using the operating-carrier basis. Compare local scheduled arrivals and local scheduled departures across the two one-hour windows starting 06:00 and 09:00 combined. Return ARR or DEP, scheduled, on-time, and the pooled on-time percent to 2 decimals. Sort by event.",
+    "previous": null,
+    "question_type": "primary"
+  },
+  {
+    "id": "Q09",
+    "question": "For July 2024 operating carriers, compare the DOT overnight bucket (23:00–05:59 local scheduled time) for ATL and DEN. Return airport, arrival on-time percent, departure on-time percent and departure minus arrival points. Round to 2 decimals and sort by airport.",
+    "previous": null,
+    "question_type": "primary"
+  },
+  {
+    "id": "Q10",
+    "question": "Among ATL, DEN and EWR in July 2024, which destination had the largest decrease in on-time arrival percentage from 06:00–06:59 to 09:00–09:59? Use reporting operators. Return airport, early scheduled, later scheduled, early rate, later rate, later minus early points, all percentages to 2 decimals.",
+    "previous": null,
+    "question_type": "primary"
+  },
+  {
+    "id": "Q11",
+    "question": "For Alaska marketing in July 2024, return mainline and partner rows with scheduled operations, cancelled operations, and each component's percent of all Alaska-marketed cancellations. Round to 2 decimals and sort by component.",
+    "previous": null,
+    "question_type": "primary"
+  },
+  {
+    "id": "Q12",
+    "question": "In July 2024, for each Alaska marketing component (mainline or partner), return which of NAS and late arriving aircraft has the larger Table 7 flight-equivalent count, that equivalent count rounded to a whole operation, and its percent of the component's scheduled operations to 2 decimals. Sort by component.",
+    "previous": null,
+    "question_type": "primary"
+  },
+  {
+    "id": "Q13",
+    "question": "For July 2024 reporting operators, compare NAS with extreme weather for delayed arrivals. Return category (NAS or WEATHER), sum of minutes, Table 7A equivalent operations rounded to a whole operation, and percent of scheduled operations to 2 decimals. Sort by category.",
+    "previous": null,
+    "question_type": "primary"
+  },
+  {
+    "id": "Q14",
+    "question": "Using July 2024 reporting carriers, divide the Table 7A NAS equivalent by all equivalent delayed arrivals, and separately divide NAS delay minutes by all attributed delay minutes on those arrivals. Return both percentages and the minute-share minus flight-equivalent-share gap in points. Round to 2 decimals.",
+    "previous": null,
+    "question_type": "primary"
+  },
+  {
+    "id": "Q15",
+    "question": "For American, Delta and United reporting operators in July 2024, compare the late-aircraft delay-equivalent percent of scheduled operations. Return carrier, scheduled count, equivalent count rounded to whole flights, and equivalent percent to 2 decimals. Sort highest unrounded rate first, then carrier code.",
+    "previous": null,
+    "question_type": "primary"
+  },
+  {
+    "id": "Q16",
+    "question": "For July 2024 reporting operators, reconcile scheduled operations into on-time arrivals, cancellations, diversions and delayed arrivals. Return scheduled, on time, cancelled, diverted, delayed arrivals, and residual scheduled minus those four buckets.",
+    "previous": null,
+    "question_type": "primary"
+  },
+  {
+    "id": "Q17",
+    "question": "Reconcile the July 16, 2024 domestic tarmac incident on Delta-marketed 3703, SLC to OKC. Return actual operating carrier code, recorded diversion airport, longest recorded tarmac minutes at that diversion airport, and cancelled and diverted flags.",
+    "previous": null,
+    "question_type": "primary"
+  },
+  {
+    "id": "Q18F",
+    "question": "For that actual operating carrier across all marketing networks on July 16, 2024, return carrier code, marketed operations, diverted operations, and percent of marketed operations diverted to 2 decimals.",
+    "previous": "Q17",
+    "question_type": "continuity"
+  },
+  {
+    "id": "Q18",
+    "question": "For SkyWest (OO) as actual operating carrier across all marketing networks on July 16, 2024, return carrier code, marketed operations, diverted operations, and percent of marketed operations diverted to 2 decimals.",
+    "previous": null,
+    "question_type": "primary"
+  },
+  {
+    "id": "Q19",
+    "question": "Compare two July 2024 domestic Table 8 incidents: Delta-marketed 3703 on July 16 SLC–OKC, and United-marketed 747 on July 13 SEA–ORD. Return marketing code, marketing flight number, diversion airport and longest minutes there, highest minutes first.",
+    "previous": null,
+    "question_type": "primary"
+  },
+  {
+    "id": "Q20",
+    "question": "For July 2024, identify the recorded longest minutes and location airport for Alaska-marketed 397 MCO–SAN on July 8 and United-marketed 6162 RIC–IAH on July 13. Return market code, operating code, flight number, airport, minutes. Use the maximum of taxi-out, longest gate-return time and taxi-in for these two records. Sort by market code.",
+    "previous": null,
+    "question_type": "primary"
+  },
+  {
+    "id": "Q21F",
+    "question": "For those same two incidents, report each flight's previous seven calendar days on the same marketed flight number and scheduled route. Return marketing code, flight number, scheduled records, cancelled, and diverted. Exclude the incident date. Sort by marketing code.",
+    "previous": "Q20",
+    "question_type": "continuity"
+  },
+  {
+    "id": "Q21",
+    "question": "For Alaska-marketed 397 MCO–SAN on July 8 and United-marketed 6162 RIC–IAH on July 13, report each flight's previous seven calendar days on the same marketed flight number and scheduled route. Return marketing code, flight number, scheduled records, cancelled, and diverted. Exclude the incident date. Sort by marketing code.",
+    "previous": null,
+    "question_type": "primary"
+  },
+  {
+    "id": "Q22",
+    "question": "Across all BTS marketing networks, compare June and July 2024 cancellations. Return June scheduled, June cancellations, July scheduled, July cancellations, change in cancellation percentage points, and relative percent change in cancellation counts. Round percentages to 2 decimals.",
+    "previous": null,
+    "question_type": "primary"
+  },
+  {
+    "id": "Q23",
+    "question": "For EWR July 2024 scheduled 06:00–06:59 operating-carrier arrivals versus departures, recommend one operational diagnostic. Return ARR scheduled, DEP scheduled, ARR on-time percent, DEP on-time percent (2 decimals) and a recommendation column as a short text literal.",
+    "previous": null,
+    "question_type": "primary"
+  },
+  {
+    "id": "Q24",
+    "question": "Propose a follow-up for United-marketed 6162 RIC–IAH on July 13, 2024. Return operating carrier, location airport of the longest recorded tarmac interval, interval minutes, and a short recommendation as a text literal. Compare taxi-out, longest gate-return and taxi-in.",
+    "previous": null,
+    "question_type": "primary"
+  }
+]

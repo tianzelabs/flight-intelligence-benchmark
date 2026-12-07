@@ -1,0 +1,35 @@
+# Limitations and known issues
+
+We would rather publish the weaknesses than have someone else find them.
+
+## Gold answers
+
+- The 24 questions were written for this benchmark; DOT publishes data and report tables, not a question bank. Answers are either printed cells (verified against the ATCR PDFs) or derivations from the official microdata. For derived items, gold is our reference implementation, reconciled to official aggregates; an independent second implementation reproduces all 28 items, but both are ours.
+- **Q01 has a genuine specification ambiguity.** The report prints one-decimal monthly rates; a simple average of those cells gives AS 76.19, while the exact microdata gives 76.18. Gold uses 76.18. Both readings are defensible.
+- Q14 has two possible denominators (181,863 allocated flight-equivalents versus 181,865 delayed arrivals). Both give 23.11% at two decimals; the gold text now names the allocated denominator.
+- Q23 and Q24 include a free-text recommendation. Only the numeric and categorical columns are compared exactly; the recommendation is recorded for rubric review and is not part of the pass count.
+
+## Harness
+
+- **The frozen SQL guard was stricter than necessary.** Its function allowlist omitted harmless read-only functions (`EXISTS`, `REGEXP_EXTRACT`, `LPAD`, `STR_POSITION`, `TIMESTAMP_TRUNC`, `DATE_FROM_PARTS`). Attempts rejected only for that reason are reported separately: the as-run score counts them as failures, and the guard-corrected score re-executes the stored SQL under the same boundary with those functions allowed. The corrected figure is a sensitivity check, not a replacement.
+- One star-schema attempt used `DATEADD`, which DuckDB does not implement; that is a genuine model error and is not corrected.
+- **Transport failures are infrastructure, not answers.** The Qwen4 PolyStrata endpoint returned HTTP 400 `save idx_pool: invalid argument` on 14 attempts in one batch before generating anything. The endpoint was restarted with its conversation cache disabled and those attempts were replayed in a separate batch; the original records are kept. The as-run number still counts the originals as failures, so Qwen4’s primary figure is conservative.
+- Some items lack denominator witnesses (Q09, Q12–Q14, Q17, Q19, Q20, Q24) and Q14 has none at all. The exact value comparison still catches wrong answers, but the diagnostic tells you less.
+- Truncated (>1000 rows) and interrupted attempts were labelled `request_or_sql_rejection` in the frozen runner; `../grader/hardened.py` re-labels them post hoc.
+- The audit forwarder records the system-prompt hash but the frozen runner does not assert it; `../grader/hardened.py` performs that assertion offline and it passes for every request.
+
+## Question design
+
+- The four follow-ups (Q04F, Q07F, Q18F, Q21F) have the same expected values as their standalone twins, so they test context linkage rather than value isolation.
+- `semantic.monthly` contains the July aggregate that answers Q16, so the two semantic products can answer it by lookup. That weakens Q16 as a capability signal for those products.
+- Q12–Q15 (delay minutes converted to flight-equivalents) failed on both semantic products for every completed profile. Whatever the semantic layer communicates, it did not convey that concept; this is a finding, not a scoring bug.
+
+## Deployment comparisons
+
+- The seven profiles are not a controlled quantization study. Strata, PolyStrata and llama.cpp HIP are different engines; IQ3_XXS also differs in KV type, MTP, expert placement and load mode. Scores are deployment results on one GPU, not a ranking of quantizations in general.
+- Qwen4 and Qwen3.8 differ ~23× in latency and ~12× in reasoning text at the same requested effort. That is reported as an observed behaviour of these deployments, not as an intrinsic model property.
+- One GPU, one data set, 24 questions. Nothing here is a general leaderboard.
+
+## Reporting
+
+- All reported scores are as-run under the frozen protocol, with the two sensitivity passes (guard correction and grading hardening) published beside them. The hardened pass flipped three fail→pass cases (categorical case and one ordering rule) and no pass→fail.

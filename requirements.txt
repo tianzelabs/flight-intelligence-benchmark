@@ -1,0 +1,10 @@
+# Runtime and benchmark
+duckdb==2.0.1
+sqlglot==30.38.0
+
+# Warehouse build (dbt + MetricFlow on ClickHouse)
+dbt-core==1.11.17
+dbt-clickhouse==1.9.8
+dbt-metricflow==0.16.0
+metricflow==0.214.0
+clickhouse-connect==1.14.0

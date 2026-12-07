@@ -1,0 +1,22 @@
+21:11:09  Running with dbt=1.11.17
+21:11:09  Registered adapter: clickhouse=1.9.8
+21:11:09  Found 3 models, 2 data tests, 3 sources, 16 metrics, 486 macros, 2 semantic models
+21:11:09  
+21:11:09  Concurrency: 1 threads (target='isolated')
+21:11:09  
+21:11:10  1 of 5 START sql table model `dot_round2_raw_semantic`.`dim_dates` ............. [RUN]
+21:11:10  1 of 5 OK created sql table model `dot_round2_raw_semantic`.`dim_dates` ........ [OK in 0.16s]
+21:11:10  2 of 5 START sql view model `dot_round2_raw_semantic`.`raw_marketing_detail` ... [RUN]
+21:11:10  2 of 5 OK created sql view model `dot_round2_raw_semantic`.`raw_marketing_detail`  [OK in 0.07s]
+21:11:10  3 of 5 START sql view model `dot_round2_raw_semantic`.`raw_operating_detail` ... [RUN]
+21:11:10  3 of 5 OK created sql view model `dot_round2_raw_semantic`.`raw_operating_detail`  [OK in 0.04s]
+21:11:10  4 of 5 START test not_null_dim_dates_date_day .................................. [RUN]
+21:11:10  4 of 5 PASS not_null_dim_dates_date_day ........................................ [PASS in 0.04s]
+21:11:10  5 of 5 START test unique_dim_dates_date_day .................................... [RUN]
+21:11:10  5 of 5 PASS unique_dim_dates_date_day .......................................... [PASS in 0.03s]
+21:11:10  
+21:11:10  Finished running 1 table model, 2 data tests, 2 view models in 0 hours 0 minutes and 0.70 seconds (0.70s).
+21:11:10  
+21:11:10  Completed successfully
+21:11:10  
+21:11:10  Done. PASS=5 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=5

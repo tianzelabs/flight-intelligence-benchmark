@@ -1,0 +1,28 @@
+{
+  "unit": "dot-strata-restored-q4-maint-20261206.service",
+  "active": "active",
+  "pid": 691541,
+  "engine_pid": 691564,
+  "listener": "127.0.0.1:8080",
+  "model": "qwen3.8-flash-next-unsloth-ud-iq4_xs-v31",
+  "preset_sha256": "e7940f8e672b19292336065801dd24527df515796f8016d5ad42c9ee23bf67d8",
+  "argv_sha256": "7c8fb089f90a0cfb436df389ce0ead6e5c5cb7ad8cf955d8d7e32086571b21f6",
+  "cwd": "/home/user",
+  "parallel": 2,
+  "context": 131072,
+  "reasoning_effort": "high",
+  "engine_batch": 2,
+  "mtp": true,
+  "batch_mtp": true,
+  "authenticated_list": true,
+  "previous_one_shot_restart_file_exists": false,
+  "gpu": {
+    "gpu_busy_percent": 0,
+    "mem_info_vram_used": 24751280128,
+    "mem_info_vram_total": 25753026560
+  },
+  "queue": {
+    "in": 0,
+    "running": 0
+  }
+}

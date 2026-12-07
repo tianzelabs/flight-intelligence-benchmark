@@ -1,0 +1,14 @@
+{
+  "dot_round2_raw": {
+    "files": 3,
+    "sha256": "a53eaa7fd7a3a95b05db96bd50425b71105daa5c9c8c227a8e8f553a96078b7b"
+  },
+  "dot_round2_raw_semantic": {
+    "files": 3,
+    "sha256": "d1bc5dde2ca247c5e36d5320d8b5415797b0d94c558364836e27812ba1fbf59d"
+  },
+  "dot_round2_star": {
+    "files": 8,
+    "sha256": "7ae09484d6ca6ba7e2797f6e11c138a3133e169d9e53ee0cc3f1e24310b316d5"
+  }
+}

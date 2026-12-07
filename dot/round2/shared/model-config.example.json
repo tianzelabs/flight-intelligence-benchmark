@@ -1,0 +1,79 @@
+{
+  "qwen38": {
+    "base_url": "http://127.0.0.1:18780/v1",
+    "model": "qwen3.8-flash-next-unsloth-ud-iq4_xs-v31",
+    "parameters": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 16384,
+      "reasoning_effort": "high"
+    },
+    "api_key_env": "DOT_QWEN38_API_KEY"
+  },
+  "qwen4": {
+    "base_url": "http://127.0.0.1:18797/v1",
+    "model": "qwen4-iq4xs-poly",
+    "parameters": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 16384,
+      "reasoning_effort": "high"
+    },
+    "api_key_env": "DOT_QWEN4_API_KEY"
+  },
+  "unsloth_iq3xxs": {
+    "base_url": "http://127.0.0.1:18715/v1",
+    "model": "qwen4-35b-a3b-unsloth-ud-iq3_xxs",
+    "parameters": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 16384,
+      "reasoning_effort": "high"
+    },
+    "api_key_env": "DOT_UNSLOTH_API_KEY"
+  },
+  "unsloth_iq4xs": {
+    "base_url": "http://127.0.0.1:18715/v1",
+    "model": "qwen4-35b-a3b-unsloth-ud-iq4-xs",
+    "parameters": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 16384,
+      "reasoning_effort": "high"
+    },
+    "api_key_env": "DOT_UNSLOTH_API_KEY"
+  },
+  "unsloth_q4kxl": {
+    "base_url": "http://127.0.0.1:18715/v1",
+    "model": "qwen4-35b-a3b-unsloth-ud-q4_k_xl",
+    "parameters": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 16384,
+      "reasoning_effort": "high"
+    },
+    "api_key_env": "DOT_UNSLOTH_API_KEY"
+  },
+  "unsloth_q5kxl": {
+    "base_url": "http://127.0.0.1:18715/v1",
+    "model": "qwen4-35b-a3b-unsloth-ud-q5_k_xl",
+    "parameters": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 16384,
+      "reasoning_effort": "high"
+    },
+    "api_key_env": "DOT_UNSLOTH_API_KEY"
+  },
+  "unsloth_q6kxl": {
+    "base_url": "http://127.0.0.1:18715/v1",
+    "model": "qwen4-35b-a3b-unsloth-ud-q6_k_xl",
+    "parameters": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 16384,
+      "reasoning_effort": "high"
+    },
+    "api_key_env": "DOT_UNSLOTH_API_KEY"
+  }
+}

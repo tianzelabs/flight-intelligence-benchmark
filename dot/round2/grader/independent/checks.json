@@ -1,0 +1,1315 @@
+{
+  "tolerance": {
+    "rule": "abs(observed-expected) < 0.005001 for non-integer expected; exact equality otherwise",
+    "half_cent_is_inclusive": true,
+    "boundary_cases": [
+      {
+        "expected": 73.11,
+        "integer_valued": false,
+        "rule": "abs(diff) < 0.005001",
+        "probes": [
+          {
+            "observed": 73.1049,
+            "passes": false
+          },
+          {
+            "observed": 73.105,
+            "passes": true
+          },
+          {
+            "observed": 73.1099,
+            "passes": true
+          },
+          {
+            "observed": 73.11,
+            "passes": true
+          },
+          {
+            "observed": 73.115,
+            "passes": true
+          },
+          {
+            "observed": 73.1151,
+            "passes": false
+          }
+        ]
+      },
+      {
+        "expected": 76.3,
+        "integer_valued": false,
+        "rule": "abs(diff) < 0.005001",
+        "probes": [
+          {
+            "observed": 76.2949,
+            "passes": false
+          },
+          {
+            "observed": 76.295,
+            "passes": true
+          },
+          {
+            "observed": 76.3049,
+            "passes": true
+          },
+          {
+            "observed": 76.305,
+            "passes": true
+          }
+        ]
+      },
+      {
+        "expected": -10.98,
+        "integer_valued": false,
+        "rule": "abs(diff) < 0.005001",
+        "probes": [
+          {
+            "observed": -10.9851,
+            "passes": false
+          },
+          {
+            "observed": -10.985,
+            "passes": true
+          },
+          {
+            "observed": -10.98,
+            "passes": true
+          },
+          {
+            "observed": -10.975,
+            "passes": true
+          },
+          {
+            "observed": -10.9749,
+            "passes": false
+          }
+        ]
+      },
+      {
+        "expected": 2462.0,
+        "integer_valued": true,
+        "rule": "exact equality",
+        "probes": [
+          {
+            "observed": 2461.999,
+            "passes": false
+          },
+          {
+            "observed": 2462,
+            "passes": true
+          },
+          {
+            "observed": 2462.0,
+            "passes": true
+          },
+          {
+            "observed": 2462.0001,
+            "passes": false
+          },
+          {
+            "observed": 2462.2,
+            "passes": false
+          }
+        ]
+      },
+      {
+        "expected": 634613,
+        "integer_valued": true,
+        "rule": "exact equality",
+        "probes": [
+          {
+            "observed": 634613,
+            "passes": true
+          },
+          {
+            "observed": 634613.0,
+            "passes": true
+          },
+          {
+            "observed": 634612.9999,
+            "passes": false
+          },
+          {
+            "observed": 634613.4,
+            "passes": false
+          }
+        ]
+      },
+      {
+        "expected": 0,
+        "integer_valued": true,
+        "rule": "exact equality",
+        "probes": [
+          {
+            "observed": 0,
+            "passes": true
+          },
+          {
+            "observed": 0.0,
+            "passes": true
+          },
+          {
+            "observed": -0.0,
+            "passes": true
+          },
+          {
+            "observed": 0.004,
+            "passes": false
+          },
+          {
+            "observed": 0.0049,
+            "passes": false
+          }
+        ]
+      }
+    ],
+    "fractional_gold_values": 58,
+    "example_windows": [
+      {
+        "qid": "Q01",
+        "gold": 73.11,
+        "pass_lo": 73.104999,
+        "pass_hi": 73.11500099999999,
+        "note": "a value +0.005 away (the adjacent 2-dp cell at a tie) passes"
+      },
+      {
+        "qid": "Q01",
+        "gold": 73.4,
+        "pass_lo": 73.39499900000001,
+        "pass_hi": 73.405001,
+        "note": "a value +0.005 away (the adjacent 2-dp cell at a tie) passes"
+      },
+      {
+        "qid": "Q01",
+        "gold": 76.3,
+        "pass_lo": 76.294999,
+        "pass_hi": 76.30500099999999,
+        "note": "a value +0.005 away (the adjacent 2-dp cell at a tie) passes"
+      },
+      {
+        "qid": "Q01",
+        "gold": 76.18,
+        "pass_lo": 76.17499900000001,
+        "pass_hi": 76.185001,
+        "note": "a value +0.005 away (the adjacent 2-dp cell at a tie) passes"
+      },
+      {
+        "qid": "Q03",
+        "gold": 78.59,
+        "pass_lo": 78.58499900000001,
+        "pass_hi": 78.595001,
+        "note": "a value +0.005 away (the adjacent 2-dp cell at a tie) passes"
+      },
+      {
+        "qid": "Q03",
+        "gold": 67.61,
+        "pass_lo": 67.604999,
+        "pass_hi": 67.61500099999999,
+        "note": "a value +0.005 away (the adjacent 2-dp cell at a tie) passes"
+      },
+      {
+        "qid": "Q03",
+        "gold": -10.98,
+        "pass_lo": -10.985001,
+        "pass_hi": -10.974999,
+        "note": "a value +0.005 away (the adjacent 2-dp cell at a tie) passes"
+      },
+      {
+        "qid": "Q05",
+        "gold": 77.23,
+        "pass_lo": 77.22499900000001,
+        "pass_hi": 77.235001,
+        "note": "a value +0.005 away (the adjacent 2-dp cell at a tie) passes"
+      },
+      {
+        "qid": "Q05",
+        "gold": 75.58,
+        "pass_lo": 75.574999,
+        "pass_hi": 75.58500099999999,
+        "note": "a value +0.005 away (the adjacent 2-dp cell at a tie) passes"
+      },
+      {
+        "qid": "Q05",
+        "gold": 77.57,
+        "pass_lo": 77.564999,
+        "pass_hi": 77.57500099999999,
+        "note": "a value +0.005 away (the adjacent 2-dp cell at a tie) passes"
+      },
+      {
+        "qid": "Q22",
+        "gold": 1.62,
+        "pass_lo": 1.614999,
+        "pass_hi": 1.6250010000000001,
+        "note": "a value +0.005 away (the adjacent 2-dp cell at a tie) passes"
+      },
+      {
+        "qid": "Q22",
+        "gold": 135.41,
+        "pass_lo": 135.404999,
+        "pass_hi": 135.415001,
+        "note": "a value +0.005 away (the adjacent 2-dp cell at a tie) passes"
+      }
+    ]
+  },
+  "comparison_types": {
+    "int_vs_float": [
+      {
+        "gold": 634613,
+        "observed": 634613.0,
+        "passes": true
+      },
+      {
+        "gold": 2462.0,
+        "observed": 2462,
+        "passes": true
+      },
+      {
+        "gold": 2462.0,
+        "observed": 2462.2,
+        "passes": false
+      },
+      {
+        "gold": 0,
+        "observed": 0.0,
+        "passes": true
+      }
+    ],
+    "strings": [
+      {
+        "gold": "mainline",
+        "observed": "mainline",
+        "passes": true
+      },
+      {
+        "gold": "mainline",
+        "observed": "Mainline",
+        "passes": false
+      },
+      {
+        "gold": "mainline",
+        "observed": " mainline",
+        "passes": false
+      },
+      {
+        "gold": "DL",
+        "observed": "dl",
+        "passes": false
+      },
+      {
+        "gold": "3703",
+        "observed": 3703,
+        "passes": true
+      },
+      {
+        "gold": "3703",
+        "observed": 3703.0,
+        "passes": false
+      },
+      {
+        "gold": "0747",
+        "observed": 747,
+        "passes": false
+      }
+    ],
+    "notes": [
+      "string comparison is case- and whitespace-sensitive",
+      "numeric strings compare via str(observed) so 3703.0 fails but 3703 passes",
+      "no gold string has a leading zero, so the leading-zero path is currently untested"
+    ]
+  },
+  "row_order": {
+    "strict": "positions_match zips rows in expected order; any permutation fails",
+    "tie_found": false,
+    "per_question": {
+      "Q01": {
+        "sort_key": [
+          0
+        ],
+        "duplicate_sort_values": false,
+        "sort_values": [
+          [
+            "AA"
+          ],
+          [
+            "AS"
+          ]
+        ]
+      },
+      "Q02": {
+        "sort_key": [
+          0
+        ],
+        "duplicate_sort_values": false,
+        "sort_values": [
+          [
+            "mainline"
+          ],
+          [
+            "partner"
+          ]
+        ]
+      },
+      "Q03": {
+        "sort_key": [],
+        "duplicate_sort_values": false,
+        "note": "single expected row"
+      },
+      "Q04F": {
+        "sort_key": [
+          0,
+          1
+        ],
+        "duplicate_sort_values": false,
+        "sort_values": [
+          [
+            6,
+            "mainline"
+          ],
+          [
+            6,
+            "partner"
+          ],
+          [
+            7,
+            "mainline"
+          ],
+          [
+            7,
+            "partner"
+          ]
+        ]
+      },
+      "Q04": {
+        "sort_key": [
+          0,
+          1
+        ],
+        "duplicate_sort_values": false,
+        "sort_values": [
+          [
+            6,
+            "mainline"
+          ],
+          [
+            6,
+            "partner"
+          ],
+          [
+            7,
+            "mainline"
+          ],
+          [
+            7,
+            "partner"
+          ]
+        ]
+      },
+      "Q05": {
+        "sort_key": [
+          0
+        ],
+        "duplicate_sort_values": false,
+        "sort_values": [
+          [
+            "DL"
+          ],
+          [
+            "UA"
+          ],
+          [
+            "operating"
+          ]
+        ]
+      },
+      "Q06": {
+        "sort_key": [],
+        "duplicate_sort_values": false,
+        "note": "single expected row"
+      },
+      "Q07F": {
+        "sort_key": [],
+        "duplicate_sort_values": false,
+        "note": "single expected row"
+      },
+      "Q07": {
+        "sort_key": [],
+        "duplicate_sort_values": false,
+        "note": "single expected row"
+      },
+      "Q08": {
+        "sort_key": [
+          0
+        ],
+        "duplicate_sort_values": false,
+        "sort_values": [
+          [
+            "ARR"
+          ],
+          [
+            "DEP"
+          ]
+        ]
+      },
+      "Q09": {
+        "sort_key": [
+          0
+        ],
+        "duplicate_sort_values": false,
+        "sort_values": [
+          [
+            "ATL"
+          ],
+          [
+            "DEN"
+          ]
+        ]
+      },
+      "Q10": {
+        "sort_key": [],
+        "duplicate_sort_values": false,
+        "note": "single expected row"
+      },
+      "Q11": {
+        "sort_key": [
+          0
+        ],
+        "duplicate_sort_values": false,
+        "sort_values": [
+          [
+            "mainline"
+          ],
+          [
+            "partner"
+          ]
+        ]
+      },
+      "Q12": {
+        "sort_key": [
+          0
+        ],
+        "duplicate_sort_values": false,
+        "sort_values": [
+          [
+            "mainline"
+          ],
+          [
+            "partner"
+          ]
+        ]
+      },
+      "Q13": {
+        "sort_key": [
+          0
+        ],
+        "duplicate_sort_values": false,
+        "sort_values": [
+          [
+            "NAS"
+          ],
+          [
+            "WEATHER"
+          ]
+        ]
+      },
+      "Q14": {
+        "sort_key": [],
+        "duplicate_sort_values": false,
+        "note": "single expected row"
+      },
+      "Q15": {
+        "sort_key": [
+          3,
+          0
+        ],
+        "duplicate_sort_values": false,
+        "sort_values": [
+          [
+            18.23,
+            "AA"
+          ],
+          [
+            9.82,
+            "UA"
+          ],
+          [
+            8.62,
+            "DL"
+          ]
+        ]
+      },
+      "Q16": {
+        "sort_key": [],
+        "duplicate_sort_values": false,
+        "note": "single expected row"
+      },
+      "Q17": {
+        "sort_key": [],
+        "duplicate_sort_values": false,
+        "note": "single expected row"
+      },
+      "Q18F": {
+        "sort_key": [],
+        "duplicate_sort_values": false,
+        "note": "single expected row"
+      },
+      "Q18": {
+        "sort_key": [],
+        "duplicate_sort_values": false,
+        "note": "single expected row"
+      },
+      "Q19": {
+        "sort_key": [
+          3
+        ],
+        "duplicate_sort_values": false,
+        "sort_values": [
+          [
+            298
+          ],
+          [
+            262
+          ]
+        ]
+      },
+      "Q20": {
+        "sort_key": [
+          0
+        ],
+        "duplicate_sort_values": false,
+        "sort_values": [
+          [
+            "AS"
+          ],
+          [
+            "UA"
+          ]
+        ]
+      },
+      "Q21F": {
+        "sort_key": [
+          0
+        ],
+        "duplicate_sort_values": false,
+        "sort_values": [
+          [
+            "AS"
+          ],
+          [
+            "UA"
+          ]
+        ]
+      },
+      "Q21": {
+        "sort_key": [
+          0
+        ],
+        "duplicate_sort_values": false,
+        "sort_values": [
+          [
+            "AS"
+          ],
+          [
+            "UA"
+          ]
+        ]
+      },
+      "Q22": {
+        "sort_key": [],
+        "duplicate_sort_values": false,
+        "note": "single expected row"
+      },
+      "Q23": {
+        "sort_key": [],
+        "duplicate_sort_values": false,
+        "note": "single expected row"
+      },
+      "Q24": {
+        "sort_key": [],
+        "duplicate_sort_values": false,
+        "note": "single expected row"
+      }
+    },
+    "mixed_case_sort_risk": "Q05 sorts on basis with values DL, UA, operating; binary ASC puts uppercase before lowercase, a lower()/case-insensitive sort reverses the last two."
+  },
+  "result_paths": {
+    "null": "compare() returns False for observed None; shape also fails if a row is short",
+    "empty": "len(result)==len(expected) is False for [] so category=result_shape",
+    "truncation": {
+      "mechanism": "query.sql reads LIMIT 1001, stores 1000, status='truncated' when >1000 (query.sql:76,81)",
+      "grading": "grade() requires status=='ok'; 'truncated' is mis-labelled 'request_or_sql_rejection' by the status branch in run.py:78-81",
+      "largest_expected_rows": 4
+    },
+    "interrupt": {
+      "mechanisms": "Timer(330) calls db.interrupt (run.py:217); engine sets duckdb_ai_timeout_seconds=300 (engine.py:153); HTTP timeout is 295 s (run.py:161)",
+      "risk": "a query that finishes between 295 s and 330 s is exposed to the interrupt; and a SELECT interrupted after the run row is 'validated' is not updated to 'failed', so it would be category=request_or_sql_rejection rather than query_execution"
+    },
+    "status_categories": {
+      "truncated": "request_or_sql_rejection",
+      "validated_no_result": "request_or_sql_rejection",
+      "failed": "query_execution",
+      "rejected+transport": "transport"
+    }
+  },
+  "witnesses": {
+    "mechanism": "grain/denominator are diagnostic booleans; result_pass separately requires every expected column to match, so the witness columns are already part of the pass test.",
+    "empty_denominator_questions": [
+      "Q09",
+      "Q12",
+      "Q13",
+      "Q14",
+      "Q17",
+      "Q19",
+      "Q20",
+      "Q24"
+    ],
+    "empty_grain_questions": [
+      "Q07F",
+      "Q07",
+      "Q14",
+      "Q16",
+      "Q22",
+      "Q23"
+    ],
+    "fully_unwitnessed": [
+      "Q14"
+    ],
+    "per_question": {
+      "Q01": {
+        "grain_columns": [
+          {
+            "position": 0,
+            "gold_value": "AA"
+          }
+        ],
+        "denominator_columns": [
+          {
+            "position": 1,
+            "gold_value": 1100220
+          }
+        ],
+        "empty_grain": false,
+        "empty_denominator": false,
+        "rows": 2,
+        "numeric_width": 5
+      },
+      "Q02": {
+        "grain_columns": [
+          {
+            "position": 0,
+            "gold_value": "mainline"
+          }
+        ],
+        "denominator_columns": [
+          {
+            "position": 1,
+            "gold_value": 141014
+          }
+        ],
+        "empty_grain": false,
+        "empty_denominator": false,
+        "rows": 2,
+        "numeric_width": 4
+      },
+      "Q03": {
+        "grain_columns": [
+          {
+            "position": 0,
+            "gold_value": "DL"
+          }
+        ],
+        "denominator_columns": [
+          {
+            "position": 1,
+            "gold_value": 133693
+          },
+          {
+            "position": 2,
+            "gold_value": 138426
+          }
+        ],
+        "empty_grain": false,
+        "empty_denominator": false,
+        "rows": 1,
+        "numeric_width": 6
+      },
+      "Q04F": {
+        "grain_columns": [
+          {
+            "position": 0,
+            "gold_value": 6
+          },
+          {
+            "position": 1,
+            "gold_value": "mainline"
+          }
+        ],
+        "denominator_columns": [
+          {
+            "position": 2,
+            "gold_value": 89065
+          }
+        ],
+        "empty_grain": false,
+        "empty_denominator": false,
+        "rows": 4,
+        "numeric_width": 5
+      },
+      "Q04": {
+        "grain_columns": [
+          {
+            "position": 0,
+            "gold_value": 6
+          },
+          {
+            "position": 1,
+            "gold_value": "mainline"
+          }
+        ],
+        "denominator_columns": [
+          {
+            "position": 2,
+            "gold_value": 89065
+          }
+        ],
+        "empty_grain": false,
+        "empty_denominator": false,
+        "rows": 4,
+        "numeric_width": 5
+      },
+      "Q05": {
+        "grain_columns": [
+          {
+            "position": 0,
+            "gold_value": "DL"
+          }
+        ],
+        "denominator_columns": [
+          {
+            "position": 1,
+            "gold_value": 20874
+          }
+        ],
+        "empty_grain": false,
+        "empty_denominator": false,
+        "rows": 3,
+        "numeric_width": 4
+      },
+      "Q06": {
+        "grain_columns": [
+          {
+            "position": 0,
+            "gold_value": "ATL"
+          }
+        ],
+        "denominator_columns": [
+          {
+            "position": 1,
+            "gold_value": 603
+          },
+          {
+            "position": 2,
+            "gold_value": 678
+          }
+        ],
+        "empty_grain": false,
+        "empty_denominator": false,
+        "rows": 1,
+        "numeric_width": 6
+      },
+      "Q07F": {
+        "grain_columns": [],
+        "denominator_columns": [
+          {
+            "position": 0,
+            "gold_value": 2091
+          },
+          {
+            "position": 1,
+            "gold_value": 2113
+          }
+        ],
+        "empty_grain": true,
+        "empty_denominator": false,
+        "rows": 1,
+        "numeric_width": 5
+      },
+      "Q07": {
+        "grain_columns": [],
+        "denominator_columns": [
+          {
+            "position": 0,
+            "gold_value": 2091
+          },
+          {
+            "position": 1,
+            "gold_value": 2113
+          }
+        ],
+        "empty_grain": true,
+        "empty_denominator": false,
+        "rows": 1,
+        "numeric_width": 5
+      },
+      "Q08": {
+        "grain_columns": [
+          {
+            "position": 0,
+            "gold_value": "ARR"
+          }
+        ],
+        "denominator_columns": [
+          {
+            "position": 1,
+            "gold_value": 5559
+          }
+        ],
+        "empty_grain": false,
+        "empty_denominator": false,
+        "rows": 2,
+        "numeric_width": 4
+      },
+      "Q09": {
+        "grain_columns": [
+          {
+            "position": 0,
+            "gold_value": "ATL"
+          }
+        ],
+        "denominator_columns": [],
+        "empty_grain": false,
+        "empty_denominator": true,
+        "rows": 2,
+        "numeric_width": 4
+      },
+      "Q10": {
+        "grain_columns": [
+          {
+            "position": 0,
+            "gold_value": "DEN"
+          }
+        ],
+        "denominator_columns": [
+          {
+            "position": 1,
+            "gold_value": 873
+          },
+          {
+            "position": 2,
+            "gold_value": 1027
+          }
+        ],
+        "empty_grain": false,
+        "empty_denominator": false,
+        "rows": 1,
+        "numeric_width": 6
+      },
+      "Q11": {
+        "grain_columns": [
+          {
+            "position": 0,
+            "gold_value": "mainline"
+          }
+        ],
+        "denominator_columns": [
+          {
+            "position": 2,
+            "gold_value": 220
+          }
+        ],
+        "empty_grain": false,
+        "empty_denominator": false,
+        "rows": 2,
+        "numeric_width": 4
+      },
+      "Q12": {
+        "grain_columns": [
+          {
+            "position": 0,
+            "gold_value": "mainline"
+          },
+          {
+            "position": 1,
+            "gold_value": "LATE_AIRCRAFT"
+          }
+        ],
+        "denominator_columns": [],
+        "empty_grain": false,
+        "empty_denominator": true,
+        "rows": 2,
+        "numeric_width": 4
+      },
+      "Q13": {
+        "grain_columns": [
+          {
+            "position": 0,
+            "gold_value": "NAS"
+          }
+        ],
+        "denominator_columns": [],
+        "empty_grain": false,
+        "empty_denominator": true,
+        "rows": 2,
+        "numeric_width": 4
+      },
+      "Q14": {
+        "grain_columns": [],
+        "denominator_columns": [],
+        "empty_grain": true,
+        "empty_denominator": true,
+        "rows": 1,
+        "numeric_width": 3
+      },
+      "Q15": {
+        "grain_columns": [
+          {
+            "position": 0,
+            "gold_value": "AA"
+          }
+        ],
+        "denominator_columns": [
+          {
+            "position": 1,
+            "gold_value": 88291
+          }
+        ],
+        "empty_grain": false,
+        "empty_denominator": false,
+        "rows": 3,
+        "numeric_width": 4
+      },
+      "Q16": {
+        "grain_columns": [],
+        "denominator_columns": [
+          {
+            "position": 0,
+            "gold_value": 634613
+          }
+        ],
+        "empty_grain": true,
+        "empty_denominator": false,
+        "rows": 1,
+        "numeric_width": 6
+      },
+      "Q17": {
+        "grain_columns": [
+          {
+            "position": 0,
+            "gold_value": "OO"
+          },
+          {
+            "position": 1,
+            "gold_value": "TUL"
+          }
+        ],
+        "denominator_columns": [],
+        "empty_grain": false,
+        "empty_denominator": true,
+        "rows": 1,
+        "numeric_width": 5
+      },
+      "Q18F": {
+        "grain_columns": [
+          {
+            "position": 0,
+            "gold_value": "OO"
+          }
+        ],
+        "denominator_columns": [
+          {
+            "position": 1,
+            "gold_value": 2053
+          }
+        ],
+        "empty_grain": false,
+        "empty_denominator": false,
+        "rows": 1,
+        "numeric_width": 4
+      },
+      "Q18": {
+        "grain_columns": [
+          {
+            "position": 0,
+            "gold_value": "OO"
+          }
+        ],
+        "denominator_columns": [
+          {
+            "position": 1,
+            "gold_value": 2053
+          }
+        ],
+        "empty_grain": false,
+        "empty_denominator": false,
+        "rows": 1,
+        "numeric_width": 4
+      },
+      "Q19": {
+        "grain_columns": [
+          {
+            "position": 0,
+            "gold_value": "DL"
+          },
+          {
+            "position": 1,
+            "gold_value": "3703"
+          },
+          {
+            "position": 2,
+            "gold_value": "TUL"
+          }
+        ],
+        "denominator_columns": [],
+        "empty_grain": false,
+        "empty_denominator": true,
+        "rows": 2,
+        "numeric_width": 4
+      },
+      "Q20": {
+        "grain_columns": [
+          {
+            "position": 0,
+            "gold_value": "AS"
+          },
+          {
+            "position": 1,
+            "gold_value": "AS"
+          },
+          {
+            "position": 2,
+            "gold_value": "397"
+          },
+          {
+            "position": 3,
+            "gold_value": "MCO"
+          }
+        ],
+        "denominator_columns": [],
+        "empty_grain": false,
+        "empty_denominator": true,
+        "rows": 2,
+        "numeric_width": 5
+      },
+      "Q21F": {
+        "grain_columns": [
+          {
+            "position": 0,
+            "gold_value": "AS"
+          },
+          {
+            "position": 1,
+            "gold_value": "397"
+          }
+        ],
+        "denominator_columns": [
+          {
+            "position": 2,
+            "gold_value": 7
+          }
+        ],
+        "empty_grain": false,
+        "empty_denominator": false,
+        "rows": 2,
+        "numeric_width": 5
+      },
+      "Q21": {
+        "grain_columns": [
+          {
+            "position": 0,
+            "gold_value": "AS"
+          },
+          {
+            "position": 1,
+            "gold_value": "397"
+          }
+        ],
+        "denominator_columns": [
+          {
+            "position": 2,
+            "gold_value": 7
+          }
+        ],
+        "empty_grain": false,
+        "empty_denominator": false,
+        "rows": 2,
+        "numeric_width": 5
+      },
+      "Q22": {
+        "grain_columns": [],
+        "denominator_columns": [
+          {
+            "position": 0,
+            "gold_value": 651799
+          },
+          {
+            "position": 1,
+            "gold_value": 8315
+          },
+          {
+            "position": 2,
+            "gold_value": 676807
+          }
+        ],
+        "empty_grain": true,
+        "empty_denominator": false,
+        "rows": 1,
+        "numeric_width": 6
+      },
+      "Q23": {
+        "grain_columns": [],
+        "denominator_columns": [
+          {
+            "position": 0,
+            "gold_value": 230
+          },
+          {
+            "position": 1,
+            "gold_value": 819
+          }
+        ],
+        "empty_grain": true,
+        "empty_denominator": false,
+        "rows": 1,
+        "numeric_width": 4
+      },
+      "Q24": {
+        "grain_columns": [
+          {
+            "position": 0,
+            "gold_value": "YV"
+          },
+          {
+            "position": 1,
+            "gold_value": "IAH"
+          }
+        ],
+        "denominator_columns": [],
+        "empty_grain": false,
+        "empty_denominator": true,
+        "rows": 1,
+        "numeric_width": 3
+      }
+    }
+  },
+  "continuity": {
+    "rule": "follow-up requires previous_trace_id == parent trace_id; primaries require previous_trace_id IS NULL",
+    "ids": {
+      "Q04F": "Q03",
+      "Q07F": "Q06",
+      "Q18F": "Q17",
+      "Q21F": "Q20"
+    },
+    "identical_twins": {
+      "pairs": [
+        [
+          "Q04F",
+          "Q04"
+        ],
+        [
+          "Q07F",
+          "Q07"
+        ],
+        [
+          "Q18F",
+          "Q18"
+        ],
+        [
+          "Q21F",
+          "Q21"
+        ]
+      ],
+      "note": "each follow-up has the same frozen answer as its standalone twin; continuity therefore tests trace linkage only, and a value-level isolation break cannot be seen if the twin answers are structurally identical"
+    },
+    "parent_failure": "query.sql only links status='ok' runs, so a failed parent leaves the child with no previous trace and continuity automatically fails"
+  },
+  "expert": {
+    "Q23": {
+      "gold_numeric": [
+        [
+          230,
+          819,
+          67.83,
+          80.83
+        ]
+      ],
+      "runner_width": 5,
+      "numeric_exact": true,
+      "recommendation": "row[-1] captured, state pending, rubric listed"
+    },
+    "Q24": {
+      "gold_numeric": [
+        [
+          "YV",
+          "IAH",
+          202
+        ]
+      ],
+      "runner_width": 4,
+      "numeric_exact": true,
+      "recommendation": "row[-1] captured, state pending, rubric listed"
+    },
+    "risk": "omitting the recommendation makes shape fail and loses the whole item even when the numeric cells are right; the recommendation text itself is never scored automatically"
+  },
+  "prompt_integrity": {
+    "context_sources": "system content = instruction string + dot_model_context (schema columns + metric formulas + validated joins); user content = previous run text + question",
+    "context_source_checked": "actual product dot_model_context, read read-only with source snapshots attached",
+    "context_lengths": {
+      "raw_only": 5383,
+      "raw_metadata": 28530,
+      "raw_semantic": 9018,
+      "star_semantic": 8049
+    },
+    "gold_value_hits": [],
+    "benign_coincidences": [
+      {
+        "product": "raw_metadata",
+        "qid": "Q20",
+        "value": 250,
+        "token": "250",
+        "snippet": ") bts.flights.DistanceGroup: Distance Intervals, every 250 Miles, for Flight Segment bts.flights.Div",
+        "benign": true,
+        "note": "dictionary prose 'every 250 Miles'; not an answer cell"
+      }
+    ],
+    "clean": true,
+    "audit_forwarder_checks": [
+      "exact question text",
+      "single system+user message",
+      "model id",
+      "frozen parameters",
+      "stream=false",
+      "previous-context text equals the runner's planned trace text"
+    ],
+    "gap": "the forwarder records system_sha256 but does not compare it with a frozen expected hash; context integrity rests on frozen-input hashes, not on an audit assertion"
+  },
+  "product_leakage": {
+    "semantic_monthly_july_order": [
+      "scheduled",
+      "cancelled",
+      "diverted",
+      "on_time",
+      "delayed"
+    ],
+    "semantic_monthly_july": [
+      634613,
+      18372,
+      2303,
+      432073,
+      181865
+    ],
+    "q16_expected_order": [
+      "scheduled",
+      "on_time",
+      "cancelled",
+      "diverted",
+      "delayed"
+    ],
+    "q16_expected": [
+      634613,
+      432073,
+      18372,
+      2303,
+      181865
+    ],
+    "direct_select_possible": true,
+    "note": "the semantic products expose monthly aggregates; Q16's five counts are one row of semantic.monthly (columns differ only in order), so semantic products can answer Q16 by lookup. This is product design, not a gold error, but it weakens Q16 as a capability signal for those products."
+  }
+}

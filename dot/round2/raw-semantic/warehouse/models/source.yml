@@ -1,0 +1,8 @@
+version: 2
+sources:
+  - name: bts
+    schema: dot_round2_raw
+    tables:
+      - name: flights
+      - name: carriers
+      - name: marketing_flights

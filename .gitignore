@@ -1,0 +1,29 @@
+.venv/
+__pycache__/
+*.pyc
+
+# Data (fetch with dot/round2/shared/download.py)
+dot/source/
+dot/round2/source/
+data/
+*.zip
+*.gguf
+
+# Generated databases and UI state
+*.duckdb
+*.duckdb.wal
+dot/*-product/ui-state/
+dot/round2/*/ui-state/
+
+# Warehouse build output
+**/target/
+**/logs/
+**/dbt_packages/
+
+# Credentials and local config
+.env
+dot/round2/shared/model-config.json
+dot/round2/grader/independent/__pycache__/
+
+# Local UI
+.venv-ui/

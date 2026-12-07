@@ -1,0 +1,79 @@
+# Can a small intelligence product answer operational questions from a warehouse?
+
+A blind benchmark of **seven local Qwen deployments** against **four DuckDB data products**, scored on 24 airline-operations questions (28 scored items) derived from US DOT / BTS public data.
+
+The question behind it: when a model has to answer a real business question, how much of the outcome comes from the **model**, and how much from the **semantics you hand it**?
+
+## Headline results
+
+784 attempts, one question at a time, temperature 0, high reasoning, identical frozen prompts.
+
+| Deployment | Weight | As-run | Guard-corrected | Median latency |
+|---|---|---:|---:|---:|
+| Qwen3.8 Flash Next, Strata | UD-IQ4_XS | 55/112 | **60/112** | 172 s |
+| Unsloth IQ3_XXS | UD-IQ3_XXS | 46/112 | 51/112 | 24 s |
+| Unsloth Q6_K_XL | UD-Q6_K_XL | 48/112 | 50/112 | 23 s |
+| Unsloth Q4_K_XL | UD-Q4_K_XL | 42/112 | 46/112 | 15 s |
+| Unsloth IQ4_XS | UD-IQ4_XS | 41/112 | 44/112 | 12 s |
+| Unsloth Q5_K_XL | UD-Q5_K_XL | 38/112 | 44/112 | 20 s |
+| Qwen4 PolyStrata | UD-IQ4_XS | 37/112 | 40/112 | 7 s |
+
+“Guard-corrected” re-executes only the attempts the frozen SQL allowlist rejected for harmless read-only functions (`EXISTS`, `REGEXP_EXTRACT`, `LPAD`, …); everything else is identical.
+
+**What moved the score more: the product, not the model.**
+
+| Product | What the model can see | Corrected accuracy |
+|---|---|---:|
+| Raw detail only | tables, column names, types | 87/196 (44%) |
+| Raw + full column dictionary | + 228 official field descriptions | 77/196 (39%) |
+| Raw + MetricFlow semantics | + 16 metric formulas, no star schema | **94/196 (48%)** |
+| Star schema + MetricFlow | pre-joined star, materialized `on_time`, metric catalog | 77/196 (39%) |
+
+Two findings worth arguing about:
+
+1. **A column dictionary changed nothing; metric definitions did.** Telling the model what a column *means* did not help. Telling it the denominator and aggregation — `on_time_rate = sum(on_time) / sum(1)` — helped every model.
+2. **The physical star schema did not add accuracy on top of the semantics.** It was below “raw + MetricFlow” for all seven deployments. Modelling the tables is not the same as modelling the question.
+
+Also: Qwen4 was ~23× faster than Qwen3.8 but 20 items worse; it produced roughly one-twelfth as much reasoning text at the same requested `reasoning_effort: high`, and that was not truncation (all completions ended normally). On multi-step definitional questions, “parity” did not reproduce.
+
+## The four products
+
+All four read the same 24 months of BTS On-Time Performance data (13,926,960 operating rows; 14,825,707 marketing rows; 2023-01 to 2024-12) through DuckDB, call a local Qwen endpoint from SQL (`ai_provider_call`), and execute the returned SQL behind a read-only guard.
+
+| Product | Exposes | Semantic layer |
+|---|---|---|
+| `raw_only` | `bts.flights`, `bts.marketing_flights` | none |
+| `raw_metadata` | same + official field dictionary + carrier table | none |
+| `raw_semantic` | same + metric formulas and definitions | MetricFlow metrics, no star schema |
+| `star_semantic` | dbt star (`fct_flights`, `flights_wide`, dimensions) + metric catalog | MetricFlow + star |
+
+Metric definitions live in dbt/MetricFlow YAML and are compiled and executed on ClickHouse; a compact catalog (metric → formula → description, plus validated joins) is shipped into DuckDB and injected into the model prompt. Nothing else about the warehouse crosses over.
+
+## Scoring
+
+- Gold answers come from an independent reference implementation over the raw snapshots, reconciled against the DOT Air Travel Consumer Report (11 official control groups, all passing).
+- A second, independent implementation reproduces **28/28 items and 223/223 cells**, and 24/24 primary items were checked cell-by-cell against the published report PDFs.
+- Grading checks value, business grain, denominator witness, and follow-up continuity, and records an error type per failure.
+- The model never sees gold, and the prompt contains no report values (audited).
+
+Full method: [docs/METHOD.md](docs/METHOD.md). Caveats and known ambiguities: [docs/LIMITATIONS.md](docs/LIMITATIONS.md). Per-attempt records: `dot/round2/runs/*/*/results.jsonl` (SQL, status, verdicts, latency, usage).
+
+## Reproduce
+
+```sh
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python dot/shared/install_extensions.py          # DuckDB httpfs + ai
+.venv/bin/python dot/round2/shared/download.py --expanded  # 24 months, SHA-checked
+# build ClickHouse schemas + DuckDB snapshots, then:
+DOT_UNSLOTH_API_KEY=... .venv/bin/python dot/round2/shared/run.py \
+  --profile unsloth_q6kxl --products raw_semantic \
+  --destination dot/round2/runs/unsloth_q6kxl/b3-raw-semantic
+```
+
+Model endpoints are loopback-only and configured by environment variables; see `dot/round2/shared/model-config.example.json`. Raw BTS archives, model weights and DuckDB databases are not committed — `dot/round2/evidence/source.json` holds every URL and SHA-256.
+
+## Data and licence
+
+Code: MIT. Data: US government public domain (BTS On-Time Performance; DOT Air Travel Consumer Report). See [DATA.md](DATA.md). Model weights are not redistributed; quantizations come from Unsloth’s GGUF releases and are identified by hash in `dot/round2/evidence/reproducibility.json`.
+
+The questions and gold answers are published in full. This set is therefore a one-off benchmark, not a reusable blind test.

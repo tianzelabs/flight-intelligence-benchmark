@@ -1,0 +1,144 @@
+{
+  "engine_build": "version: 1.1.0-dev (build 12966, commit 8c5da94e7)\nbuilt with Clang 24.0.0 for Linux x86_64 (Compiled by the Unsloth team)",
+  "engine_sha256": "5bd63e2ebfbb2e313bbe8b58a9eec137936bc5717e8832e880b588f28d4823fa",
+  "weights": {
+    "IQ3_XXS": {
+      "files": [
+        {
+          "path": "/home/user/.local/share/qwen4-bf16-eval/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+          "bytes": 17214963808,
+          "gguf_header": "GGUF"
+        },
+        {
+          "path": "/home/user/.local/share/qwen4-bf16-eval/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00002-of-00002.gguf",
+          "bytes": 11520258240,
+          "gguf_header": "GGUF"
+        }
+      ],
+      "receipt": null
+    },
+    "IQ4_XS": {
+      "files": [
+        {
+          "path": "/home/user/.local/share/qwen4-bf16-eval/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+          "bytes": 20516282464,
+          "gguf_header": "GGUF"
+        },
+        {
+          "path": "/home/user/.local/share/qwen4-bf16-eval/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+          "bytes": 11520258240,
+          "gguf_header": "GGUF"
+        }
+      ],
+      "receipt": "2026-12-05T13:29:41+01:00"
+    },
+    "Q4_K_XL": {
+      "files": [
+        {
+          "path": "/home/user/.local/share/qwen4-bf16-eval/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+          "bytes": 24719106144,
+          "gguf_header": "GGUF"
+        },
+        {
+          "path": "/home/user/.local/share/qwen4-bf16-eval/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+          "bytes": 11520258240,
+          "gguf_header": "GGUF"
+        }
+      ],
+      "receipt": "2026-12-05T13:38:46+01:00"
+    },
+    "Q5_K_XL": {
+      "files": [
+        {
+          "path": "/home/user/.local/share/qwen4-bf16-eval/UD-Q5_K_XL/Qwen4-35B-A3B-UD-Q5_K_XL-00001-of-00002.gguf",
+          "bytes": 27838636640,
+          "gguf_header": "GGUF"
+        },
+        {
+          "path": "/home/user/.local/share/qwen4-bf16-eval/UD-Q5_K_XL/Qwen4-35B-A3B-UD-Q5_K_XL-00002-of-00002.gguf",
+          "bytes": 15360344256,
+          "gguf_header": "GGUF"
+        }
+      ],
+      "receipt": "2026-12-05T13:51:33+01:00"
+    },
+    "Q6_K_XL": {
+      "files": [
+        {
+          "path": "/home/user/.local/share/qwen4-bf16-eval/UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+          "bytes": 30450999392,
+          "gguf_header": "GGUF"
+        },
+        {
+          "path": "/home/user/.local/share/qwen4-bf16-eval/UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf",
+          "bytes": 21760487616,
+          "gguf_header": "GGUF"
+        }
+      ],
+      "receipt": "2026-12-05T14:02:12+01:00"
+    }
+  },
+  "historical_timings": {
+    "IQ4_XS": {
+      "data": {
+        "seconds": 23.362
+      },
+      "reasoning": {
+        "seconds": 97.225
+      },
+      "coding": {
+        "seconds": 33.003
+      },
+      "text": {
+        "seconds": 6.647
+      }
+    },
+    "Q4_K_XL": {
+      "data": {
+        "seconds": 27.599
+      },
+      "reasoning": {
+        "seconds": 141.832
+      },
+      "coding": {
+        "seconds": 47.006
+      },
+      "text": {
+        "seconds": 8.497
+      }
+    },
+    "Q5_K_XL": {
+      "data": {
+        "seconds": 34.328
+      },
+      "reasoning": {
+        "seconds": 182.032
+      },
+      "coding": {
+        "seconds": 58.872
+      },
+      "text": {
+        "seconds": 10.149
+      }
+    },
+    "Q6_K_XL": {
+      "data": {
+        "seconds": 47.279
+      },
+      "reasoning": {
+        "seconds": 158.715
+      },
+      "coding": {
+        "seconds": 81.808
+      },
+      "text": {
+        "seconds": 13.861
+      }
+    },
+    "IQ3_XXS": {
+      "history_artifacts": [
+        "server.log"
+      ]
+    }
+  }
+}

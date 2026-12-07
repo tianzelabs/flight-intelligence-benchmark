@@ -1,0 +1,8 @@
+name: bts_flight_analytics
+version: '1.0.0'
+config-version: 2
+profile: bts_flight_analytics
+models:
+  bts_flight_analytics:
+    +materialized: table
+    +engine: MergeTree()

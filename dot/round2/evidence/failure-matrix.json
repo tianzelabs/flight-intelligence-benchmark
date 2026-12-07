@@ -1,0 +1,1241 @@
+{
+ "by_profile": {
+  "qwen38": {
+   "Q01": {
+    "raw_only": true,
+    "raw_metadata": false,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q02": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q03": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q04F": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q04": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": true
+   },
+   "Q05": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q06": {
+    "raw_only": false,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q07F": {
+    "raw_only": false,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q07": {
+    "raw_only": false,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q08": {
+    "raw_only": true,
+    "raw_metadata": false,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q09": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q10": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q11": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q12": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q13": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q14": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q15": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q16": {
+    "raw_only": true,
+    "raw_metadata": false,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q17": {
+    "raw_only": true,
+    "raw_metadata": false,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q18F": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q18": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q19": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q20": {
+    "raw_only": false,
+    "raw_metadata": true,
+    "raw_semantic": false,
+    "star_semantic": true
+   },
+   "Q21F": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q21": {
+    "raw_only": false,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q22": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q23": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q24": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   }
+  },
+  "qwen4": {
+   "Q01": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q02": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q03": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": true
+   },
+   "Q04F": {
+    "raw_only": true,
+    "raw_metadata": false,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q04": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q05": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q06": {
+    "raw_only": false,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q07F": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q07": {
+    "raw_only": true,
+    "raw_metadata": false,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q08": {
+    "raw_only": true,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q09": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q10": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q11": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q12": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q13": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q14": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q15": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q16": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": true
+   },
+   "Q17": {
+    "raw_only": false,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q18F": {
+    "raw_only": true,
+    "raw_metadata": false,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q18": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q19": {
+    "raw_only": true,
+    "raw_metadata": false,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q20": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q21F": {
+    "raw_only": true,
+    "raw_metadata": false,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q21": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q22": {
+    "raw_only": true,
+    "raw_metadata": false,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q23": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q24": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": true,
+    "star_semantic": false
+   }
+  },
+  "unsloth_iq4xs": {
+   "Q01": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q02": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q03": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q04F": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q04": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q05": {
+    "raw_only": true,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q06": {
+    "raw_only": true,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": true
+   },
+   "Q07F": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q07": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q08": {
+    "raw_only": true,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q09": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q10": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q11": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q12": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q13": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q14": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q15": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q16": {
+    "raw_only": false,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q17": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q18F": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q18": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q19": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q20": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q21F": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q21": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q22": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q23": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q24": {
+    "raw_only": true,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": true
+   }
+  },
+  "unsloth_iq3xxs": {
+   "Q01": {
+    "raw_only": true,
+    "raw_metadata": false,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q02": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q03": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q04F": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q04": {
+    "raw_only": false,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q05": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q06": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q07F": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q07": {
+    "raw_only": false,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q08": {
+    "raw_only": false,
+    "raw_metadata": true,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q09": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q10": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q11": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q12": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q13": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q14": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q15": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q16": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": false,
+    "star_semantic": true
+   },
+   "Q17": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q18F": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q18": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q19": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q20": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q21F": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q21": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q22": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q23": {
+    "raw_only": false,
+    "raw_metadata": true,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q24": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   }
+  },
+  "unsloth_q4kxl": {
+   "Q01": {
+    "raw_only": true,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q02": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q03": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": true
+   },
+   "Q04F": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q04": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q05": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q06": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q07F": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q07": {
+    "raw_only": true,
+    "raw_metadata": false,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q08": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q09": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q10": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q11": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q12": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q13": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q14": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q15": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q16": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q17": {
+    "raw_only": false,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q18F": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q18": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q19": {
+    "raw_only": false,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q20": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q21F": {
+    "raw_only": true,
+    "raw_metadata": false,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q21": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": true
+   },
+   "Q22": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": false,
+    "star_semantic": true
+   },
+   "Q23": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q24": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": false
+   }
+  },
+  "unsloth_q5kxl": {
+   "Q01": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q02": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q03": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q04F": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": false,
+    "star_semantic": true
+   },
+   "Q04": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": true
+   },
+   "Q05": {
+    "raw_only": true,
+    "raw_metadata": false,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q06": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q07F": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q07": {
+    "raw_only": true,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q08": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q09": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q10": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q11": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q12": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q13": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q14": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q15": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q16": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": false,
+    "star_semantic": true
+   },
+   "Q17": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q18F": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q18": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q19": {
+    "raw_only": true,
+    "raw_metadata": false,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q20": {
+    "raw_only": false,
+    "raw_metadata": true,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q21F": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q21": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q22": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": false,
+    "star_semantic": true
+   },
+   "Q23": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q24": {
+    "raw_only": false,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   }
+  },
+  "unsloth_q6kxl": {
+   "Q01": {
+    "raw_only": false,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q02": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q03": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q04F": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q04": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q05": {
+    "raw_only": false,
+    "raw_metadata": true,
+    "raw_semantic": false,
+    "star_semantic": true
+   },
+   "Q06": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q07F": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q07": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q08": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q09": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q10": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q11": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q12": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q13": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q14": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q15": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q16": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q17": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q18F": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q18": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q19": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q20": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q21F": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": false,
+    "star_semantic": true
+   },
+   "Q21": {
+    "raw_only": false,
+    "raw_metadata": false,
+    "raw_semantic": false,
+    "star_semantic": false
+   },
+   "Q22": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": true
+   },
+   "Q23": {
+    "raw_only": false,
+    "raw_metadata": true,
+    "raw_semantic": true,
+    "star_semantic": false
+   },
+   "Q24": {
+    "raw_only": true,
+    "raw_metadata": true,
+    "raw_semantic": false,
+    "star_semantic": true
+   }
+  }
+ },
+ "star_adds_failures_vs_raw_semantic": {
+  "qwen38": [
+   "Q06",
+   "Q07F",
+   "Q08",
+   "Q16",
+   "Q21",
+   "Q23"
+  ],
+  "qwen4": [
+   "Q01",
+   "Q04",
+   "Q05",
+   "Q06",
+   "Q07",
+   "Q24"
+  ],
+  "unsloth_iq4xs": [
+   "Q01",
+   "Q04F",
+   "Q17",
+   "Q18F"
+  ],
+  "unsloth_iq3xxs": [
+   "Q01",
+   "Q07"
+  ],
+  "unsloth_q4kxl": [
+   "Q07",
+   "Q20",
+   "Q23",
+   "Q24"
+  ],
+  "unsloth_q5kxl": [
+   "Q01",
+   "Q05",
+   "Q19",
+   "Q21F",
+   "Q23"
+  ],
+  "unsloth_q6kxl": [
+   "Q01",
+   "Q07",
+   "Q16",
+   "Q23"
+  ]
+ }
+}

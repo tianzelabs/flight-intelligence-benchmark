@@ -1,0 +1,513 @@
+{
+  "products": {
+    "raw_only": {
+      "id": "0c6f3a88-b4d4-5301-ba6e-a0cac41f4c80",
+      "cell_rows": [
+        228
+      ],
+      "catalog_characters": 5383
+    },
+    "raw_metadata": {
+      "id": "749091ff-6ccd-5d14-9fb5-c322615b174a",
+      "cell_rows": [
+        228,
+        228
+      ],
+      "catalog_characters": 28530
+    },
+    "raw_semantic": {
+      "id": "8bc1667f-07b5-5629-ab8e-e7b84443a06f",
+      "cell_rows": [
+        228,
+        16,
+        12,
+        12
+      ],
+      "catalog_characters": 9018,
+      "semantic_results": [
+        [
+          [
+            "cancellation_rate",
+            "(sum(cancelled))::DOUBLE / nullif(sum(1), 0)",
+            "Share of scheduled operations cancelled"
+          ],
+          [
+            "cancelled_flights",
+            "sum(cancelled)",
+            "Cancelled flight operations"
+          ],
+          [
+            "carrier_delay_minutes",
+            "sum(carrier_delay)",
+            "Carrier-attributed delay minutes"
+          ],
+          [
+            "delayed_flights",
+            "sum(delayed)",
+            "Completed flights recorded at least 15 minutes late"
+          ],
+          [
+            "diversion_rate",
+            "(sum(diverted))::DOUBLE / nullif(sum(1), 0)",
+            "Share of scheduled operations diverted"
+          ],
+          [
+            "diverted_flights",
+            "sum(diverted)",
+            "Diverted operations"
+          ],
+          [
+            "late_aircraft_delay_minutes",
+            "sum(late_aircraft_delay)",
+            "Late-aircraft-attributed delay minutes"
+          ],
+          [
+            "marketed_flights",
+            "sum(1)",
+            "Scheduled marketing-network operations including branded partners."
+          ],
+          [
+            "marketed_on_time_flights",
+            "sum(on_time)",
+            "Scheduled marketing-network operations with a nondiverted arrival less than 15 minutes late."
+          ],
+          [
+            "marketed_on_time_rate",
+            "(sum(on_time))::DOUBLE / nullif(sum(1), 0)",
+            "Share of all scheduled marketing-network operations with an on-time arrival."
+          ],
+          [
+            "nas_delay_minutes",
+            "sum(nas_delay)",
+            "National Aviation System-attributed delay minutes"
+          ],
+          [
+            "on_time_flights",
+            "sum(on_time)",
+            "Arrivals less than 15 minutes late, excluding cancelled and diverted"
+          ],
+          [
+            "on_time_rate",
+            "(sum(on_time))::DOUBLE / nullif(sum(1), 0)",
+            "Share of scheduled operations arriving less than fifteen minutes late"
+          ],
+          [
+            "scheduled_flights",
+            "sum(1)",
+            "Scheduled flight operations"
+          ],
+          [
+            "security_delay_minutes",
+            "sum(security_delay)",
+            "Security-attributed delay minutes"
+          ],
+          [
+            "weather_delay_minutes",
+            "sum(weather_delay)",
+            "Extreme-weather-attributed delay minutes"
+          ]
+        ],
+        [
+          [
+            "2024-01-01 00:00:00",
+            547271,
+            398960,
+            72.9
+          ],
+          [
+            "2024-02-01 00:00:00",
+            519221,
+            433233,
+            83.44
+          ],
+          [
+            "2024-03-01 00:00:00",
+            591767,
+            463381,
+            78.3
+          ],
+          [
+            "2024-04-01 00:00:00",
+            582185,
+            466967,
+            80.21
+          ],
+          [
+            "2024-05-01 00:00:00",
+            609743,
+            440950,
+            72.32
+          ],
+          [
+            "2024-06-01 00:00:00",
+            611132,
+            451327,
+            73.85
+          ],
+          [
+            "2024-07-01 00:00:00",
+            634613,
+            432073,
+            68.08
+          ],
+          [
+            "2024-08-01 00:00:00",
+            619025,
+            462491,
+            74.71
+          ],
+          [
+            "2024-09-01 00:00:00",
+            582622,
+            488584,
+            83.86
+          ],
+          [
+            "2024-10-01 00:00:00",
+            615497,
+            528171,
+            85.81
+          ],
+          [
+            "2024-11-01 00:00:00",
+            575404,
+            488033,
+            84.82
+          ],
+          [
+            "2024-12-01 00:00:00",
+            590581,
+            461111,
+            78.08
+          ]
+        ],
+        [
+          [
+            "2024-01-01 00:00:00",
+            "AS",
+            29057,
+            64.71
+          ],
+          [
+            "2024-02-01 00:00:00",
+            "AS",
+            27728,
+            80.62
+          ],
+          [
+            "2024-03-01 00:00:00",
+            "AS",
+            32495,
+            77.59
+          ],
+          [
+            "2024-04-01 00:00:00",
+            "AS",
+            32607,
+            79.23
+          ],
+          [
+            "2024-05-01 00:00:00",
+            "AS",
+            35071,
+            77.98
+          ],
+          [
+            "2024-06-01 00:00:00",
+            "AS",
+            36131,
+            76.8
+          ],
+          [
+            "2024-07-01 00:00:00",
+            "AS",
+            38462,
+            76.35
+          ],
+          [
+            "2024-08-01 00:00:00",
+            "AS",
+            37624,
+            75.53
+          ],
+          [
+            "2024-09-01 00:00:00",
+            "AS",
+            34623,
+            79.0
+          ],
+          [
+            "2024-10-01 00:00:00",
+            "AS",
+            34345,
+            81.72
+          ],
+          [
+            "2024-11-01 00:00:00",
+            "AS",
+            32997,
+            81.61
+          ],
+          [
+            "2024-12-01 00:00:00",
+            "AS",
+            33978,
+            77.3
+          ]
+        ]
+      ],
+      "live_metricflow_parity_groups": {
+        "operating": 24,
+        "marketing": 240
+      }
+    },
+    "star_semantic": {
+      "id": "6706a4d0-07f7-5093-92a6-5950911eb0b3",
+      "cell_rows": [
+        5,
+        16,
+        12,
+        12
+      ],
+      "catalog_characters": 8049,
+      "semantic_results": [
+        [
+          [
+            "cancellation_rate",
+            "(sum(cancelled))::DOUBLE / nullif(sum(1), 0)",
+            "Share of scheduled operations cancelled"
+          ],
+          [
+            "cancelled_flights",
+            "sum(cancelled)",
+            "Cancelled flight operations"
+          ],
+          [
+            "carrier_delay_minutes",
+            "sum(carrier_delay)",
+            "Carrier-attributed delay minutes"
+          ],
+          [
+            "delayed_flights",
+            "sum(delayed)",
+            "Completed flights recorded at least 15 minutes late"
+          ],
+          [
+            "diversion_rate",
+            "(sum(diverted))::DOUBLE / nullif(sum(1), 0)",
+            "Share of scheduled operations diverted"
+          ],
+          [
+            "diverted_flights",
+            "sum(diverted)",
+            "Diverted operations"
+          ],
+          [
+            "late_aircraft_delay_minutes",
+            "sum(late_aircraft_delay)",
+            "Late-aircraft-attributed delay minutes"
+          ],
+          [
+            "marketed_flights",
+            "sum(1)",
+            "Scheduled marketing-network operations including branded partners."
+          ],
+          [
+            "marketed_on_time_flights",
+            "sum(on_time)",
+            "Scheduled marketing-network operations with a nondiverted arrival less than 15 minutes late."
+          ],
+          [
+            "marketed_on_time_rate",
+            "(sum(on_time))::DOUBLE / nullif(sum(1), 0)",
+            "Share of all scheduled marketing-network operations with an on-time arrival."
+          ],
+          [
+            "nas_delay_minutes",
+            "sum(nas_delay)",
+            "National Aviation System-attributed delay minutes"
+          ],
+          [
+            "on_time_flights",
+            "sum(on_time)",
+            "Arrivals less than 15 minutes late, excluding cancelled and diverted"
+          ],
+          [
+            "on_time_rate",
+            "(sum(on_time))::DOUBLE / nullif(sum(1), 0)",
+            "Share of scheduled operations arriving less than fifteen minutes late"
+          ],
+          [
+            "scheduled_flights",
+            "sum(1)",
+            "Scheduled flight operations"
+          ],
+          [
+            "security_delay_minutes",
+            "sum(security_delay)",
+            "Security-attributed delay minutes"
+          ],
+          [
+            "weather_delay_minutes",
+            "sum(weather_delay)",
+            "Extreme-weather-attributed delay minutes"
+          ]
+        ],
+        [
+          [
+            "2024-01-01 00:00:00",
+            547271,
+            398960,
+            72.9
+          ],
+          [
+            "2024-02-01 00:00:00",
+            519221,
+            433233,
+            83.44
+          ],
+          [
+            "2024-03-01 00:00:00",
+            591767,
+            463381,
+            78.3
+          ],
+          [
+            "2024-04-01 00:00:00",
+            582185,
+            466967,
+            80.21
+          ],
+          [
+            "2024-05-01 00:00:00",
+            609743,
+            440950,
+            72.32
+          ],
+          [
+            "2024-06-01 00:00:00",
+            611132,
+            451327,
+            73.85
+          ],
+          [
+            "2024-07-01 00:00:00",
+            634613,
+            432073,
+            68.08
+          ],
+          [
+            "2024-08-01 00:00:00",
+            619025,
+            462491,
+            74.71
+          ],
+          [
+            "2024-09-01 00:00:00",
+            582622,
+            488584,
+            83.86
+          ],
+          [
+            "2024-10-01 00:00:00",
+            615497,
+            528171,
+            85.81
+          ],
+          [
+            "2024-11-01 00:00:00",
+            575404,
+            488033,
+            84.82
+          ],
+          [
+            "2024-12-01 00:00:00",
+            590581,
+            461111,
+            78.08
+          ]
+        ],
+        [
+          [
+            "2024-01-01 00:00:00",
+            "AS",
+            29057,
+            64.71
+          ],
+          [
+            "2024-02-01 00:00:00",
+            "AS",
+            27728,
+            80.62
+          ],
+          [
+            "2024-03-01 00:00:00",
+            "AS",
+            32495,
+            77.59
+          ],
+          [
+            "2024-04-01 00:00:00",
+            "AS",
+            32607,
+            79.23
+          ],
+          [
+            "2024-05-01 00:00:00",
+            "AS",
+            35071,
+            77.98
+          ],
+          [
+            "2024-06-01 00:00:00",
+            "AS",
+            36131,
+            76.8
+          ],
+          [
+            "2024-07-01 00:00:00",
+            "AS",
+            38462,
+            76.35
+          ],
+          [
+            "2024-08-01 00:00:00",
+            "AS",
+            37624,
+            75.53
+          ],
+          [
+            "2024-09-01 00:00:00",
+            "AS",
+            34623,
+            79.0
+          ],
+          [
+            "2024-10-01 00:00:00",
+            "AS",
+            34345,
+            81.72
+          ],
+          [
+            "2024-11-01 00:00:00",
+            "AS",
+            32997,
+            81.61
+          ],
+          [
+            "2024-12-01 00:00:00",
+            "AS",
+            33978,
+            77.3
+          ]
+        ]
+      ],
+      "live_metricflow_parity_groups": {
+        "operating": 24,
+        "marketing": 240
+      }
+    }
+  },
+  "fixture_requests": 12,
+  "grader_assertions": 5
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "batch": "b1-raw-only",
+    "product": "raw_only",
+    "started_utc": "2026-12-07T03:54:21Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T04:03:18Z",
+    "seconds": 537.0,
+    "return_code": 0,
+    "complete": true
+  },
+  {
+    "batch": "b2-raw-metadata",
+    "product": "raw_metadata",
+    "started_utc": "2026-12-07T04:03:18Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T04:13:18Z",
+    "seconds": 600.0,
+    "return_code": 0,
+    "complete": true
+  },
+  {
+    "batch": "b3-raw-semantic",
+    "product": "raw_semantic",
+    "started_utc": "2026-12-07T04:13:18Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T04:23:04Z",
+    "seconds": 586.4,
+    "return_code": 0,
+    "complete": true
+  },
+  {
+    "batch": "b4-star-semantic",
+    "product": "star_semantic",
+    "started_utc": "2026-12-07T04:23:04Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T04:33:22Z",
+    "seconds": 618.0,
+    "return_code": 0,
+    "complete": true
+  }
+]

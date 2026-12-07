@@ -1,0 +1,56 @@
+21:11:25  Running with dbt=1.11.17
+21:11:25  Registered adapter: clickhouse=1.9.8
+21:11:26  Found 8 models, 14 data tests, 3 sources, 16 metrics, 486 macros, 2 semantic models
+21:11:26  
+21:11:26  Concurrency: 1 threads (target='isolated')
+21:11:26  
+21:11:26  1 of 22 START sql table model `dot_round2_star`.`dim_airports` ................. [RUN]
+21:11:27  1 of 22 OK created sql table model `dot_round2_star`.`dim_airports` ............ [OK in 0.93s]
+21:11:27  2 of 22 START sql table model `dot_round2_star`.`dim_carriers` ................. [RUN]
+21:11:27  2 of 22 OK created sql table model `dot_round2_star`.`dim_carriers` ............ [OK in 0.54s]
+21:11:27  3 of 22 START sql table model `dot_round2_star`.`dim_dates` .................... [RUN]
+21:11:27  3 of 22 OK created sql table model `dot_round2_star`.`dim_dates` ............... [OK in 0.12s]
+21:11:27  4 of 22 START sql table model `dot_round2_star`.`dim_marketing_networks` ....... [RUN]
+21:11:28  4 of 22 OK created sql table model `dot_round2_star`.`dim_marketing_networks` .. [OK in 0.59s]
+21:11:28  5 of 22 START sql view model `dot_round2_star`.`fct_flights` ................... [RUN]
+21:11:28  5 of 22 OK created sql view model `dot_round2_star`.`fct_flights` .............. [OK in 0.08s]
+21:11:28  6 of 22 START sql view model `dot_round2_star`.`fct_marketing_flights` ......... [RUN]
+21:11:28  6 of 22 OK created sql view model `dot_round2_star`.`fct_marketing_flights` .... [OK in 0.04s]
+21:11:28  7 of 22 START test not_null_dim_airports_airport_id ............................ [RUN]
+21:11:28  7 of 22 PASS not_null_dim_airports_airport_id .................................. [PASS in 0.03s]
+21:11:28  8 of 22 START test unique_dim_airports_airport_id .............................. [RUN]
+21:11:28  8 of 22 PASS unique_dim_airports_airport_id .................................... [PASS in 0.02s]
+21:11:28  9 of 22 START test not_null_dim_carriers_carrier_id ............................ [RUN]
+21:11:28  9 of 22 PASS not_null_dim_carriers_carrier_id .................................. [PASS in 0.02s]
+21:11:28  10 of 22 START test unique_dim_carriers_carrier_id ............................. [RUN]
+21:11:28  10 of 22 PASS unique_dim_carriers_carrier_id ................................... [PASS in 0.02s]
+21:11:28  11 of 22 START test not_null_dim_dates_date_day ................................ [RUN]
+21:11:28  11 of 22 PASS not_null_dim_dates_date_day ...................................... [PASS in 0.02s]
+21:11:28  12 of 22 START test unique_dim_dates_date_day .................................. [RUN]
+21:11:28  12 of 22 PASS unique_dim_dates_date_day ........................................ [PASS in 0.02s]
+21:11:28  13 of 22 START test not_null_dim_marketing_networks_network_id ................. [RUN]
+21:11:28  13 of 22 PASS not_null_dim_marketing_networks_network_id ....................... [PASS in 0.02s]
+21:11:28  14 of 22 START test unique_dim_marketing_networks_network_id ................... [RUN]
+21:11:28  14 of 22 PASS unique_dim_marketing_networks_network_id ......................... [PASS in 0.02s]
+21:11:28  15 of 22 START test not_null_fct_flights_source_row ............................ [RUN]
+21:11:28  15 of 22 PASS not_null_fct_flights_source_row .................................. [PASS in 0.02s]
+21:11:28  16 of 22 START test unique_fct_flights_source_row .............................. [RUN]
+21:11:30  16 of 22 PASS unique_fct_flights_source_row .................................... [PASS in 2.03s]
+21:11:30  17 of 22 START test not_null_fct_marketing_flights_source_row .................. [RUN]
+21:11:30  17 of 22 PASS not_null_fct_marketing_flights_source_row ........................ [PASS in 0.03s]
+21:11:30  18 of 22 START test unique_fct_marketing_flights_source_row .................... [RUN]
+21:11:33  18 of 22 PASS unique_fct_marketing_flights_source_row .......................... [PASS in 2.14s]
+21:11:33  19 of 22 START sql view model `dot_round2_star`.`flights_wide` ................. [RUN]
+21:11:33  19 of 22 OK created sql view model `dot_round2_star`.`flights_wide` ............ [OK in 0.06s]
+21:11:33  20 of 22 START sql view model `dot_round2_star`.`marketing_flights_wide` ....... [RUN]
+21:11:33  20 of 22 OK created sql view model `dot_round2_star`.`marketing_flights_wide` .. [OK in 0.05s]
+21:11:33  21 of 22 START test conservation ............................................... [RUN]
+21:11:33  21 of 22 PASS conservation ..................................................... [PASS in 0.40s]
+21:11:33  22 of 22 START test marketing_conservation ..................................... [RUN]
+21:11:33  22 of 22 PASS marketing_conservation ........................................... [PASS in 0.17s]
+21:11:33  
+21:11:33  Finished running 4 table models, 14 data tests, 4 view models in 0 hours 0 minutes and 7.69 seconds (7.69s).
+21:11:33  
+21:11:33  Completed successfully
+21:11:33  
+21:11:33  Done. PASS=22 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=22

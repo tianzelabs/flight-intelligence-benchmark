@@ -1,0 +1,1145 @@
+{
+  "generated_utc": "2026-12-07T00:48:31Z",
+  "scope": {
+    "runs_root": "dot/round2/runs",
+    "official_score": "as-run frozen score stored in each results.jsonl; unchanged",
+    "hardened_score": "post-hoc sensitivity check; never written back to runs"
+  },
+  "rules": {
+    "R3": "two-decimal values compared in integer hundredths from the stored decimal representation (Decimal ROUND_HALF_UP, i.e. half away from zero), not the raw binary double",
+    "R4": "categorical strings trimmed and case-folded; digit strings stay exact",
+    "R5": "Q05 row order canonicalised by case-folded basis",
+    "R6": "explicit truncated/interrupted categories for status=truncated, status=validated, and interrupt errors",
+    "R9": "Q23/Q24 numeric columns 0..n-1 scored with width n or n+1; recommendation recorded only"
+  },
+  "self_test": [
+    {
+      "check": "R3 lower half passes",
+      "ok": true
+    },
+    {
+      "check": "R3 exact passes",
+      "ok": true
+    },
+    {
+      "check": "R3 unrounded passes",
+      "ok": true
+    },
+    {
+      "check": "R3 upper half fails",
+      "ok": true
+    },
+    {
+      "check": "R3 neighbour fails",
+      "ok": true
+    },
+    {
+      "check": "R3 frozen would accept upper half",
+      "ok": true
+    },
+    {
+      "check": "R3 integer exact float",
+      "ok": true
+    },
+    {
+      "check": "R3 integer rejects",
+      "ok": true
+    },
+    {
+      "check": "R4 case",
+      "ok": true
+    },
+    {
+      "check": "R4 whitespace",
+      "ok": true
+    },
+    {
+      "check": "R4 frozen rejects case",
+      "ok": true
+    },
+    {
+      "check": "R4 still rejects different word",
+      "ok": true
+    },
+    {
+      "check": "R4 numeric string stays exact",
+      "ok": true
+    },
+    {
+      "check": "R4 numeric string float fails",
+      "ok": true
+    },
+    {
+      "check": "R5 order canonicalised",
+      "ok": true
+    },
+    {
+      "check": "R5 frozen order strict",
+      "ok": true
+    },
+    {
+      "check": "R9 numeric-only passes",
+      "ok": true
+    },
+    {
+      "check": "R9 frozen requires recommendation",
+      "ok": true
+    },
+    {
+      "check": "R9 still rejects wrong numeric",
+      "ok": true
+    },
+    {
+      "check": "R6 truncated",
+      "ok": true
+    },
+    {
+      "check": "R6 validated is interrupted",
+      "ok": true
+    },
+    {
+      "check": "R6 interrupt error",
+      "ok": true
+    },
+    {
+      "check": "R6 frozen label would differ",
+      "ok": true
+    },
+    {
+      "check": "R10 clean request",
+      "ok": true
+    },
+    {
+      "check": "R10 wrong system hash",
+      "ok": true
+    },
+    {
+      "check": "R10 wrong question hash",
+      "ok": true
+    },
+    {
+      "check": "R10 missing field",
+      "ok": true
+    }
+  ],
+  "baseline": {
+    "records": 78,
+    "mismatches": [],
+    "ok": true
+  },
+  "r10": {
+    "expected_system_sha256": {
+      "raw_only": "09d3ca1b4e25c133a283ee8253298ebeb45f758c0e7d62b10957c0ef5c5e94b2",
+      "raw_metadata": "82516a5fd01da83a8523a97c80e1b9b5b4fed85714efcead597edcb9f30a0ea3",
+      "raw_semantic": "724607f7993fc08e4985e6b1309eb679ccf188d3e8d9a799682aa2f764110347",
+      "star_semantic": "fec35e203de17d10f0ded3065f1afd6a3b4b940685affd3ef7da177dbec44fce"
+    },
+    "context_lengths": {
+      "raw_only": 5383,
+      "raw_metadata": 28530,
+      "raw_semantic": 9018,
+      "star_semantic": 8049
+    },
+    "ok": true,
+    "failures": []
+  },
+  "totals": {
+    "batches": 3,
+    "complete_batches": 2,
+    "in_progress_batches": 1,
+    "records": 77,
+    "as_run_passes": 35,
+    "hardened_passes": 38,
+    "flips": 3,
+    "as_run_rate_seen": 0.4545,
+    "hardened_rate_seen": 0.4935,
+    "complete_records": 56,
+    "complete_as_run_passes": 23,
+    "complete_hardened_passes": 24,
+    "complete_as_run_rate": 0.4107,
+    "complete_hardened_rate": 0.4286
+  },
+  "batches": [
+    {
+      "profile": "qwen38",
+      "batch": "b1-raw-only",
+      "product": "raw_only",
+      "pilot": false,
+      "complete": true,
+      "records": 28,
+      "expected": 28,
+      "missing_questions": [],
+      "duplicate_questions": [],
+      "parse_errors": [],
+      "live_tail": false,
+      "as_run_passes": 11,
+      "hardened_passes": 12,
+      "delta": 1,
+      "as_run_rate_seen": 0.3929,
+      "hardened_rate_seen": 0.4286,
+      "as_run_rate_28": 0.3929,
+      "hardened_rate_28": 0.4286,
+      "flips": [
+        {
+          "question": "Q11",
+          "as_run": false,
+          "hardened": true,
+          "rule": "R4",
+          "stored_error_type": "business_grain",
+          "hardened_category": null,
+          "evidence": "categorical cell row 0 col 0: 'Mainline' vs 'mainline' (trim + case-fold)"
+        }
+      ],
+      "category_changes": [
+        {
+          "question": "Q05",
+          "from": "business_grain",
+          "to": "value_or_formula",
+          "cause": "diagnostic"
+        },
+        {
+          "question": "Q11",
+          "from": "business_grain",
+          "to": null,
+          "cause": "pass_flip"
+        }
+      ],
+      "r10": {
+        "requests": 28,
+        "missing_questions": [],
+        "distinct_system_hashes": [
+          "09d3ca1b4e25c133a283ee8253298ebeb45f758c0e7d62b10957c0ef5c5e94b2"
+        ],
+        "expected_system_sha256": "09d3ca1b4e25c133a283ee8253298ebeb45f758c0e7d62b10957c0ef5c5e94b2",
+        "ok": true,
+        "failures": []
+      },
+      "items": [
+        {
+          "question": "Q01",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q02",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q03",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "business_denominator",
+          "hardened_category": "business_denominator",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q04F",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q04",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "result_shape",
+          "hardened_category": "result_shape",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q05",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "business_grain",
+          "hardened_category": "value_or_formula",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q06",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "business_denominator",
+          "hardened_category": "business_denominator",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q07F",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "business_denominator",
+          "hardened_category": "business_denominator",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q07",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "business_denominator",
+          "hardened_category": "business_denominator",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q08",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q09",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "value_or_formula",
+          "hardened_category": "value_or_formula",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q10",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "value_or_formula",
+          "hardened_category": "value_or_formula",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q11",
+          "as_run_pass": false,
+          "hardened_pass": true,
+          "stored_error_type": "business_grain",
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q12",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "result_shape",
+          "hardened_category": "result_shape",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q13",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "value_or_formula",
+          "hardened_category": "value_or_formula",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q14",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "value_or_formula",
+          "hardened_category": "value_or_formula",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q15",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "value_or_formula",
+          "hardened_category": "value_or_formula",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q16",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q17",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q18F",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "value_or_formula",
+          "hardened_category": "value_or_formula",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q18",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q19",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q20",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "business_grain",
+          "hardened_category": "business_grain",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q21F",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q21",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "result_shape",
+          "hardened_category": "result_shape",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q22",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q23",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "business_denominator",
+          "hardened_category": "business_denominator",
+          "status": "ok",
+          "recommendation": [
+            "Compare 06:00 arrival and departure on-time performance to identify the bottleneck."
+          ]
+        },
+        {
+          "question": "Q24",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": [
+            "Follow up with the operating carrier on tarmac handling at the longest interval airport."
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "qwen38",
+      "batch": "b2-raw-metadata",
+      "product": "raw_metadata",
+      "pilot": false,
+      "complete": true,
+      "records": 28,
+      "expected": 28,
+      "missing_questions": [],
+      "duplicate_questions": [],
+      "parse_errors": [],
+      "live_tail": false,
+      "as_run_passes": 12,
+      "hardened_passes": 12,
+      "delta": 0,
+      "as_run_rate_seen": 0.4286,
+      "hardened_rate_seen": 0.4286,
+      "as_run_rate_28": 0.4286,
+      "hardened_rate_28": 0.4286,
+      "flips": [],
+      "category_changes": [
+        {
+          "question": "Q05",
+          "from": "business_grain",
+          "to": "business_denominator",
+          "cause": "diagnostic"
+        }
+      ],
+      "r10": {
+        "requests": 28,
+        "missing_questions": [],
+        "distinct_system_hashes": [
+          "82516a5fd01da83a8523a97c80e1b9b5b4fed85714efcead597edcb9f30a0ea3"
+        ],
+        "expected_system_sha256": "82516a5fd01da83a8523a97c80e1b9b5b4fed85714efcead597edcb9f30a0ea3",
+        "ok": true,
+        "failures": []
+      },
+      "items": [
+        {
+          "question": "Q01",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "request_or_sql_rejection",
+          "hardened_category": "request_or_sql_rejection",
+          "status": "rejected",
+          "recommendation": null
+        },
+        {
+          "question": "Q02",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q03",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "business_denominator",
+          "hardened_category": "business_denominator",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q04F",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q04",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "request_or_sql_rejection",
+          "hardened_category": "request_or_sql_rejection",
+          "status": "rejected",
+          "recommendation": null
+        },
+        {
+          "question": "Q05",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "business_grain",
+          "hardened_category": "business_denominator",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q06",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q07F",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q07",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q08",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "business_denominator",
+          "hardened_category": "business_denominator",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q09",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "value_or_formula",
+          "hardened_category": "value_or_formula",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q10",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "business_denominator",
+          "hardened_category": "business_denominator",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q11",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "request_or_sql_rejection",
+          "hardened_category": "request_or_sql_rejection",
+          "status": "rejected",
+          "recommendation": null
+        },
+        {
+          "question": "Q12",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "business_grain",
+          "hardened_category": "business_grain",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q13",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "value_or_formula",
+          "hardened_category": "value_or_formula",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q14",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "value_or_formula",
+          "hardened_category": "value_or_formula",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q15",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "value_or_formula",
+          "hardened_category": "value_or_formula",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q16",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "result_shape",
+          "hardened_category": "result_shape",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q17",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "request_or_sql_rejection",
+          "hardened_category": "request_or_sql_rejection",
+          "status": "rejected",
+          "recommendation": null
+        },
+        {
+          "question": "Q18F",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "continuity",
+          "hardened_category": "continuity",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q18",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q19",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q20",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q21F",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q21",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q22",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q23",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "business_denominator",
+          "hardened_category": "business_denominator",
+          "status": "ok",
+          "recommendation": [
+            "ARRIVAL PUNCTUALITY RISK"
+          ]
+        },
+        {
+          "question": "Q24",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": [
+            "Review ground handling at the longest-tarmac airport and monitor taxi-out, gate-return, and taxi-in times."
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "qwen38",
+      "batch": "b3-raw-semantic",
+      "product": "raw_semantic",
+      "pilot": false,
+      "complete": false,
+      "records": 21,
+      "expected": 28,
+      "missing_questions": [
+        "Q19",
+        "Q20",
+        "Q21",
+        "Q21F",
+        "Q22",
+        "Q23",
+        "Q24"
+      ],
+      "duplicate_questions": [],
+      "parse_errors": [],
+      "live_tail": false,
+      "as_run_passes": 12,
+      "hardened_passes": 14,
+      "delta": 2,
+      "as_run_rate_seen": 0.5714,
+      "hardened_rate_seen": 0.6667,
+      "as_run_rate_28": 0.4286,
+      "hardened_rate_28": 0.5,
+      "flips": [
+        {
+          "question": "Q05",
+          "as_run": false,
+          "hardened": true,
+          "rule": "R5",
+          "stored_error_type": "business_grain",
+          "hardened_category": null,
+          "evidence": "row order [\"operating\", \"DL\", \"UA\"] canonicalised case-insensitively against [\"DL\", \"UA\", \"operating\"]"
+        },
+        {
+          "question": "Q11",
+          "as_run": false,
+          "hardened": true,
+          "rule": "R4",
+          "stored_error_type": "business_grain",
+          "hardened_category": null,
+          "evidence": "categorical cell row 0 col 0: 'Mainline' vs 'mainline' (trim + case-fold)"
+        }
+      ],
+      "category_changes": [
+        {
+          "question": "Q05",
+          "from": "business_grain",
+          "to": null,
+          "cause": "pass_flip"
+        },
+        {
+          "question": "Q11",
+          "from": "business_grain",
+          "to": null,
+          "cause": "pass_flip"
+        }
+      ],
+      "r10": {
+        "requests": 21,
+        "missing_questions": [
+          "Q19",
+          "Q20",
+          "Q21",
+          "Q21F",
+          "Q22",
+          "Q23",
+          "Q24"
+        ],
+        "distinct_system_hashes": [
+          "724607f7993fc08e4985e6b1309eb679ccf188d3e8d9a799682aa2f764110347"
+        ],
+        "expected_system_sha256": "724607f7993fc08e4985e6b1309eb679ccf188d3e8d9a799682aa2f764110347",
+        "ok": true,
+        "failures": []
+      },
+      "items": [
+        {
+          "question": "Q01",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q02",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q03",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q04F",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q04",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "value_or_formula",
+          "hardened_category": "value_or_formula",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q05",
+          "as_run_pass": false,
+          "hardened_pass": true,
+          "stored_error_type": "business_grain",
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q06",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q07F",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q07",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q08",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q09",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "value_or_formula",
+          "hardened_category": "value_or_formula",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q10",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "business_grain",
+          "hardened_category": "business_grain",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q11",
+          "as_run_pass": false,
+          "hardened_pass": true,
+          "stored_error_type": "business_grain",
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q12",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "result_shape",
+          "hardened_category": "result_shape",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q13",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "value_or_formula",
+          "hardened_category": "value_or_formula",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q14",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "value_or_formula",
+          "hardened_category": "value_or_formula",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q15",
+          "as_run_pass": false,
+          "hardened_pass": false,
+          "stored_error_type": "value_or_formula",
+          "hardened_category": "value_or_formula",
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q16",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q17",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q18F",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        },
+        {
+          "question": "Q18",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        }
+      ]
+    },
+    {
+      "profile": "qwen38",
+      "batch": "pilot",
+      "product": "raw_only",
+      "pilot": true,
+      "complete": false,
+      "records": 1,
+      "expected": 28,
+      "missing_questions": [
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q04F",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q07F",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q18F",
+        "Q19",
+        "Q20",
+        "Q21",
+        "Q21F",
+        "Q22",
+        "Q23",
+        "Q24"
+      ],
+      "duplicate_questions": [],
+      "parse_errors": [],
+      "live_tail": false,
+      "as_run_passes": 1,
+      "hardened_passes": 1,
+      "delta": 0,
+      "as_run_rate_seen": 1.0,
+      "hardened_rate_seen": 1.0,
+      "as_run_rate_28": 0.0357,
+      "hardened_rate_28": 0.0357,
+      "flips": [],
+      "category_changes": [],
+      "r10": {
+        "requests": 1,
+        "missing_questions": [
+          "Q02",
+          "Q03",
+          "Q04",
+          "Q04F",
+          "Q05",
+          "Q06",
+          "Q07",
+          "Q07F",
+          "Q08",
+          "Q09",
+          "Q10",
+          "Q11",
+          "Q12",
+          "Q13",
+          "Q14",
+          "Q15",
+          "Q16",
+          "Q17",
+          "Q18",
+          "Q18F",
+          "Q19",
+          "Q20",
+          "Q21",
+          "Q21F",
+          "Q22",
+          "Q23",
+          "Q24"
+        ],
+        "distinct_system_hashes": [
+          "09d3ca1b4e25c133a283ee8253298ebeb45f758c0e7d62b10957c0ef5c5e94b2"
+        ],
+        "expected_system_sha256": "09d3ca1b4e25c133a283ee8253298ebeb45f758c0e7d62b10957c0ef5c5e94b2",
+        "ok": true,
+        "failures": []
+      },
+      "items": [
+        {
+          "question": "Q01",
+          "as_run_pass": true,
+          "hardened_pass": true,
+          "stored_error_type": null,
+          "hardened_category": null,
+          "status": "ok",
+          "recommendation": null
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

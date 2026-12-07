@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: fct_marketing_flights
+    description: One source BTS marketing-network operation per source row, including branded operators.
+    columns:
+      - name: source_row
+        data_tests: [unique, not_null]
+  - name: dim_marketing_networks
+    columns:
+      - name: network_id
+        data_tests: [unique, not_null]
+  - name: fct_flights
+    description: One source BTS flight-operation row per source_row.
+    columns:
+      - name: source_row
+        data_tests: [unique, not_null]
+  - name: dim_carriers
+    columns:
+      - name: carrier_id
+        data_tests: [unique, not_null]
+  - name: dim_airports
+    columns:
+      - name: airport_id
+        data_tests: [unique, not_null]
+  - name: dim_dates
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        granularity: day
+        data_tests: [unique, not_null]

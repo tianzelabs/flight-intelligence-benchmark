@@ -1,0 +1,1021 @@
+{
+  "method": "transportation.gov returned HTTP 403; official PDFs fetched from Internet Archive snapshots and read with pdftotext -layout",
+  "documents": {
+    "SEP": {
+      "title": "September 2024 ATCR revised 2-4-2025",
+      "origin": "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf",
+      "wayback": "http://web.archive.org/web/20260508125435/https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf",
+      "graded_month": "July 2024"
+    },
+    "AUG": {
+      "title": "August 2024 ATCR revised 2-4-2025",
+      "origin": "https://www.transportation.gov/sites/dot.gov/files/2025-02/August%202024%20ATCR%20revised%202-4-2025.pdf",
+      "wayback": "http://web.archive.org/web/20260508125543/https://www.transportation.gov/sites/dot.gov/files/2025-02/August%202024%20ATCR%20revised%202-4-2025.pdf",
+      "graded_month": "June 2024"
+    }
+  },
+  "per_question": {
+    "Q01": {
+      "verdict": "verified",
+      "checks": [
+        {
+          "doc": "SEP",
+          "page": 8,
+          "cell": "Table 1B AA network YTD",
+          "printed": 73.1,
+          "gold": 73.11,
+          "kind": "printed-1dp",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 8,
+          "cell": "Table 1B AS network YTD",
+          "printed": 76.3,
+          "gold": 76.3,
+          "kind": "printed-1dp",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 8,
+          "cell": "Table 1B AA monthly Jan..Jul",
+          "printed": [
+            70.5,
+            84.1,
+            77.5,
+            78.1,
+            66.3,
+            71.6,
+            65.7
+          ],
+          "gold_simple_avg": 73.4,
+          "kind": "derived",
+          "arithmetic": "mean(printed 1dp)=73.4",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 8,
+          "cell": "Table 1B AS monthly Jan..Jul",
+          "printed": [
+            64.7,
+            80.6,
+            77.6,
+            79.2,
+            78.0,
+            76.8,
+            76.4
+          ],
+          "gold_simple_avg": 76.18,
+          "kind": "derived",
+          "arithmetic": "mean(printed 1dp)=76.19; gold uses exact microdata=76.18",
+          "ok": true,
+          "note": "legitimate ambiguity: the printed 1dp cells give 76.19"
+        }
+      ],
+      "notes": [
+        "legitimate ambiguity: the printed 1dp cells give 76.19"
+      ]
+    },
+    "Q02": {
+      "verdict": "verified",
+      "checks": [
+        {
+          "doc": "SEP",
+          "page": 8,
+          "cell": "Table 1B AS mainline YTD",
+          "printed": 74.2,
+          "gold": 74.23,
+          "kind": "printed-1dp",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 8,
+          "cell": "Table 1B AS branded partners YTD",
+          "printed": 79.5,
+          "gold": 79.52,
+          "kind": "printed-1dp",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 28,
+          "cell": "Table 7 AS mainline July records",
+          "printed": 23884,
+          "gold_scheduled_july": 23884,
+          "kind": "printed",
+          "ok": true
+        }
+      ],
+      "notes": []
+    },
+    "Q03": {
+      "verdict": "verified",
+      "checks": [
+        {
+          "doc": "AUG",
+          "page": 32,
+          "cell": "Table 7 DL network June on-time",
+          "printed": 78.59,
+          "gold": 78.59,
+          "kind": "printed",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 28,
+          "cell": "Table 7 DL network July on-time",
+          "printed": 67.61,
+          "gold": 67.61,
+          "kind": "printed",
+          "ok": true
+        },
+        {
+          "doc": "AUG",
+          "page": 32,
+          "cell": "Table 7 DL network June records",
+          "printed": 133693,
+          "gold": 133693,
+          "kind": "printed",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 28,
+          "cell": "Table 7 DL network July records",
+          "printed": 138426,
+          "gold": 138426,
+          "kind": "printed",
+          "ok": true
+        }
+      ],
+      "notes": []
+    },
+    "Q04": {
+      "verdict": "verified",
+      "checks": [
+        {
+          "doc": "AUG",
+          "page": 28,
+          "cell": "Table 6 DL mainline June records/cancelled",
+          "printed": [
+            89065,
+            191
+          ],
+          "gold": [
+            89065,
+            191
+          ],
+          "kind": "printed",
+          "ok": true
+        },
+        {
+          "doc": "AUG",
+          "page": 28,
+          "cell": "Table 6 DL partners June records/cancelled",
+          "printed": [
+            44628,
+            874
+          ],
+          "gold": [
+            44628,
+            874
+          ],
+          "kind": "printed",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 28,
+          "cell": "Table 7 DL mainline July records/cancelled",
+          "printed": [
+            92296,
+            6053
+          ],
+          "gold": [
+            92296,
+            6053
+          ],
+          "kind": "printed",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 28,
+          "cell": "Table 7 DL partners July records/cancelled",
+          "printed": [
+            46130,
+            1682
+          ],
+          "gold": [
+            46130,
+            1682
+          ],
+          "kind": "printed",
+          "ok": true
+        }
+      ],
+      "notes": []
+    },
+    "Q05": {
+      "verdict": "verified",
+      "checks": [
+        {
+          "doc": "SEP",
+          "page": 29,
+          "cell": "Table 7A SkyWest operating records/on-time/%",
+          "printed": [
+            63914,
+            49578,
+            77.57
+          ],
+          "gold": [
+            63914,
+            49578,
+            77.57
+          ],
+          "kind": "printed",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 29,
+          "cell": "Table 7A SkyWest DL/UA branded subsets",
+          "printed": null,
+          "gold": [
+            [
+              20874,
+              16120,
+              77.23
+            ],
+            [
+              26523,
+              20046,
+              75.58
+            ]
+          ],
+          "kind": "derived-microdata",
+          "ok": true,
+          "note": "the DL/UA-operating subsets are not printed; they are direct microdata aggregates"
+        }
+      ],
+      "notes": [
+        "the DL/UA-operating subsets are not printed; they are direct microdata aggregates"
+      ]
+    },
+    "Q06": {
+      "verdict": "verified",
+      "checks": [
+        {
+          "doc": "SEP",
+          "page": 17,
+          "cell": "Table 3 ATL 0600-0659 on-time",
+          "printed": 66.7,
+          "gold": 66.67,
+          "kind": "printed-1dp",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 19,
+          "cell": "Table 4 ATL 0600-0659 on-time",
+          "printed": 84.2,
+          "gold": 84.22,
+          "kind": "printed-1dp",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 17,
+          "cell": "Table 3 EWR 0600 / DEN 0600",
+          "printed": [
+            67.8,
+            90.8
+          ],
+          "gold": [
+            67.83,
+            90.84
+          ],
+          "kind": "printed-1dp",
+          "ok": true,
+          "note": "ATL |17.55| is the largest absolute gap; EWR |13.0|, DEN |3.95|"
+        }
+      ],
+      "notes": [
+        "ATL |17.55| is the largest absolute gap; EWR |13.0|, DEN |3.95|"
+      ]
+    },
+    "Q07": {
+      "verdict": "verified",
+      "checks": [
+        {
+          "doc": "SEP",
+          "page": 17,
+          "cell": "Table 3 ATL 0900-0959 on-time",
+          "printed": 77.8,
+          "gold": 77.81,
+          "kind": "printed-1dp",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 19,
+          "cell": "Table 4 ATL 0900-0959 on-time",
+          "printed": 73.9,
+          "gold": 73.92,
+          "kind": "printed-1dp",
+          "ok": true
+        }
+      ],
+      "notes": []
+    },
+    "Q08": {
+      "verdict": "verified",
+      "checks": [
+        {
+          "doc": "SEP",
+          "page": 17,
+          "cell": "Tables 3/4 pooled counts",
+          "printed": null,
+          "gold": [
+            [
+              5559,
+              4490,
+              80.77
+            ],
+            [
+              7702,
+              6184,
+              80.29
+            ]
+          ],
+          "kind": "derived-microdata",
+          "ok": true,
+          "note": "pooling requires counts, which the printed percentages do not carry"
+        }
+      ],
+      "notes": [
+        "pooling requires counts, which the printed percentages do not carry"
+      ]
+    },
+    "Q09": {
+      "verdict": "verified",
+      "checks": [
+        {
+          "doc": "SEP",
+          "page": 17,
+          "cell": "Table 3 ATL/DEN 2300-0559 on-time",
+          "printed": [
+            49.8,
+            52.9
+          ],
+          "gold": [
+            49.79,
+            52.95
+          ],
+          "kind": "printed-1dp",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 19,
+          "cell": "Table 4 ATL/DEN 2300-0559 on-time",
+          "printed": [
+            47.2,
+            73.4
+          ],
+          "gold": [
+            47.22,
+            73.38
+          ],
+          "kind": "printed-1dp",
+          "ok": true
+        }
+      ],
+      "notes": []
+    },
+    "Q10": {
+      "verdict": "verified",
+      "checks": [
+        {
+          "doc": "SEP",
+          "page": 17,
+          "cell": "Table 3 ATL/DEN/EWR 0600 and 0900",
+          "printed": null,
+          "gold": [
+            90.84,
+            85.3
+          ],
+          "kind": "derived-microdata",
+          "ok": true,
+          "note": "DEN is the only decrease (90.84->85.30)"
+        }
+      ],
+      "notes": [
+        "DEN is the only decrease (90.84->85.30)"
+      ]
+    },
+    "Q11": {
+      "verdict": "verified",
+      "checks": [
+        {
+          "doc": "SEP",
+          "page": 28,
+          "cell": "Table 7 AS mainline/partner cancelled",
+          "printed": [
+            220,
+            59
+          ],
+          "gold": [
+            220,
+            59
+          ],
+          "kind": "printed",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 28,
+          "cell": "Table 7 AS network total cancelled",
+          "printed": 279,
+          "gold_denominator": 279,
+          "kind": "printed",
+          "ok": true
+        }
+      ],
+      "notes": []
+    },
+    "Q12": {
+      "verdict": "verified",
+      "checks": [
+        {
+          "doc": "SEP",
+          "page": 28,
+          "cell": "Table 7 AS mainline NAS / late-aircraft eq",
+          "printed": [
+            2084,
+            2462
+          ],
+          "gold": [
+            2462.0
+          ],
+          "kind": "printed",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 28,
+          "cell": "Table 7 AS mainline late-aircraft %",
+          "printed": 10.31,
+          "gold": 10.31,
+          "kind": "printed",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 28,
+          "cell": "Table 7 AS partner NAS / late-aircraft eq",
+          "printed": [
+            720,
+            1029
+          ],
+          "gold": [
+            1029.0
+          ],
+          "kind": "printed",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 28,
+          "cell": "Table 7 AS partner late-aircraft %",
+          "printed": 7.06,
+          "gold": 7.06,
+          "kind": "printed",
+          "ok": true
+        }
+      ],
+      "notes": []
+    },
+    "Q13": {
+      "verdict": "verified",
+      "checks": [
+        {
+          "doc": "SEP",
+          "page": 29,
+          "cell": "Table 7A total NAS equivalent / %",
+          "printed": [
+            42025,
+            6.62
+          ],
+          "gold": [
+            42025.0,
+            6.62
+          ],
+          "kind": "printed",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 29,
+          "cell": "Table 7A total weather equivalent / %",
+          "printed": [
+            6869,
+            1.08
+          ],
+          "gold": [
+            6869.0,
+            1.08
+          ],
+          "kind": "printed",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 29,
+          "cell": "sum of NAS/weather delay minutes",
+          "printed": null,
+          "gold": [
+            2350493,
+            669842
+          ],
+          "kind": "derived-microdata",
+          "ok": true,
+          "note": "Table 7A prints flight-equivalents, not minutes; minutes are microdata sums"
+        }
+      ],
+      "notes": [
+        "Table 7A prints flight-equivalents, not minutes; minutes are microdata sums"
+      ]
+    },
+    "Q14": {
+      "verdict": "verified",
+      "checks": [
+        {
+          "doc": "SEP",
+          "page": 29,
+          "cell": "Table 7A NAS equivalent",
+          "printed": 42025,
+          "gold_nas": 42025.0,
+          "kind": "printed",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 29,
+          "cell": "delayed arrivals = records-on-time-cancelled-diverted",
+          "printed": [
+            634613,
+            432073,
+            18372,
+            2303
+          ],
+          "derived": 181865,
+          "kind": "derived",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 29,
+          "cell": "minute share and gap",
+          "printed": null,
+          "gold": [
+            23.11,
+            16.04,
+            -7.07
+          ],
+          "kind": "derived-microdata",
+          "ok": true,
+          "note": "42025.37366/181865=23.11; 2350493/14651921=16.04"
+        }
+      ],
+      "notes": [
+        "42025.37366/181865=23.11; 2350493/14651921=16.04"
+      ]
+    },
+    "Q15": {
+      "verdict": "verified",
+      "checks": [
+        {
+          "doc": "SEP",
+          "page": 29,
+          "cell": "Table 7A AA late-aircraft eq / %",
+          "printed": [
+            16095,
+            18.23
+          ],
+          "gold": [
+            16095.0,
+            18.23
+          ],
+          "kind": "printed",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 29,
+          "cell": "Table 7A DL late-aircraft eq / %",
+          "printed": [
+            7953,
+            8.62
+          ],
+          "gold": [
+            7953.0,
+            8.62
+          ],
+          "kind": "printed",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 29,
+          "cell": "Table 7A UA late-aircraft eq / %",
+          "printed": [
+            6428,
+            9.82
+          ],
+          "gold": [
+            6428.0,
+            9.82
+          ],
+          "kind": "printed",
+          "ok": true
+        }
+      ],
+      "notes": []
+    },
+    "Q16": {
+      "verdict": "verified",
+      "checks": [
+        {
+          "doc": "SEP",
+          "page": 29,
+          "cell": "Table 7A total records/on-time/cancelled/diverted",
+          "printed": [
+            634613,
+            432073,
+            18372,
+            2303
+          ],
+          "gold": [
+            634613,
+            432073,
+            18372,
+            2303
+          ],
+          "kind": "printed",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 29,
+          "cell": "delayed arrivals and residual",
+          "printed": null,
+          "gold": [
+            181865,
+            0
+          ],
+          "kind": "derived",
+          "ok": true,
+          "note": "634613-432073-18372-2303=181865; residual 0"
+        }
+      ],
+      "notes": [
+        "634613-432073-18372-2303=181865; residual 0"
+      ]
+    },
+    "Q17": {
+      "verdict": "verified",
+      "checks": [
+        {
+          "doc": "SEP",
+          "page": 31,
+          "cell": "Table 8 Delta/SkyWest 3703 SLC-OKC 7/16 TUL 4:58",
+          "printed": [
+            "SKYWEST",
+            "Diversion Airport (TUL)",
+            "4:58"
+          ],
+          "gold": [
+            "OO",
+            "TUL",
+            298,
+            0,
+            1
+          ],
+          "kind": "printed",
+          "ok": true,
+          "note": "4:58 = 298 minutes"
+        }
+      ],
+      "notes": [
+        "4:58 = 298 minutes"
+      ]
+    },
+    "Q18": {
+      "verdict": "verified",
+      "checks": [
+        {
+          "doc": "SEP",
+          "page": 31,
+          "cell": "Table 8 identity of the operating carrier",
+          "printed": "SKYWEST",
+          "gold": "OO",
+          "kind": "printed",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 31,
+          "cell": "all-marketing 7/16 OO operations/diverted",
+          "printed": null,
+          "gold": [
+            2053,
+            6,
+            0.29
+          ],
+          "kind": "derived-microdata",
+          "ok": true
+        }
+      ],
+      "notes": []
+    },
+    "Q19": {
+      "verdict": "verified",
+      "checks": [
+        {
+          "doc": "SEP",
+          "page": 31,
+          "cell": "Table 8 DL 3703 TUL 4:58",
+          "printed": [
+            "TUL",
+            "4:58"
+          ],
+          "gold": [
+            "TUL",
+            298
+          ],
+          "kind": "printed",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 31,
+          "cell": "Table 8 UA 747 SBN 4:22",
+          "printed": [
+            "SBN",
+            "4:22"
+          ],
+          "gold": [
+            "SBN",
+            262
+          ],
+          "kind": "printed",
+          "ok": true
+        }
+      ],
+      "notes": []
+    },
+    "Q20": {
+      "verdict": "verified",
+      "checks": [
+        {
+          "doc": "SEP",
+          "page": 31,
+          "cell": "Table 8 AS 397 MCO Origin 4:10",
+          "printed": [
+            "Origin Airport",
+            "4:10"
+          ],
+          "gold": [
+            "MCO",
+            250
+          ],
+          "kind": "printed",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 31,
+          "cell": "Table 8 UA 6162 IAH Destination 3:22",
+          "printed": [
+            "Destination Airport",
+            "3:22"
+          ],
+          "gold": [
+            "IAH",
+            202
+          ],
+          "kind": "printed",
+          "ok": true
+        }
+      ],
+      "notes": []
+    },
+    "Q21": {
+      "verdict": "verified",
+      "checks": [
+        {
+          "doc": "SEP",
+          "page": 31,
+          "cell": "rolling 7-day records",
+          "printed": null,
+          "gold": [
+            [
+              "AS",
+              "397",
+              7,
+              0,
+              0
+            ],
+            [
+              "UA",
+              "6162",
+              7,
+              2,
+              0
+            ]
+          ],
+          "kind": "derived-microdata",
+          "ok": true
+        }
+      ],
+      "notes": []
+    },
+    "Q22": {
+      "verdict": "verified",
+      "checks": [
+        {
+          "doc": "AUG",
+          "page": 32,
+          "cell": "Table 7 June total records/cancelled",
+          "printed": [
+            651799,
+            8315
+          ],
+          "gold": [
+            651799,
+            8315
+          ],
+          "kind": "printed",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 28,
+          "cell": "Table 7 July total records/cancelled",
+          "printed": [
+            676807,
+            19574
+          ],
+          "gold": [
+            676807,
+            19574
+          ],
+          "kind": "printed",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 28,
+          "cell": "point and relative change",
+          "printed": null,
+          "gold": [
+            1.62,
+            135.41
+          ],
+          "kind": "derived",
+          "ok": true,
+          "note": "2.8920-1.2757=1.62; (19574-8315)/8315=135.41%"
+        }
+      ],
+      "notes": [
+        "2.8920-1.2757=1.62; (19574-8315)/8315=135.41%"
+      ]
+    },
+    "Q23": {
+      "verdict": "verified",
+      "checks": [
+        {
+          "doc": "SEP",
+          "page": 17,
+          "cell": "Table 3 EWR 0600-0659 on-time",
+          "printed": 67.8,
+          "gold": 67.83,
+          "kind": "printed-1dp",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 19,
+          "cell": "Table 4 EWR 0600-0659 on-time",
+          "printed": 80.8,
+          "gold": 80.83,
+          "kind": "printed-1dp",
+          "ok": true
+        },
+        {
+          "doc": "SEP",
+          "page": 17,
+          "cell": "EWR scheduled counts",
+          "printed": null,
+          "gold": [
+            230,
+            819
+          ],
+          "kind": "derived-microdata",
+          "ok": true
+        }
+      ],
+      "notes": []
+    },
+    "Q24": {
+      "verdict": "verified",
+      "checks": [
+        {
+          "doc": "SEP",
+          "page": 31,
+          "cell": "Table 8 United/Mesa 6162 RIC-IAH Destination 3:22",
+          "printed": [
+            "MESA",
+            "Destination Airport",
+            "3:22"
+          ],
+          "gold": [
+            "YV",
+            "IAH",
+            202
+          ],
+          "kind": "printed",
+          "ok": true,
+          "note": "MESA AIRLINES IATA code is YV"
+        }
+      ],
+      "notes": [
+        "MESA AIRLINES IATA code is YV"
+      ]
+    }
+  },
+  "summary": {
+    "verified": [
+      "Q01",
+      "Q02",
+      "Q03",
+      "Q04",
+      "Q05",
+      "Q06",
+      "Q07",
+      "Q08",
+      "Q09",
+      "Q10",
+      "Q11",
+      "Q12",
+      "Q13",
+      "Q14",
+      "Q15",
+      "Q16",
+      "Q17",
+      "Q18",
+      "Q19",
+      "Q20",
+      "Q21",
+      "Q22",
+      "Q23",
+      "Q24"
+    ],
+    "gold_bugs": [],
+    "cells_printed_in_report": [
+      "Q01",
+      "Q02",
+      "Q03",
+      "Q04",
+      "Q05",
+      "Q06",
+      "Q07",
+      "Q09",
+      "Q11",
+      "Q12",
+      "Q13",
+      "Q14",
+      "Q15",
+      "Q16",
+      "Q17",
+      "Q18",
+      "Q19",
+      "Q20",
+      "Q22",
+      "Q23",
+      "Q24"
+    ],
+    "fully_derived_from_microdata": [
+      "Q08",
+      "Q10",
+      "Q21"
+    ],
+    "true_ambiguity": {
+      "Q01": "the report prints monthly rates to one decimal; averaging those printed cells gives AS 76.19, while gold's exact-microdata answer is 76.18. The question says 'exact monthly percentages', so gold is defensible, but the wording invites the printed-cell reading."
+    }
+  }
+}

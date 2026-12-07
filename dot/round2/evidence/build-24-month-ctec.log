@@ -1,0 +1,62 @@
+staged flights (538,837 cumulative)
+staged flights (1,041,586 cumulative)
+staged flights (1,621,908 cumulative)
+staged flights (2,183,349 cumulative)
+staged flights (2,763,307 cumulative)
+staged flights (3,340,569 cumulative)
+staged flights (3,942,435 cumulative)
+staged flights (4,545,422 cumulative)
+staged flights (5,114,760 cumulative)
+staged flights (5,713,728 cumulative)
+staged flights (6,277,505 cumulative)
+staged flights (6,847,899 cumulative)
+staged flights (7,395,170 cumulative)
+staged flights (7,914,391 cumulative)
+staged flights (8,506,158 cumulative)
+staged flights (9,088,343 cumulative)
+staged flights (9,698,086 cumulative)
+staged flights (10,309,218 cumulative)
+staged flights (10,943,831 cumulative)
+staged flights (11,562,856 cumulative)
+staged flights (12,145,478 cumulative)
+staged flights (12,760,975 cumulative)
+staged flights (13,336,379 cumulative)
+staged flights (13,926,960 cumulative)
+staged marketing_flights (573,877 cumulative)
+staged marketing_flights (1,110,106 cumulative)
+staged marketing_flights (1,726,340 cumulative)
+staged marketing_flights (2,323,016 cumulative)
+staged marketing_flights (2,939,646 cumulative)
+staged marketing_flights (3,553,223 cumulative)
+staged marketing_flights (4,192,218 cumulative)
+staged marketing_flights (4,832,454 cumulative)
+staged marketing_flights (5,437,169 cumulative)
+staged marketing_flights (6,072,707 cumulative)
+staged marketing_flights (6,672,521 cumulative)
+staged marketing_flights (7,278,739 cumulative)
+staged marketing_flights (7,861,164 cumulative)
+staged marketing_flights (8,413,855 cumulative)
+staged marketing_flights (9,042,641 cumulative)
+staged marketing_flights (9,662,561 cumulative)
+staged marketing_flights (10,311,989 cumulative)
+staged marketing_flights (10,963,788 cumulative)
+staged marketing_flights (11,640,595 cumulative)
+staged marketing_flights (12,301,234 cumulative)
+staged marketing_flights (12,922,883 cumulative)
+staged marketing_flights (13,579,166 cumulative)
+staged marketing_flights (14,193,763 cumulative)
+staged marketing_flights (14,825,707 cumulative)
+dbt-build: exit 0
+dbt-compile: exit 0
+mf-validate-syntax: exit 0
+mf-validate-warehouse: exit 0
+mf-clickhouse-sql: exit 0
+mf-clickhouse-query: exit 0
+mf-marketing-query: exit 0
+dbt-build: exit 0
+dbt-compile: exit 0
+mf-validate-syntax: exit 0
+mf-validate-warehouse: exit 0
+mf-clickhouse-sql: exit 0
+mf-clickhouse-query: exit 0
+mf-marketing-query: exit 0

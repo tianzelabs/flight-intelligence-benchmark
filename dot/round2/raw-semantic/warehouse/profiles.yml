@@ -1,0 +1,20 @@
+bts_flight_analytics:
+  target: isolated
+  outputs:
+    isolated:
+      type: clickhouse
+      schema: dot_round2_raw_semantic
+      host: 127.0.0.1
+      port: 18123
+      driver: http
+      user: ip_loader
+      password: "{{ env_var('DOT_LOADER_PASSWORD') }}"
+      threads: 1
+      custom_settings:
+        max_threads: 2
+        max_insert_threads: 1
+        max_block_size: 16384
+        min_insert_block_size_rows: 16384
+        min_insert_block_size_bytes: 8388608
+        max_bytes_before_external_group_by: 134217728
+        max_bytes_before_external_sort: 134217728

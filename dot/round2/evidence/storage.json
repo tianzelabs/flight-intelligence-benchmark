@@ -1,0 +1,27 @@
+{
+  "months_per_basis": 24,
+  "first_month": "2023-01",
+  "last_month": "2024-12",
+  "columns": {
+    "flights": 109,
+    "marketing_flights": 119
+  },
+  "totals": {
+    "reporting_rows": 13926960,
+    "marketing_rows": 14825707,
+    "reporting_key_collisions": 0,
+    "marketing_key_collisions": 0,
+    "marketing_substitution_flags": 0,
+    "shared_keys_on_reporting_side": 13926442
+  },
+  "duckdb_bytes": {
+    "source/raw-semantic.duckdb": 798720,
+    "source/facts.duckdb": 2085105664,
+    "source/star.duckdb": 888156160,
+    "source/catalog.duckdb": 1060864,
+    "raw-only/ui-state/.duckdb": 96,
+    "star-product/ui-state/.duckdb": 96,
+    "raw-metadata/ui-state/.duckdb": 96,
+    "raw-semantic/ui-state/.duckdb": 96
+  }
+}

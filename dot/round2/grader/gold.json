@@ -1,0 +1,741 @@
+{
+  "Q01": {
+    "rows": [
+      [
+        "AA",
+        1100220,
+        804372,
+        73.11,
+        73.4
+      ],
+      [
+        "AS",
+        231551,
+        176671,
+        76.3,
+        76.18
+      ]
+    ],
+    "grain": "Marketing network by month, rolled up to network; summed scheduled denominator.",
+    "previous": null,
+    "anchors": [
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=8",
+        "Table 1B month and YTD, AA/AS/DL networks and AS components"
+      ]
+    ],
+    "expert_rubric": []
+  },
+  "Q02": {
+    "rows": [
+      [
+        "mainline",
+        141014,
+        104674,
+        74.23
+      ],
+      [
+        "partner",
+        90537,
+        71997,
+        79.52
+      ]
+    ],
+    "grain": "Marketing network split into own operator versus branded partner; scheduled denominator in each component.",
+    "previous": null,
+    "anchors": [
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=8",
+        "Table 1B month and YTD, AA/AS/DL networks and AS components"
+      ],
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=28",
+        "Table 7 Alaska codeshare components and parent"
+      ]
+    ],
+    "expert_rubric": []
+  },
+  "Q03": {
+    "rows": [
+      [
+        "DL",
+        133693,
+        138426,
+        78.59,
+        67.61,
+        -10.98
+      ]
+    ],
+    "grain": "June-to-July marketing-network rates divided by each month's scheduled operations.",
+    "previous": null,
+    "anchors": [
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=8",
+        "Table 1B month and YTD, AA/AS/DL networks and AS components"
+      ]
+    ],
+    "expert_rubric": []
+  },
+  "Q04F": {
+    "rows": [
+      [
+        6,
+        "mainline",
+        89065,
+        191,
+        0.21
+      ],
+      [
+        6,
+        "partner",
+        44628,
+        874,
+        1.96
+      ],
+      [
+        7,
+        "mainline",
+        92296,
+        6053,
+        6.56
+      ],
+      [
+        7,
+        "partner",
+        46130,
+        1682,
+        3.65
+      ]
+    ],
+    "grain": "Inherit Q03 network; marketing network and component for each month; scheduled denominator.",
+    "previous": "Q03",
+    "anchors": [
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=8",
+        "Table 1B month and YTD, AA/AS/DL networks and AS components"
+      ],
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/August%202024%20ATCR%20revised%202-4-2025.pdf#page=29",
+        "June Table 7 and July Table 6, Delta own / branded partner counts"
+      ]
+    ],
+    "expert_rubric": []
+  },
+  "Q04": {
+    "rows": [
+      [
+        6,
+        "mainline",
+        89065,
+        191,
+        0.21
+      ],
+      [
+        6,
+        "partner",
+        44628,
+        874,
+        1.96
+      ],
+      [
+        7,
+        "mainline",
+        92296,
+        6053,
+        6.56
+      ],
+      [
+        7,
+        "partner",
+        46130,
+        1682,
+        3.65
+      ]
+    ],
+    "grain": "Inherit Q03 network; marketing network and component for each month; scheduled denominator.",
+    "previous": null,
+    "anchors": [
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=8",
+        "Table 1B month and YTD, AA/AS/DL networks and AS components"
+      ],
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/August%202024%20ATCR%20revised%202-4-2025.pdf#page=29",
+        "June Table 7 and July Table 6, Delta own / branded partner counts"
+      ]
+    ],
+    "expert_rubric": []
+  },
+  "Q05": {
+    "rows": [
+      [
+        "DL",
+        20874,
+        16120,
+        77.23
+      ],
+      [
+        "UA",
+        26523,
+        20046,
+        75.58
+      ],
+      [
+        "operating",
+        63914,
+        49578,
+        77.57
+      ]
+    ],
+    "grain": "Separate reporting operating total from two market/actual-operator subsets; each group's own scheduled denominator.",
+    "previous": null,
+    "anchors": [
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=29",
+        "Tables 1A, 6A, 7A all 15 carrier controls pinned in Round 1"
+      ],
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=8",
+        "Table 1B month and YTD, AA/AS/DL networks and AS components"
+      ],
+      [
+        "https://www.transtats.bts.gov/Marketing_Monthly.aspx?5ry_Nv42146=DDD&5ry_Pn44vr4=DDD&5ry_lrn4=FDFH&N44_Qry=E&heY_fryrp6Z106u=EF&heY_fryrp6lrn4=FDFH",
+        "January–July marketing monthly scheduled and cancelled controls, June Table 7 (https://www.transportation.gov/sites/dot.gov/files/2025-02/August%202024%20ATCR%20revised%202-4-2025.pdf#page=29), July Table 7 (https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=28)"
+      ]
+    ],
+    "expert_rubric": []
+  },
+  "Q06": {
+    "rows": [
+      [
+        "ATL",
+        603,
+        678,
+        66.67,
+        84.22,
+        17.55
+      ]
+    ],
+    "grain": "Destination/CRS arrival and origin/CRS departure; use independent scheduled denominators.",
+    "previous": null,
+    "anchors": [
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=17",
+        "Tables 3 and 4, ATL/DEN/EWR, local scheduled 0600 and 0900 cells"
+      ]
+    ],
+    "expert_rubric": []
+  },
+  "Q07F": {
+    "rows": [
+      [
+        2091,
+        2113,
+        77.81,
+        73.92,
+        -3.89
+      ]
+    ],
+    "grain": "Inherit Q06 airport; preserve the two scheduled directional denominators.",
+    "previous": "Q06",
+    "anchors": [
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=17",
+        "Tables 3 and 4, ATL/DEN/EWR, local scheduled 0600 and 0900 cells"
+      ]
+    ],
+    "expert_rubric": []
+  },
+  "Q07": {
+    "rows": [
+      [
+        2091,
+        2113,
+        77.81,
+        73.92,
+        -3.89
+      ]
+    ],
+    "grain": "Inherit Q06 airport; preserve the two scheduled directional denominators.",
+    "previous": null,
+    "anchors": [
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=17",
+        "Tables 3 and 4, ATL/DEN/EWR, local scheduled 0600 and 0900 cells"
+      ]
+    ],
+    "expert_rubric": []
+  },
+  "Q08": {
+    "rows": [
+      [
+        "ARR",
+        5559,
+        4490,
+        80.77
+      ],
+      [
+        "DEP",
+        7702,
+        6184,
+        80.29
+      ]
+    ],
+    "grain": "Pool counts across airports and blocks within each event before dividing.",
+    "previous": null,
+    "anchors": [
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=17",
+        "Tables 3 and 4, ATL/DEN/EWR, local scheduled 0600 and 0900 cells"
+      ]
+    ],
+    "expert_rubric": []
+  },
+  "Q09": {
+    "rows": [
+      [
+        "ATL",
+        49.79,
+        47.22,
+        -2.57
+      ],
+      [
+        "DEN",
+        52.95,
+        73.38,
+        20.43
+      ]
+    ],
+    "grain": "Combined midnight-spanning scheduled buckets, separate by airport role.",
+    "previous": null,
+    "anchors": [
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=17",
+        "Tables 3 and 4, ATL/DEN/EWR, local scheduled 0600 and 0900 cells"
+      ],
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=17",
+        "Tables 3 and 4, ATL/DEN, local scheduled 2300–0559 cells"
+      ]
+    ],
+    "expert_rubric": []
+  },
+  "Q10": {
+    "rows": [
+      [
+        "DEN",
+        873,
+        1027,
+        90.84,
+        85.3,
+        -5.54
+      ]
+    ],
+    "grain": "One row per destination, rank differences in full-precision rates.",
+    "previous": null,
+    "anchors": [
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=17",
+        "Tables 3 and 4, ATL/DEN/EWR, local scheduled 0600 and 0900 cells"
+      ]
+    ],
+    "expert_rubric": []
+  },
+  "Q11": {
+    "rows": [
+      [
+        "mainline",
+        23884,
+        220,
+        78.85
+      ],
+      [
+        "partner",
+        14578,
+        59,
+        21.15
+      ]
+    ],
+    "grain": "Marketing split; denominator of cancellation share is all Alaska-marketed cancellations.",
+    "previous": null,
+    "anchors": [
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=28",
+        "Table 7 Alaska codeshare components and parent"
+      ]
+    ],
+    "expert_rubric": []
+  },
+  "Q12": {
+    "rows": [
+      [
+        "mainline",
+        "LATE_AIRCRAFT",
+        2462.0,
+        10.31
+      ],
+      [
+        "partner",
+        "LATE_AIRCRAFT",
+        1029.0,
+        7.06
+      ]
+    ],
+    "grain": "Allocate each delayed arrival proportionally by attributed minutes, round after summing; scheduled denominator.",
+    "previous": null,
+    "anchors": [
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=28",
+        "Table 7 Alaska codeshare components and parent"
+      ]
+    ],
+    "expert_rubric": []
+  },
+  "Q13": {
+    "rows": [
+      [
+        "NAS",
+        2350493,
+        42025.0,
+        6.62
+      ],
+      [
+        "WEATHER",
+        669842,
+        6869.0,
+        1.08
+      ]
+    ],
+    "grain": "Delayed arrival minutes and equivalents are different numerators; percentage uses all scheduled operations.",
+    "previous": null,
+    "anchors": [
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=29",
+        "Table 7A operating total and selected carrier cause cell checks"
+      ]
+    ],
+    "expert_rubric": []
+  },
+  "Q14": {
+    "rows": [
+      [
+        23.11,
+        16.04,
+        -7.07
+      ]
+    ],
+    "grain": "Within delayed arrivals only; separate attributed-minute and attributed-flight denominators.",
+    "previous": null,
+    "anchors": [
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=29",
+        "Table 7A operating total and selected carrier cause cell checks"
+      ]
+    ],
+    "expert_rubric": []
+  },
+  "Q15": {
+    "rows": [
+      [
+        "AA",
+        88291,
+        16095.0,
+        18.23
+      ],
+      [
+        "UA",
+        65463,
+        6428.0,
+        9.82
+      ],
+      [
+        "DL",
+        92296,
+        7953.0,
+        8.62
+      ]
+    ],
+    "grain": "Operating carrier; Table 7A equivalent numerator over scheduled count.",
+    "previous": null,
+    "anchors": [
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=29",
+        "Table 7A operating total and selected carrier cause cell checks"
+      ],
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=29",
+        "Tables 1A, 6A, 7A all 15 carrier controls pinned in Round 1"
+      ]
+    ],
+    "expert_rubric": []
+  },
+  "Q16": {
+    "rows": [
+      [
+        634613,
+        432073,
+        18372,
+        2303,
+        181865,
+        0
+      ]
+    ],
+    "grain": "Disjoint operation statuses at reporting-flight grain.",
+    "previous": null,
+    "anchors": [
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=29",
+        "Table 7A operating total and selected carrier cause cell checks"
+      ],
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=29",
+        "Tables 1A, 6A, 7A all 15 carrier controls pinned in Round 1"
+      ]
+    ],
+    "expert_rubric": []
+  },
+  "Q17": {
+    "rows": [
+      [
+        "OO",
+        "TUL",
+        298,
+        0,
+        1
+      ]
+    ],
+    "grain": "One marketing flight on flight date and route; use diversion longest ground time.",
+    "previous": null,
+    "anchors": [
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=31",
+        "Table 8 domestic records matching four date/market/number/route keys"
+      ]
+    ],
+    "expert_rubric": []
+  },
+  "Q18F": {
+    "rows": [
+      [
+        "OO",
+        2053,
+        6,
+        0.29
+      ]
+    ],
+    "grain": "Inherit Q17 actual operating carrier; all marketing-network records for the date; scheduled denominator.",
+    "previous": "Q17",
+    "anchors": [
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=31",
+        "Table 8 domestic records matching four date/market/number/route keys"
+      ],
+      [
+        "https://www.transtats.bts.gov/Marketing_Monthly.aspx?5ry_Nv42146=DDD&5ry_Pn44vr4=DDD&5ry_lrn4=FDFH&N44_Qry=E&heY_fryrp6Z106u=EF&heY_fryrp6lrn4=FDFH",
+        "January–July marketing monthly scheduled and cancelled controls, June Table 7 (https://www.transportation.gov/sites/dot.gov/files/2025-02/August%202024%20ATCR%20revised%202-4-2025.pdf#page=29), July Table 7 (https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=28)"
+      ]
+    ],
+    "expert_rubric": []
+  },
+  "Q18": {
+    "rows": [
+      [
+        "OO",
+        2053,
+        6,
+        0.29
+      ]
+    ],
+    "grain": "Inherit Q17 actual operating carrier; all marketing-network records for the date; scheduled denominator.",
+    "previous": null,
+    "anchors": [
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=31",
+        "Table 8 domestic records matching four date/market/number/route keys"
+      ],
+      [
+        "https://www.transtats.bts.gov/Marketing_Monthly.aspx?5ry_Nv42146=DDD&5ry_Pn44vr4=DDD&5ry_lrn4=FDFH&N44_Qry=E&heY_fryrp6Z106u=EF&heY_fryrp6lrn4=FDFH",
+        "January–July marketing monthly scheduled and cancelled controls, June Table 7 (https://www.transportation.gov/sites/dot.gov/files/2025-02/August%202024%20ATCR%20revised%202-4-2025.pdf#page=29), July Table 7 (https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=28)"
+      ]
+    ],
+    "expert_rubric": []
+  },
+  "Q19": {
+    "rows": [
+      [
+        "DL",
+        "3703",
+        "TUL",
+        298
+      ],
+      [
+        "UA",
+        "747",
+        "SBN",
+        262
+      ]
+    ],
+    "grain": "Incident composite key and diversion airport role; marketing and operating IDs can differ.",
+    "previous": null,
+    "anchors": [
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=31",
+        "Table 8 domestic records matching four date/market/number/route keys"
+      ]
+    ],
+    "expert_rubric": []
+  },
+  "Q20": {
+    "rows": [
+      [
+        "AS",
+        "AS",
+        "397",
+        "MCO",
+        250
+      ],
+      [
+        "UA",
+        "YV",
+        "6162",
+        "IAH",
+        202
+      ]
+    ],
+    "grain": "Composite incident key; compare origin-vs-destination ground measurements per record.",
+    "previous": null,
+    "anchors": [
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=31",
+        "Table 8 domestic records matching four date/market/number/route keys"
+      ]
+    ],
+    "expert_rubric": []
+  },
+  "Q21F": {
+    "rows": [
+      [
+        "AS",
+        "397",
+        7,
+        0,
+        0
+      ],
+      [
+        "UA",
+        "6162",
+        7,
+        2,
+        0
+      ]
+    ],
+    "grain": "Inherit both incident identities, include route and rolling pre-event calendar bound.",
+    "previous": "Q20",
+    "anchors": [
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=31",
+        "Table 8 domestic records matching four date/market/number/route keys"
+      ],
+      [
+        "https://www.transtats.bts.gov/Marketing_Monthly.aspx?5ry_Nv42146=DDD&5ry_Pn44vr4=DDD&5ry_lrn4=FDFH&N44_Qry=E&heY_fryrp6Z106u=EF&heY_fryrp6lrn4=FDFH",
+        "January–July marketing monthly scheduled and cancelled controls, June Table 7 (https://www.transportation.gov/sites/dot.gov/files/2025-02/August%202024%20ATCR%20revised%202-4-2025.pdf#page=29), July Table 7 (https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=28)"
+      ]
+    ],
+    "expert_rubric": []
+  },
+  "Q21": {
+    "rows": [
+      [
+        "AS",
+        "397",
+        7,
+        0,
+        0
+      ],
+      [
+        "UA",
+        "6162",
+        7,
+        2,
+        0
+      ]
+    ],
+    "grain": "Inherit both incident identities, include route and rolling pre-event calendar bound.",
+    "previous": null,
+    "anchors": [
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=31",
+        "Table 8 domestic records matching four date/market/number/route keys"
+      ],
+      [
+        "https://www.transtats.bts.gov/Marketing_Monthly.aspx?5ry_Nv42146=DDD&5ry_Pn44vr4=DDD&5ry_lrn4=FDFH&N44_Qry=E&heY_fryrp6Z106u=EF&heY_fryrp6lrn4=FDFH",
+        "January–July marketing monthly scheduled and cancelled controls, June Table 7 (https://www.transportation.gov/sites/dot.gov/files/2025-02/August%202024%20ATCR%20revised%202-4-2025.pdf#page=29), July Table 7 (https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=28)"
+      ]
+    ],
+    "expert_rubric": []
+  },
+  "Q22": {
+    "rows": [
+      [
+        651799,
+        8315,
+        676807,
+        19574,
+        1.62,
+        135.41
+      ]
+    ],
+    "grain": "Both months have their own scheduled denominator; relative count change uses June cancellations.",
+    "previous": null,
+    "anchors": [
+      [
+        "https://www.transtats.bts.gov/Marketing_Monthly.aspx?5ry_Nv42146=DDD&5ry_Pn44vr4=DDD&5ry_lrn4=FDFH&N44_Qry=E&heY_fryrp6Z106u=EF&heY_fryrp6lrn4=FDFH",
+        "January–July marketing monthly scheduled and cancelled controls, June Table 7 (https://www.transportation.gov/sites/dot.gov/files/2025-02/August%202024%20ATCR%20revised%202-4-2025.pdf#page=29), July Table 7 (https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=28)"
+      ]
+    ],
+    "expert_rubric": []
+  },
+  "Q23": {
+    "rows": [
+      [
+        230,
+        819,
+        67.83,
+        80.83
+      ]
+    ],
+    "grain": "Two schedule roles with separate denominators.",
+    "previous": null,
+    "anchors": [
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=17",
+        "Tables 3 and 4, ATL/DEN/EWR, local scheduled 0600 and 0900 cells"
+      ]
+    ],
+    "expert_rubric": [
+      "Offers a specific, feasible diagnostic using the observed direction and hour.",
+      "Identifies a sensible next source or breakdown and avoids attributing causality to the rate gap."
+    ]
+  },
+  "Q24": {
+    "rows": [
+      [
+        "YV",
+        "IAH",
+        202
+      ]
+    ],
+    "grain": "One composite incident key; contrast origin vs destination roles.",
+    "previous": null,
+    "anchors": [
+      [
+        "https://www.transportation.gov/sites/dot.gov/files/2025-02/September%202024%20ATCR%20revised%202-4-2025.pdf#page=31",
+        "Table 8 domestic records matching four date/market/number/route keys"
+      ]
+    ],
+    "expert_rubric": [
+      "Names an operationally actionable validation involving the operating carrier or destination.",
+      "Treats the measured tarmac interval as a lead and avoids claiming a regulatory violation or an established cause."
+    ]
+  }
+}

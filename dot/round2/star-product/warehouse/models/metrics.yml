@@ -1,0 +1,220 @@
+version: 2
+
+semantic_models:
+  - name: flight_operations
+    description: BTS reporting operating carriers, one row per scheduled flight operation.
+    model: ref('flights_wide')
+    defaults:
+      agg_time_dimension: flight_date
+    entities:
+      - name: flight_operation
+        type: primary
+        expr: source_row
+      - name: operating_carrier
+        type: foreign
+        expr: carrier_id
+      - name: origin_airport
+        type: foreign
+        expr: origin_id
+      - name: destination_airport
+        type: foreign
+        expr: dest_id
+    dimensions:
+      - name: flight_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: carrier_code
+        type: categorical
+      - name: carrier_name
+        type: categorical
+      - name: origin
+        type: categorical
+      - name: destination
+        type: categorical
+      - name: origin_state
+        type: categorical
+      - name: destination_state
+        type: categorical
+      - name: cancellation_code
+        type: categorical
+    measures:
+      - name: scheduled_flights
+        description: Scheduled flight operations
+        agg: sum
+        expr: "1"
+      - name: cancelled_flights
+        description: Cancelled flight operations
+        agg: sum
+        expr: "cancelled"
+      - name: diverted_flights
+        description: Diverted operations
+        agg: sum
+        expr: "diverted"
+      - name: on_time_flights
+        description: Arrivals less than 15 minutes late, excluding cancelled and diverted
+        agg: sum
+        expr: "on_time"
+      - name: delayed_flights
+        description: Completed flights recorded at least 15 minutes late
+        agg: sum
+        expr: "delayed"
+      - name: carrier_delay_minutes
+        description: Carrier-attributed delay minutes
+        agg: sum
+        expr: "carrier_delay"
+      - name: weather_delay_minutes
+        description: Extreme-weather-attributed delay minutes
+        agg: sum
+        expr: "weather_delay"
+      - name: nas_delay_minutes
+        description: National Aviation System-attributed delay minutes
+        agg: sum
+        expr: "nas_delay"
+      - name: security_delay_minutes
+        description: Security-attributed delay minutes
+        agg: sum
+        expr: "security_delay"
+      - name: late_aircraft_delay_minutes
+        description: Late-aircraft-attributed delay minutes
+        agg: sum
+        expr: "late_aircraft_delay"
+
+  - name: marketing_operations
+    description: One BTS marketing-network operation, including branded operators.
+    model: ref('marketing_flights_wide')
+    defaults:
+      agg_time_dimension: flight_date
+    entities:
+      - name: marketed_operation
+        type: primary
+        expr: source_row
+      - name: marketing_network
+        type: foreign
+        expr: network_id
+    dimensions:
+      - name: flight_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: network_code
+        type: categorical
+      - name: network_name
+        type: categorical
+      - name: operator_code
+        type: categorical
+      - name: branded_partner
+        type: categorical
+    measures:
+      - name: marketed_flights
+        agg: sum
+        expr: "1"
+      - name: marketed_on_time_flights
+        agg: sum
+        expr: "on_time"
+      - name: marketed_cancelled_flights
+        agg: sum
+        expr: "cancelled"
+
+metrics:
+  - name: scheduled_flights
+    label: Scheduled flight operations
+    description: Scheduled flight operations
+    type: simple
+    type_params:
+      measure: scheduled_flights
+  - name: cancelled_flights
+    label: Cancelled flight operations
+    description: Cancelled flight operations
+    type: simple
+    type_params:
+      measure: cancelled_flights
+  - name: diverted_flights
+    label: Diverted operations
+    description: Diverted operations
+    type: simple
+    type_params:
+      measure: diverted_flights
+  - name: on_time_flights
+    label: Arrivals less than 15 minutes late, excluding cancelled and diverted
+    description: Arrivals less than 15 minutes late, excluding cancelled and diverted
+    type: simple
+    type_params:
+      measure: on_time_flights
+  - name: delayed_flights
+    label: Completed flights recorded at least 15 minutes late
+    description: Completed flights recorded at least 15 minutes late
+    type: simple
+    type_params:
+      measure: delayed_flights
+  - name: carrier_delay_minutes
+    label: Carrier-attributed delay minutes
+    description: Carrier-attributed delay minutes
+    type: simple
+    type_params:
+      measure: carrier_delay_minutes
+  - name: weather_delay_minutes
+    label: Extreme-weather-attributed delay minutes
+    description: Extreme-weather-attributed delay minutes
+    type: simple
+    type_params:
+      measure: weather_delay_minutes
+  - name: nas_delay_minutes
+    label: National Aviation System-attributed delay minutes
+    description: National Aviation System-attributed delay minutes
+    type: simple
+    type_params:
+      measure: nas_delay_minutes
+  - name: security_delay_minutes
+    label: Security-attributed delay minutes
+    description: Security-attributed delay minutes
+    type: simple
+    type_params:
+      measure: security_delay_minutes
+  - name: late_aircraft_delay_minutes
+    label: Late-aircraft-attributed delay minutes
+    description: Late-aircraft-attributed delay minutes
+    type: simple
+    type_params:
+      measure: late_aircraft_delay_minutes
+  - name: cancellation_rate
+    label: Share of scheduled operations cancelled
+    description: Share of scheduled operations cancelled
+    type: ratio
+    type_params:
+      numerator: cancelled_flights
+      denominator: scheduled_flights
+  - name: on_time_rate
+    label: Share of scheduled operations arriving less than fifteen minutes late
+    description: Share of scheduled operations arriving less than fifteen minutes late
+    type: ratio
+    type_params:
+      numerator: on_time_flights
+      denominator: scheduled_flights
+  - name: diversion_rate
+    label: Share of scheduled operations diverted
+    description: Share of scheduled operations diverted
+    type: ratio
+    type_params:
+      numerator: diverted_flights
+      denominator: scheduled_flights
+
+  - name: marketed_flights
+    label: Scheduled marketing-network operations
+    description: Scheduled marketing-network operations including branded partners.
+    type: simple
+    type_params:
+      measure: marketed_flights
+  - name: marketed_on_time_flights
+    label: On-time marketed arrivals
+    description: Scheduled marketing-network operations with a nondiverted arrival less than 15 minutes late.
+    type: simple
+    type_params:
+      measure: marketed_on_time_flights
+  - name: marketed_on_time_rate
+    label: Marketing-network on-time arrival rate
+    description: Share of all scheduled marketing-network operations with an on-time arrival.
+    type: ratio
+    type_params:
+      numerator: marketed_on_time_flights
+      denominator: marketed_flights
