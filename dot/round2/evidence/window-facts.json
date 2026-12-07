@@ -1,0 +1,46 @@
+{
+  "window_opened_utc": "2026-12-07T02:06:30Z",
+  "window_closed_utc": "2026-12-07T06:16:09Z",
+  "downtime_seconds": 14979,
+  "downtime_hms": "4h 9m 39s",
+  "production_captured_argv_sha256": "7c8fb089f90a0cfb436df389ce0ead6e5c5cb7ad8cf955d8d7e32086571b21f6",
+  "production_preset_sha256": "e7940f8e672b19292336065801dd24527df515796f8016d5ad42c9ee23bf67d8",
+  "restored_model": "qwen3.8-flash-next-unsloth-ud-iq4_xs-v31",
+  "restored_reply": "test host-RESTORED",
+  "restored_usage": {
+    "prompt_tokens": 22,
+    "completion_tokens": 6,
+    "total_tokens": 28,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "slots": 2,
+  "context": 131072,
+  "mtp": true,
+  "batch_mtp": true,
+  "vram_peak_bytes": {
+    "qwen38": 24760164352,
+    "qwen4": 22181642240,
+    "unsloth_iq4xs": 23939604480,
+    "unsloth_iq3xxs": 13037551616,
+    "unsloth_q4kxl": 24658444288,
+    "unsloth_q5kxl": 24099774464,
+    "unsloth_q6kxl": 23653347328
+  },
+  "vram_total_bytes": 25753026560,
+  "q6_available_memory_min_gib": 172.3,
+  "q6_swap_peak_mib": 2.2,
+  "tunnels_closed": [
+    18715,
+    18797
+  ],
+  "experiment_listeners_closed": [
+    18415,
+    18497
+  ],
+  "restore_seconds": 37
+}

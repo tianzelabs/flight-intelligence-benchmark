@@ -1,0 +1,21 @@
+{"time_utc": "2026-12-06T21:38:13Z", "event": "production_captured", "pid": 691541, "argv_sha256": "7c8fb089f90a0cfb436df389ce0ead6e5c5cb7ad8cf955d8d7e32086571b21f6", "vram": 24759545856}
+{"time_utc": "2026-12-07T02:06:25Z", "event": "production_captured", "pid": 691541, "argv_sha256": "7c8fb089f90a0cfb436df389ce0ead6e5c5cb7ad8cf955d8d7e32086571b21f6", "vram": 24760160256}
+{"time_utc": "2026-12-07T02:06:25Z", "event": "production_stop_sent", "pid": 691541}
+{"time_utc": "2026-12-07T02:06:30Z", "event": "production_stopped", "pid": 691541, "seconds": 4.3, "vram": 27881472}
+{"time_utc": "2026-12-07T02:06:42Z", "event": "engine_ready", "profile": "qwen4", "pid": 1021853, "model": "qwen4-iq4xs-poly", "load_seconds": 10.0, "vram": 21909086208}
+{"time_utc": "2026-12-07T02:24:59Z", "event": "engine_stopped", "profile": "qwen4", "pid": 1021853, "vram": 27881472}
+{"time_utc": "2026-12-07T02:28:57Z", "event": "engine_stopped", "profile": "qwen4", "pid": 1033903, "vram": 27881472}
+{"time_utc": "2026-12-07T02:29:21Z", "event": "engine_ready", "profile": "iq4xs", "pid": 1036435, "model": "qwen4-35b-a3b-unsloth-ud-iq4-xs", "load_seconds": 22.4, "vram": 23553445888}
+{"time_utc": "2026-12-07T02:56:19Z", "event": "engine_stopped", "profile": "iq4xs", "pid": 1036435, "vram": 27881472}
+{"time_utc": "2026-12-07T02:56:57Z", "event": "engine_ready", "profile": "iq3xxs", "pid": 1053838, "model": "qwen4-35b-a3b-unsloth-ud-iq3_xxs", "load_seconds": 36.5, "vram": 12799684608}
+{"time_utc": "2026-12-07T03:53:39Z", "event": "engine_stopped", "profile": "iq3xxs", "pid": 1053838, "vram": 27881472}
+{"time_utc": "2026-12-07T03:53:56Z", "event": "engine_ready", "profile": "q4kxl", "pid": 1088884, "model": "qwen4-35b-a3b-unsloth-ud-q4_k_xl", "load_seconds": 16.4, "vram": 24284913664}
+{"time_utc": "2026-12-07T04:33:25Z", "event": "engine_stopped", "profile": "q4kxl", "pid": 1088884, "vram": 27881472}
+{"time_utc": "2026-12-07T04:34:11Z", "event": "engine_ready", "profile": "q5kxl", "pid": 1113824, "model": "qwen4-35b-a3b-unsloth-ud-q5_k_xl", "load_seconds": 45.3, "vram": 23710240768}
+{"time_utc": "2026-12-07T05:21:25Z", "event": "engine_stopped", "profile": "q5kxl", "pid": 1113824, "vram": 27881472}
+{"time_utc": "2026-12-07T05:22:31Z", "event": "engine_ready", "profile": "q6kxl", "pid": 1145281, "model": "qwen4-35b-a3b-unsloth-ud-q6_k_xl", "load_seconds": 65.6, "vram": 23315968000}
+{"time_utc": "2026-12-07T06:15:31Z", "event": "engine_stopped", "profile": "q6kxl", "pid": 1145281, "vram": 27881472}
+{"time_utc": "2026-12-07T06:15:32Z", "event": "restore_started"}
+{"time_utc": "2026-12-07T06:15:32Z", "event": "production_launch_attempt", "return_code": 0, "stderr": ""}
+{"time_utc": "2026-12-07T06:16:09Z", "event": "production_restored_verified", "model": "qwen3.8-flash-next-unsloth-ud-iq4_xs-v31", "reply": "test host-RESTORED", "usage": {"prompt_tokens": 22, "completion_tokens": 6, "total_tokens": 28, "prompt_tokens_details": {"cached_tokens": 0}, "completion_tokens_details": {"reasoning_tokens": 0}}, "vram": 24769445888}
+{"time_utc": "2026-12-07T06:16:09Z", "event": "production_restored"}

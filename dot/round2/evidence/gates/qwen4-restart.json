@@ -1,0 +1,38 @@
+{
+  "event": "qwen4_endpoint_restart",
+  "reason": "POST /v1/chat/completions returned HTTP 400 'save idx_pool: invalid argument' for every request (trivial 2+3 prompt included) after the formal qwen4 batches; /v1/models stayed healthy.",
+  "old_preset": {
+    "path": "~/.local/share/poly-eval/poly-final.json",
+    "sha256": "82863f9963db51b43a411373b6fec9a3a535fd17b60d650567a9504e8fcbac6c",
+    "conversation_cache_mib": "auto"
+  },
+  "new_preset": {
+    "path": "~/.local/share/poly-eval/poly-final-round2-cache0.json",
+    "sha256": "43459f9536f489cbf5504a29e32174c3adcb977e3b839ebcb1bbe93a64f7b3cf",
+    "conversation_cache_mib": 0
+  },
+  "unchanged": [
+    "model Qwen4-35B-A3B-UD-IQ4_XS",
+    "max_context 131072",
+    "vram_reserve_mib 2500",
+    "reasoning_effort high"
+  ],
+  "restart_utc": "2026-12-07T02:25:31Z",
+  "real_completion_after_restart": "HTTP 200, 15:42 in 0.44 s",
+  "reasoning_parity": {
+    "prompt": "rail operations smoke prompt",
+    "high": {
+      "reasoning_chars": 3379,
+      "completion_tokens": 1033,
+      "seconds": 6.28,
+      "content_excerpt": "**The settling constraint is track-time capacity \u2014 conflict-free train-paths per resource-hour \u2014 not the raw count of 41 tracks.** Check it in two steps: first "
+    },
+    "low": {
+      "reasoning_chars": 1427,
+      "completion_tokens": 556,
+      "seconds": 3.55,
+      "content_excerpt": "**The binding constraint is per-track throughput on the busiest single track (and the shared approach/interlocking section feeding it), not the 41-track aggrega"
+    },
+    "verdict": "distinct: high produced 3379 reasoning chars / 1033 tokens in 6.28 s versus 1427 / 556 in 3.55 s at low, so reasoning_effort is honored and the formal high-effort qwen4 rows are comparable."
+  }
+}

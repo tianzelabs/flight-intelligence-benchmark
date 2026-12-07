@@ -1,0 +1,28 @@
+{
+  "profile": "unsloth_q5kxl",
+  "endpoint": "http://127.0.0.1:18715/v1",
+  "model": "qwen4-35b-a3b-unsloth-ud-q5_k_xl",
+  "model_listed": true,
+  "context": 65536,
+  "slots": 1,
+  "smoke": {
+    "http_status": 200,
+    "seconds": 9.65,
+    "finish_reason": "stop",
+    "reasoning_content_chars": 1471,
+    "usage": {
+      "completion_tokens": 553,
+      "prompt_tokens": 89,
+      "total_tokens": 642,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "reasoning_tokens": null,
+    "answer_excerpt": "**The binding constraint is the peak-hour capacity of the single most heavily loaded track (or its throat/platform), not the 41-track aggregate** \u2014 spare capacity on one track cannot substitute for a bottleneck elsewhere. Check it by routin"
+  },
+  "high_reasoning_applied": true,
+  "checked_utc": "2026-12-07T04:34:21Z",
+  "vram_peak_bytes": 24099774464,
+  "vram_total_bytes": 25753026560
+}

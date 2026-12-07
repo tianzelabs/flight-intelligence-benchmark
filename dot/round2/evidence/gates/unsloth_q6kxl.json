@@ -1,0 +1,28 @@
+{
+  "profile": "unsloth_q6kxl",
+  "endpoint": "http://127.0.0.1:18715/v1",
+  "model": "qwen4-35b-a3b-unsloth-ud-q6_k_xl",
+  "model_listed": true,
+  "context": 65536,
+  "slots": 1,
+  "smoke": {
+    "http_status": 200,
+    "seconds": 15.32,
+    "finish_reason": "stop",
+    "reasoning_content_chars": 2660,
+    "usage": {
+      "completion_tokens": 831,
+      "prompt_tokens": 89,
+      "total_tokens": 920,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "reasoning_tokens": null,
+    "answer_excerpt": "**The binding constraint is the train-path capacity of the single busiest bottleneck \u2014 a platform face, throat, or single-line section \u2014 during the peak hour, not the 41-track total.** Check it by taking peak-hour demand (daily total \u00d7 a pe"
+  },
+  "high_reasoning_applied": true,
+  "checked_utc": "2026-12-07T05:22:47Z",
+  "vram_peak_bytes": 23653347328,
+  "vram_total_bytes": 25753026560
+}

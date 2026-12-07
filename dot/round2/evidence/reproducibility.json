@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-07T02:07:48Z",
+ "generated_utc": "2026-12-07T06:32:29Z",
  "mac": {
   "os": "27.2",
   "kernel": "27.2.0",
@@ -162,6 +162,522 @@
      "star_semantic",
      "--destination",
      "dot/round2/runs/qwen38/b4-star-semantic"
+    ]
+   }
+  ],
+  "qwen4": [
+   {
+    "batch": "b1-raw-only",
+    "product": "raw_only",
+    "started_utc": "2026-12-07T02:06:49Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T02:11:00Z",
+    "seconds": 251.5,
+    "return_code": 0,
+    "complete": true,
+    "command": [
+     "./.venv/bin/python",
+     "dot/round2/shared/run.py",
+     "--profile",
+     "qwen4",
+     "--products",
+     "raw_only",
+     "--destination",
+     "dot/round2/runs/qwen4/b1-raw-only"
+    ]
+   },
+   {
+    "batch": "b2-raw-metadata",
+    "product": "raw_metadata",
+    "started_utc": "2026-12-07T02:11:00Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T02:13:52Z",
+    "seconds": 171.3,
+    "return_code": 0,
+    "complete": true,
+    "command": [
+     "./.venv/bin/python",
+     "dot/round2/shared/run.py",
+     "--profile",
+     "qwen4",
+     "--products",
+     "raw_metadata",
+     "--destination",
+     "dot/round2/runs/qwen4/b2-raw-metadata"
+    ]
+   },
+   {
+    "batch": "b3-raw-semantic",
+    "product": "raw_semantic",
+    "started_utc": "2026-12-07T02:13:52Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T02:18:12Z",
+    "seconds": 259.9,
+    "return_code": 0,
+    "complete": true,
+    "command": [
+     "./.venv/bin/python",
+     "dot/round2/shared/run.py",
+     "--profile",
+     "qwen4",
+     "--products",
+     "raw_semantic",
+     "--destination",
+     "dot/round2/runs/qwen4/b3-raw-semantic"
+    ]
+   },
+   {
+    "batch": "b4-star-semantic",
+    "product": "star_semantic",
+    "started_utc": "2026-12-07T02:18:12Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T02:23:19Z",
+    "seconds": 307.4,
+    "return_code": 0,
+    "complete": true,
+    "command": [
+     "./.venv/bin/python",
+     "dot/round2/shared/run.py",
+     "--profile",
+     "qwen4",
+     "--products",
+     "star_semantic",
+     "--destination",
+     "dot/round2/runs/qwen4/b4-star-semantic"
+    ]
+   }
+  ],
+  "unsloth_iq3xxs": [
+   {
+    "batch": "b1-raw-only",
+    "product": "raw_only",
+    "started_utc": "2026-12-07T02:57:14Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T03:09:48Z",
+    "seconds": 754.2,
+    "return_code": 0,
+    "complete": true,
+    "command": [
+     "./.venv/bin/python",
+     "dot/round2/shared/run.py",
+     "--profile",
+     "unsloth_iq3xxs",
+     "--products",
+     "raw_only",
+     "--destination",
+     "dot/round2/runs/unsloth_iq3xxs/b1-raw-only"
+    ]
+   },
+   {
+    "batch": "b2-raw-metadata",
+    "product": "raw_metadata",
+    "started_utc": "2026-12-07T03:09:48Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T03:23:28Z",
+    "seconds": 820.1,
+    "return_code": 0,
+    "complete": true,
+    "command": [
+     "./.venv/bin/python",
+     "dot/round2/shared/run.py",
+     "--profile",
+     "unsloth_iq3xxs",
+     "--products",
+     "raw_metadata",
+     "--destination",
+     "dot/round2/runs/unsloth_iq3xxs/b2-raw-metadata"
+    ]
+   },
+   {
+    "batch": "b3-raw-semantic",
+    "product": "raw_semantic",
+    "started_utc": "2026-12-07T03:23:28Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T03:40:12Z",
+    "seconds": 1004.0,
+    "return_code": 0,
+    "complete": true,
+    "command": [
+     "./.venv/bin/python",
+     "dot/round2/shared/run.py",
+     "--profile",
+     "unsloth_iq3xxs",
+     "--products",
+     "raw_semantic",
+     "--destination",
+     "dot/round2/runs/unsloth_iq3xxs/b3-raw-semantic"
+    ]
+   },
+   {
+    "batch": "b4-star-semantic",
+    "product": "star_semantic",
+    "started_utc": "2026-12-07T03:40:12Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T03:53:36Z",
+    "seconds": 804.2,
+    "return_code": 0,
+    "complete": true,
+    "command": [
+     "./.venv/bin/python",
+     "dot/round2/shared/run.py",
+     "--profile",
+     "unsloth_iq3xxs",
+     "--products",
+     "star_semantic",
+     "--destination",
+     "dot/round2/runs/unsloth_iq3xxs/b4-star-semantic"
+    ]
+   }
+  ],
+  "unsloth_iq4xs": [
+   {
+    "batch": "b1-raw-only",
+    "product": "raw_only",
+    "started_utc": "2026-12-07T02:29:30Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T02:35:58Z",
+    "seconds": 388.5,
+    "return_code": 0,
+    "complete": true,
+    "command": [
+     "./.venv/bin/python",
+     "dot/round2/shared/run.py",
+     "--profile",
+     "unsloth_iq4xs",
+     "--products",
+     "raw_only",
+     "--destination",
+     "dot/round2/runs/unsloth_iq4xs/b1-raw-only"
+    ]
+   },
+   {
+    "batch": "b2-raw-metadata",
+    "product": "raw_metadata",
+    "started_utc": "2026-12-07T02:35:58Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T02:42:29Z",
+    "seconds": 390.3,
+    "return_code": 0,
+    "complete": true,
+    "command": [
+     "./.venv/bin/python",
+     "dot/round2/shared/run.py",
+     "--profile",
+     "unsloth_iq4xs",
+     "--products",
+     "raw_metadata",
+     "--destination",
+     "dot/round2/runs/unsloth_iq4xs/b2-raw-metadata"
+    ]
+   },
+   {
+    "batch": "b3-raw-semantic",
+    "product": "raw_semantic",
+    "started_utc": "2026-12-07T02:42:29Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T02:48:37Z",
+    "seconds": 368.9,
+    "return_code": 0,
+    "complete": true,
+    "command": [
+     "./.venv/bin/python",
+     "dot/round2/shared/run.py",
+     "--profile",
+     "unsloth_iq4xs",
+     "--products",
+     "raw_semantic",
+     "--destination",
+     "dot/round2/runs/unsloth_iq4xs/b3-raw-semantic"
+    ]
+   },
+   {
+    "batch": "b4-star-semantic",
+    "product": "star_semantic",
+    "started_utc": "2026-12-07T02:48:37Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T02:56:18Z",
+    "seconds": 460.5,
+    "return_code": 0,
+    "complete": true,
+    "command": [
+     "./.venv/bin/python",
+     "dot/round2/shared/run.py",
+     "--profile",
+     "unsloth_iq4xs",
+     "--products",
+     "star_semantic",
+     "--destination",
+     "dot/round2/runs/unsloth_iq4xs/b4-star-semantic"
+    ]
+   }
+  ],
+  "unsloth_q4kxl": [
+   {
+    "batch": "b1-raw-only",
+    "product": "raw_only",
+    "started_utc": "2026-12-07T03:54:21Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T04:03:18Z",
+    "seconds": 537.0,
+    "return_code": 0,
+    "complete": true,
+    "command": [
+     "./.venv/bin/python",
+     "dot/round2/shared/run.py",
+     "--profile",
+     "unsloth_q4kxl",
+     "--products",
+     "raw_only",
+     "--destination",
+     "dot/round2/runs/unsloth_q4kxl/b1-raw-only"
+    ]
+   },
+   {
+    "batch": "b2-raw-metadata",
+    "product": "raw_metadata",
+    "started_utc": "2026-12-07T04:03:18Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T04:13:18Z",
+    "seconds": 600.0,
+    "return_code": 0,
+    "complete": true,
+    "command": [
+     "./.venv/bin/python",
+     "dot/round2/shared/run.py",
+     "--profile",
+     "unsloth_q4kxl",
+     "--products",
+     "raw_metadata",
+     "--destination",
+     "dot/round2/runs/unsloth_q4kxl/b2-raw-metadata"
+    ]
+   },
+   {
+    "batch": "b3-raw-semantic",
+    "product": "raw_semantic",
+    "started_utc": "2026-12-07T04:13:18Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T04:23:04Z",
+    "seconds": 586.4,
+    "return_code": 0,
+    "complete": true,
+    "command": [
+     "./.venv/bin/python",
+     "dot/round2/shared/run.py",
+     "--profile",
+     "unsloth_q4kxl",
+     "--products",
+     "raw_semantic",
+     "--destination",
+     "dot/round2/runs/unsloth_q4kxl/b3-raw-semantic"
+    ]
+   },
+   {
+    "batch": "b4-star-semantic",
+    "product": "star_semantic",
+    "started_utc": "2026-12-07T04:23:04Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T04:33:22Z",
+    "seconds": 618.0,
+    "return_code": 0,
+    "complete": true,
+    "command": [
+     "./.venv/bin/python",
+     "dot/round2/shared/run.py",
+     "--profile",
+     "unsloth_q4kxl",
+     "--products",
+     "star_semantic",
+     "--destination",
+     "dot/round2/runs/unsloth_q4kxl/b4-star-semantic"
+    ]
+   }
+  ],
+  "unsloth_q5kxl": [
+   {
+    "batch": "b1-raw-only",
+    "product": "raw_only",
+    "started_utc": "2026-12-07T04:34:21Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T04:44:47Z",
+    "seconds": 626.7,
+    "return_code": 0,
+    "complete": true,
+    "command": [
+     "./.venv/bin/python",
+     "dot/round2/shared/run.py",
+     "--profile",
+     "unsloth_q5kxl",
+     "--products",
+     "raw_only",
+     "--destination",
+     "dot/round2/runs/unsloth_q5kxl/b1-raw-only"
+    ]
+   },
+   {
+    "batch": "b2-raw-metadata",
+    "product": "raw_metadata",
+    "started_utc": "2026-12-07T04:44:47Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T04:57:09Z",
+    "seconds": 741.8,
+    "return_code": 0,
+    "complete": true,
+    "command": [
+     "./.venv/bin/python",
+     "dot/round2/shared/run.py",
+     "--profile",
+     "unsloth_q5kxl",
+     "--products",
+     "raw_metadata",
+     "--destination",
+     "dot/round2/runs/unsloth_q5kxl/b2-raw-metadata"
+    ]
+   },
+   {
+    "batch": "b3-raw-semantic",
+    "product": "raw_semantic",
+    "started_utc": "2026-12-07T04:57:09Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T05:10:26Z",
+    "seconds": 796.9,
+    "return_code": 0,
+    "complete": true,
+    "command": [
+     "./.venv/bin/python",
+     "dot/round2/shared/run.py",
+     "--profile",
+     "unsloth_q5kxl",
+     "--products",
+     "raw_semantic",
+     "--destination",
+     "dot/round2/runs/unsloth_q5kxl/b3-raw-semantic"
+    ]
+   },
+   {
+    "batch": "b4-star-semantic",
+    "product": "star_semantic",
+    "started_utc": "2026-12-07T05:10:26Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T05:21:18Z",
+    "seconds": 651.6,
+    "return_code": 0,
+    "complete": true,
+    "command": [
+     "./.venv/bin/python",
+     "dot/round2/shared/run.py",
+     "--profile",
+     "unsloth_q5kxl",
+     "--products",
+     "star_semantic",
+     "--destination",
+     "dot/round2/runs/unsloth_q5kxl/b4-star-semantic"
+    ]
+   }
+  ],
+  "unsloth_q6kxl": [
+   {
+    "batch": "b1-raw-only",
+    "product": "raw_only",
+    "started_utc": "2026-12-07T05:22:47Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T05:37:47Z",
+    "seconds": 899.7,
+    "return_code": 0,
+    "complete": true,
+    "command": [
+     "./.venv/bin/python",
+     "dot/round2/shared/run.py",
+     "--profile",
+     "unsloth_q6kxl",
+     "--products",
+     "raw_only",
+     "--destination",
+     "dot/round2/runs/unsloth_q6kxl/b1-raw-only"
+    ]
+   },
+   {
+    "batch": "b2-raw-metadata",
+    "product": "raw_metadata",
+    "started_utc": "2026-12-07T05:37:47Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T05:50:16Z",
+    "seconds": 749.5,
+    "return_code": 0,
+    "complete": true,
+    "command": [
+     "./.venv/bin/python",
+     "dot/round2/shared/run.py",
+     "--profile",
+     "unsloth_q6kxl",
+     "--products",
+     "raw_metadata",
+     "--destination",
+     "dot/round2/runs/unsloth_q6kxl/b2-raw-metadata"
+    ]
+   },
+   {
+    "batch": "b3-raw-semantic",
+    "product": "raw_semantic",
+    "started_utc": "2026-12-07T05:50:16Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T06:03:27Z",
+    "seconds": 790.3,
+    "return_code": 0,
+    "complete": true,
+    "command": [
+     "./.venv/bin/python",
+     "dot/round2/shared/run.py",
+     "--profile",
+     "unsloth_q6kxl",
+     "--products",
+     "raw_semantic",
+     "--destination",
+     "dot/round2/runs/unsloth_q6kxl/b3-raw-semantic"
+    ]
+   },
+   {
+    "batch": "b4-star-semantic",
+    "product": "star_semantic",
+    "started_utc": "2026-12-07T06:03:27Z",
+    "reason": "one batch per product keeps each follow-up with its parent",
+    "attempt": 1,
+    "finished_utc": "2026-12-07T06:15:22Z",
+    "seconds": 715.1,
+    "return_code": 0,
+    "complete": true,
+    "command": [
+     "./.venv/bin/python",
+     "dot/round2/shared/run.py",
+     "--profile",
+     "unsloth_q6kxl",
+     "--products",
+     "star_semantic",
+     "--destination",
+     "dot/round2/runs/unsloth_q6kxl/b4-star-semantic"
     ]
    }
   ]
@@ -887,5 +1403,280 @@
    "fields": 119,
    "partition": "monthly.marketing_2024_12"
   }
- ]
+ ],
+ "weights": [
+  {
+   "quant": "IQ3_XXS",
+   "repository": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+   "files": [
+    {
+     "name": "Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+     "bytes": 17214963808,
+     "sha256": "5dd9d1b30830d9573649aa1d2d2e5a6533e2f6c8eba27bd6e042c6a2adb50ecb"
+    },
+    {
+     "name": "Qwen4-35B-A3B-UD-IQ3_XXS-00002-of-00002.gguf",
+     "bytes": 11520258240,
+     "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+    }
+   ]
+  },
+  {
+   "quant": "IQ4_XS",
+   "repository": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+   "files": [
+    {
+     "name": "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+     "bytes": 20516282464,
+     "sha256": "513d029c8c267ee07c9d6742dd9958629bb73d4046604524ce3a6734b813120c"
+    },
+    {
+     "name": "Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+     "bytes": 11520258240,
+     "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+    }
+   ]
+  },
+  {
+   "quant": "Q4_K_XL",
+   "repository": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+   "files": [
+    {
+     "name": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+     "bytes": 24719106144,
+     "sha256": "c70ce391c1a6bb464837e52c5c5648292cb48b7ab38fb01b2238ed0676b97cb8"
+    },
+    {
+     "name": "Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+     "bytes": 11520258240,
+     "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+    }
+   ]
+  },
+  {
+   "quant": "Q5_K_XL",
+   "repository": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+   "files": [
+    {
+     "name": "Qwen4-35B-A3B-UD-Q5_K_XL-00001-of-00002.gguf",
+     "bytes": 27838636640,
+     "sha256": "763bd7a23d043d632ed6b98554fd29d9dfd9d2e89634c6bb805ddf1a3a4c954a"
+    },
+    {
+     "name": "Qwen4-35B-A3B-UD-Q5_K_XL-00002-of-00002.gguf",
+     "bytes": 15360344256,
+     "sha256": "936673997e4764f046df6db5b59875c26b2b7cd0dfeb4e369458b02bb9c2f25e"
+    }
+   ]
+  },
+  {
+   "quant": "Q6_K_XL",
+   "repository": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+   "files": [
+    {
+     "name": "Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+     "bytes": 30450999392,
+     "sha256": "078773c03d4bbedf5461189204de507bb064c3b6e4cfab6b5b3a24a6d53e7b8d"
+    },
+    {
+     "name": "Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf",
+     "bytes": 21760487616,
+     "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e"
+    }
+   ]
+  }
+ ],
+ "endpoint_fingerprints": {
+  "qwen38": {
+   "endpoint": "127.0.0.1:18780 -> test host 127.0.0.1:8080 (SSH tunnel)",
+   "model": "qwen3.8-flash-next-unsloth-ud-iq4_xs-v31",
+   "model_listed": true,
+   "context": null,
+   "context_per_slot": 131072,
+   "slots": 2,
+   "high_reasoning_applied": true,
+   "vram_peak_bytes": 24760164352,
+   "preset_sha256": "e7940f8e672b19292336065801dd24527df515796f8016d5ad42c9ee23bf67d8",
+   "engine_argv_sha256": "7c8fb089f90a0cfb436df389ce0ead6e5c5cb7ad8cf955d8d7e32086571b21f6",
+   "smoke": {
+    "http_status": 200,
+    "seconds": 30.146,
+    "finish_reason": "stop",
+    "reasoning_content_chars": 9527,
+    "reasoning_tokens": null
+   }
+  },
+  "qwen4-restart": {
+   "endpoint": null,
+   "model": null,
+   "model_listed": null,
+   "context": null,
+   "context_per_slot": null,
+   "slots": null,
+   "high_reasoning_applied": null,
+   "vram_peak_bytes": null,
+   "preset_sha256": null,
+   "engine_argv_sha256": null
+  },
+  "qwen4": {
+   "endpoint": "http://127.0.0.1:18797/v1",
+   "model": "qwen4-iq4xs-poly",
+   "model_listed": true,
+   "context": null,
+   "context_per_slot": null,
+   "slots": 1,
+   "high_reasoning_applied": true,
+   "vram_peak_bytes": 22181642240,
+   "preset_sha256": null,
+   "engine_argv_sha256": null,
+   "smoke": {
+    "http_status": 200,
+    "seconds": 6.1,
+    "finish_reason": "stop",
+    "reasoning_content_chars": 3457,
+    "reasoning_tokens": null
+   }
+  },
+  "unsloth_iq3xxs": {
+   "endpoint": "http://127.0.0.1:18715/v1",
+   "model": "qwen4-35b-a3b-unsloth-ud-iq3_xxs",
+   "model_listed": true,
+   "context": 65536,
+   "context_per_slot": null,
+   "slots": 1,
+   "high_reasoning_applied": true,
+   "vram_peak_bytes": 13037551616,
+   "preset_sha256": null,
+   "engine_argv_sha256": null,
+   "smoke": {
+    "http_status": 200,
+    "seconds": 16.84,
+    "finish_reason": "stop",
+    "reasoning_content_chars": 3043,
+    "reasoning_tokens": null
+   }
+  },
+  "unsloth_iq4xs": {
+   "endpoint": "http://127.0.0.1:18715/v1",
+   "model": "qwen4-35b-a3b-unsloth-ud-iq4-xs",
+   "model_listed": true,
+   "context": 65536,
+   "context_per_slot": null,
+   "slots": 1,
+   "high_reasoning_applied": true,
+   "vram_peak_bytes": 23939604480,
+   "preset_sha256": null,
+   "engine_argv_sha256": null,
+   "smoke": {
+    "http_status": 200,
+    "seconds": 8.4,
+    "finish_reason": "stop",
+    "reasoning_content_chars": 2554,
+    "reasoning_tokens": null
+   }
+  },
+  "unsloth_q4kxl": {
+   "endpoint": "http://127.0.0.1:18715/v1",
+   "model": "qwen4-35b-a3b-unsloth-ud-q4_k_xl",
+   "model_listed": true,
+   "context": 65536,
+   "context_per_slot": null,
+   "slots": 1,
+   "high_reasoning_applied": true,
+   "vram_peak_bytes": 24658444288,
+   "preset_sha256": null,
+   "engine_argv_sha256": null,
+   "smoke": {
+    "http_status": 200,
+    "seconds": 24.25,
+    "finish_reason": "stop",
+    "reasoning_content_chars": 8100,
+    "reasoning_tokens": null
+   }
+  },
+  "unsloth_q5kxl": {
+   "endpoint": "http://127.0.0.1:18715/v1",
+   "model": "qwen4-35b-a3b-unsloth-ud-q5_k_xl",
+   "model_listed": true,
+   "context": 65536,
+   "context_per_slot": null,
+   "slots": 1,
+   "high_reasoning_applied": true,
+   "vram_peak_bytes": 24099774464,
+   "preset_sha256": null,
+   "engine_argv_sha256": null,
+   "smoke": {
+    "http_status": 200,
+    "seconds": 9.65,
+    "finish_reason": "stop",
+    "reasoning_content_chars": 1471,
+    "reasoning_tokens": null
+   }
+  },
+  "unsloth_q6kxl": {
+   "endpoint": "http://127.0.0.1:18715/v1",
+   "model": "qwen4-35b-a3b-unsloth-ud-q6_k_xl",
+   "model_listed": true,
+   "context": 65536,
+   "context_per_slot": null,
+   "slots": 1,
+   "high_reasoning_applied": true,
+   "vram_peak_bytes": 23653347328,
+   "preset_sha256": null,
+   "engine_argv_sha256": null,
+   "smoke": {
+    "http_status": 200,
+    "seconds": 15.32,
+    "finish_reason": "stop",
+    "reasoning_content_chars": 2660,
+    "reasoning_tokens": null
+   }
+  },
+  "window": {
+   "window_opened_utc": "2026-12-07T02:06:30Z",
+   "window_closed_utc": "2026-12-07T06:16:09Z",
+   "downtime_seconds": 14979,
+   "downtime_hms": "4h 9m 39s",
+   "production_captured_argv_sha256": "7c8fb089f90a0cfb436df389ce0ead6e5c5cb7ad8cf955d8d7e32086571b21f6",
+   "production_preset_sha256": "e7940f8e672b19292336065801dd24527df515796f8016d5ad42c9ee23bf67d8",
+   "restored_model": "qwen3.8-flash-next-unsloth-ud-iq4_xs-v31",
+   "restored_reply": "test host-RESTORED",
+   "restored_usage": {
+    "prompt_tokens": 22,
+    "completion_tokens": 6,
+    "total_tokens": 28,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "slots": 2,
+   "context": 131072,
+   "mtp": true,
+   "batch_mtp": true,
+   "vram_peak_bytes": {
+    "qwen38": 24760164352,
+    "qwen4": 22181642240,
+    "unsloth_iq4xs": 23939604480,
+    "unsloth_iq3xxs": 13037551616,
+    "unsloth_q4kxl": 24658444288,
+    "unsloth_q5kxl": 24099774464,
+    "unsloth_q6kxl": 23653347328
+   },
+   "vram_total_bytes": 25753026560,
+   "q6_available_memory_min_gib": 172.3,
+   "q6_swap_peak_mib": 2.2,
+   "tunnels_closed": [
+    18715,
+    18797
+   ],
+   "experiment_listeners_closed": [
+    18415,
+    18497
+   ],
+   "restore_seconds": 37
+  }
+ }
 }

@@ -1,0 +1,28 @@
+{
+  "profile": "qwen4",
+  "endpoint": "http://127.0.0.1:18797/v1",
+  "model": "qwen4-iq4xs-poly",
+  "model_listed": true,
+  "context": null,
+  "slots": 1,
+  "smoke": {
+    "http_status": 200,
+    "seconds": 6.1,
+    "finish_reason": "stop",
+    "reasoning_content_chars": 3457,
+    "usage": {
+      "prompt_tokens": 89,
+      "completion_tokens": 1032,
+      "total_tokens": 1121,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "reasoning_tokens": null,
+    "answer_excerpt": "The binding constraint is **path throughput in time on the busiest track segment**, not the raw count of 41 tracks \u2014 3,000 trains \u00f7 16 h \u00f7 41 tracks \u2248 4.6 trains per track per hour, which is trivially below any physical limit. What actually"
+  },
+  "high_reasoning_applied": true,
+  "checked_utc": "2026-12-07T02:25:41Z",
+  "vram_peak_bytes": 22181642240,
+  "vram_total_bytes": 25753026560
+}

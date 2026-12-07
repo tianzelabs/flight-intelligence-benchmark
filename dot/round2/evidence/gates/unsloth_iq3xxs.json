@@ -1,0 +1,28 @@
+{
+  "profile": "unsloth_iq3xxs",
+  "endpoint": "http://127.0.0.1:18715/v1",
+  "model": "qwen4-35b-a3b-unsloth-ud-iq3_xxs",
+  "model_listed": true,
+  "context": 65536,
+  "slots": 1,
+  "smoke": {
+    "http_status": 200,
+    "seconds": 16.84,
+    "finish_reason": "stop",
+    "reasoning_content_chars": 3043,
+    "usage": {
+      "completion_tokens": 919,
+      "prompt_tokens": 89,
+      "total_tokens": 1008,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "reasoning_tokens": null,
+    "answer_excerpt": "**The binding constraint is peak-hour path capacity on the single busiest track/section (including its platform and junction interfaces), not the 41-track aggregate.** Aggregate capacity is never the issue here: 3,000 trains over 960 minute"
+  },
+  "high_reasoning_applied": true,
+  "checked_utc": "2026-12-07T02:57:14Z",
+  "vram_peak_bytes": 13037551616,
+  "vram_total_bytes": 25753026560
+}

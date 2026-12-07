@@ -1,0 +1,28 @@
+{
+  "profile": "unsloth_iq4xs",
+  "endpoint": "http://127.0.0.1:18715/v1",
+  "model": "qwen4-35b-a3b-unsloth-ud-iq4-xs",
+  "model_listed": true,
+  "context": 65536,
+  "slots": 1,
+  "smoke": {
+    "http_status": 200,
+    "seconds": 8.4,
+    "finish_reason": "stop",
+    "reasoning_content_chars": 2554,
+    "usage": {
+      "completion_tokens": 799,
+      "prompt_tokens": 89,
+      "total_tokens": 888,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "reasoning_tokens": null,
+    "answer_excerpt": "The constraint that settles it is **per-track occupancy on the most heavily loaded track**, not the aggregate 41 \u00d7 960 = 39,360 track-minutes \u2014 capacity is not fungible across paths that don't share a corridor or platform face. Check it by,"
+  },
+  "high_reasoning_applied": true,
+  "checked_utc": "2026-12-07T02:29:30Z",
+  "vram_peak_bytes": 23939604480,
+  "vram_total_bytes": 25753026560
+}

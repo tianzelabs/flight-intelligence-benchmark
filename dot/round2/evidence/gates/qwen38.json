@@ -1,0 +1,48 @@
+{
+  "profile": "qwen38",
+  "endpoint": "127.0.0.1:18780 -> test host 127.0.0.1:8080 (SSH tunnel)",
+  "model": "qwen3.8-flash-next-unsloth-ud-iq4_xs-v31",
+  "model_listed": true,
+  "context_per_slot": 131072,
+  "slots": 2,
+  "engine_argv_sha256": "7c8fb089f90a0cfb436df389ce0ead6e5c5cb7ad8cf955d8d7e32086571b21f6",
+  "preset_sha256": "e7940f8e672b19292336065801dd24527df515796f8016d5ad42c9ee23bf67d8",
+  "mtp": true,
+  "batch_mtp": true,
+  "vram_used_before_bytes": 24759529472,
+  "vram_total_bytes": 25753026560,
+  "queue": {
+    "in": 0,
+    "running": 0
+  },
+  "smoke": {
+    "kind": "non-benchmark native capability smoke",
+    "prompt_sha256": "e2f1a37a37d2a9f92307ad23f90432d477576b2d850fd4aade29c3c705ef4bf8",
+    "parameters": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 3000,
+      "reasoning_effort": "high"
+    },
+    "http_status": 200,
+    "seconds": 30.146,
+    "finish_reason": "stop",
+    "reasoning_content_chars": 9527,
+    "usage": {
+      "prompt_tokens": 107,
+      "completion_tokens": 2214,
+      "total_tokens": 2321,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2126
+      }
+    },
+    "effective_reasoning_budget_observed": 2126,
+    "answer_excerpt": "The one deciding constraint is platform-time capacity: at every moment in the 25-minute window, the number of trains requiring a track cannot exceed 6. Check it by converting each train\u2019s required platform time into intervals, sorting all s"
+  },
+  "high_reasoning_applied": true,
+  "checked_utc": "2026-12-06T21:37:14Z",
+  "vram_peak_bytes": 24760164352
+}
