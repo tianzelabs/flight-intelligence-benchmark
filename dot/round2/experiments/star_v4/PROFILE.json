@@ -1,0 +1,109 @@
+{
+  "inputs": {
+    "facts": "./dot/round2/source/facts.duckdb",
+    "star": "./dot/round2/source/star.duckdb"
+  },
+  "coverage": {
+    "reporting_rows": 13926960,
+    "marketing_rows": 14825707,
+    "first_date": "2023-01-01",
+    "last_date": "2024-12-31",
+    "reporting_carriers": 15,
+    "marketing_networks": 10,
+    "operating_carriers_in_marketing": 21,
+    "airports": 355
+  },
+  "keys": {
+    "reporting_duplicate_scheduled_keys": 0,
+    "marketing_duplicate_scheduled_keys": 0,
+    "marketing_flight_number_nulls": 1,
+    "cancelled_without_reason": 0
+  },
+  "blocks": {
+    "reporting_departure_labels": [
+      "0001-0559",
+      "0600-0659",
+      "0700-0759",
+      "0800-0859",
+      "0900-0959",
+      "1000-1059",
+      "1100-1159",
+      "1200-1259",
+      "1300-1359",
+      "1400-1459",
+      "1500-1559",
+      "1600-1659",
+      "1700-1759",
+      "1800-1859",
+      "1900-1959",
+      "2000-2059",
+      "2100-2159",
+      "2200-2259",
+      "2300-2359"
+    ],
+    "reporting_arrival_labels": [
+      "0001-0559",
+      "0600-0659",
+      "0700-0759",
+      "0800-0859",
+      "0900-0959",
+      "1000-1059",
+      "1100-1159",
+      "1200-1259",
+      "1300-1359",
+      "1400-1459",
+      "1500-1559",
+      "1600-1659",
+      "1700-1759",
+      "1800-1859",
+      "1900-1959",
+      "2000-2059",
+      "2100-2159",
+      "2200-2259",
+      "2300-2359"
+    ],
+    "hour_2400_present": 0
+  },
+  "cancellation_codes": {
+    "A": 56262,
+    "B": 101528,
+    "C": 26252,
+    "D": 216
+  },
+  "marketing_components": {
+    "AA": 1924837,
+    "AA_CODESHARE": 1745064,
+    "AS": 491163,
+    "AS_CODESHARE": 299900,
+    "B6": 515134,
+    "DL": 1994160,
+    "DL_CODESHARE": 1031921,
+    "F9": 386166,
+    "G4": 232749,
+    "HA": 159497,
+    "NK": 524974,
+    "UA": 1492663,
+    "UA_CODESHARE": 1169595,
+    "WN": 2857884
+  },
+  "duplicate_flag": {
+    "N": 14825707
+  },
+  "tarmac": {
+    "july_records_longest_over_180": 66,
+    "july_origin_over_180": 51,
+    "july_destination_over_180": 10,
+    "july_diversion_over_180": 5,
+    "official_table8_july_records": 75,
+    "note": "Table 8 is built from carrier submissions; nine July records have no LongestAddGTime/TaxiIn/Div*LongestGTime value in the public ASQP extract, so the derivable population is smaller than the printed table."
+  },
+  "delay_cause_population": {
+    "july_delayed_arrivals": 181865,
+    "july_cause_minutes_nonzero_rows": 181863
+  },
+  "sources": {
+    "atcr_september_2024": "official/atcr-2024-09.pdf (July 2024 data)",
+    "atcr_august_2024": "official/atcr-2024-08.pdf (June 2024 data)",
+    "field_dictionary": "source/catalog.duckdb metadata.dictionary (BTS On-Time fields)"
+  }
+}

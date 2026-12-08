@@ -4,7 +4,22 @@ A blind benchmark of **seven local Qwen deployments** against **four DuckDB data
 
 The question behind it: when a model has to answer a real business question, how much of the outcome comes from the **model**, and how much from the **semantics you hand it**?
 
-> **Status note (2026-12-08).** The matrix below is a **one-shot** benchmark: one model call, one SELECT per question. That measures single-shot SQL generation, not the workspace product this project is about. A newer evaluation lets the model query repeatedly in a DuckDB workspace, build temporary intermediate state, read errors and iterate before submitting the final answer. Interactive results will be reported separately, and the one-shot numbers stay here as a baseline.
+> **Status note (2026-12-08).** The matrix below is a **one-shot** benchmark: one model call, one SELECT per question. That measures single-shot SQL generation, not the workspace product this project is about. The interactive evaluation is now in place (see “Interactive workspace” below): the model can query up to eight times, build temporary intermediate state, read errors and iterate before submitting. One-shot numbers stay as a baseline.
+
+## Interactive workspace
+
+The product gives the model a DuckDB workspace instead of a single-shot prompt: up to 8 SQL executions per question, `CREATE TEMP TABLE/VIEW` for intermediate state, exact error messages fed back, then one final answer query that is graded.
+
+Star v4 was designed by the analytics-engineering route — business processes, grain, conformed and role-playing dimensions, facts and MetricFlow semantics taken from the official report and field dictionary, with the design frozen before any result was seen. On the official Strata Balanced tier:
+
+| Product | Passes / 28 | Median | Tokens per correct | GPU seconds per correct |
+|---|---:|---:|---:|---:|
+| **star v4 (Kimball + MetricFlow)** | **22** | 31 s | **34,019** | **39.9** |
+| raw_semantic (control) | 19 | 43 s | 51,684 | 91.6 |
+| star v3.2 (best one-shot) | 18 | 8 s | — | — |
+| star v3.1 (one-shot) | 15 | 11 s | — | — |
+
+Interaction changes the measurement: the same model gains four correct answers over the best one-shot star and is ~34% cheaper per correct answer in tokens and ~56% cheaper in GPU time when the model is the star. The remaining failures are model-side SQL choices, not missing warehouse objects. Caveat: 28 items per product, so ±5 passes is noise; the cost gap is the clearer signal. Design, parity and per-item reports: [experiments/star_v4](dot/round2/experiments/star_v4/REPORT-RUNS.md).
 
 ## Headline results
 

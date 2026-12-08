@@ -1,0 +1,23 @@
+tarmac_type__tarmac_type_name,tarmac_airport__tarmac_code,tarmac_incidents,longest_tarmac_minutes
+Origin Airport,EWR,7,1328
+Destination Airport,JAX,1,193
+Origin Airport,MCO,5,1069
+Origin Airport,ATL,3,562
+Origin Airport,LGA,4,754
+Origin Airport,ORD,15,2973
+Origin Airport,PHL,4,824
+Destination Airport,ORD,3,557
+Origin Airport,SAN,1,206
+Destination Airport,ATL,1,190
+Origin Airport,JFK,6,1170
+Diversion Airport,BWI,1,182
+Origin Airport,IAH,3,581
+Diversion Airport,SYR,1,185
+Origin Airport,CLT,1,181
+Diversion Airport,COS,1,196
+Diversion Airport,SBN,1,262
+Diversion Airport,TUL,1,298
+Origin Airport,SLC,1,185
+Destination Airport,CLT,1,191
+Origin Airport,SFO,1,192
+Destination Airport,IAH,4,757
