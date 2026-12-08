@@ -1,0 +1,377 @@
+{
+  "baseline": {
+    "items": 28,
+    "passes": 22,
+    "accuracy": 0.7857,
+    "total_tokens": 748426,
+    "tokens_per_correct": 34019.4,
+    "mean_steps": 3.18,
+    "median_seconds": 31.186,
+    "p95_seconds": 56.767,
+    "gpu_seconds": 878.3,
+    "gpu_seconds_per_correct": 39.9
+  },
+  "loop": {
+    "items": 28,
+    "passes": 23,
+    "accuracy": 0.8214,
+    "total_tokens": 772311,
+    "tokens_per_correct": 33578.7,
+    "mean_steps": 3.29,
+    "median_seconds": 61.082,
+    "p95_seconds": 285.464,
+    "gpu_seconds": 2229.8,
+    "gpu_seconds_per_correct": 96.9
+  },
+  "delta": {
+    "passes": 1,
+    "total_tokens": 23885,
+    "total_tokens_pct": 3.2,
+    "gpu_seconds": 1351.5,
+    "gpu_seconds_pct": 153.9,
+    "mean_steps": 0.11,
+    "median_seconds_pct": 95.9
+  },
+  "flips": [
+    {
+      "question": "Q10",
+      "baseline_pass": true,
+      "loop_pass": false,
+      "direction": "lost"
+    },
+    {
+      "question": "Q12",
+      "baseline_pass": false,
+      "loop_pass": true,
+      "direction": "gained"
+    },
+    {
+      "question": "Q15",
+      "baseline_pass": false,
+      "loop_pass": true,
+      "direction": "gained"
+    },
+    {
+      "question": "Q16",
+      "baseline_pass": true,
+      "loop_pass": false,
+      "direction": "lost"
+    },
+    {
+      "question": "Q18",
+      "baseline_pass": false,
+      "loop_pass": true,
+      "direction": "gained"
+    }
+  ],
+  "items": [
+    {
+      "question": "Q01",
+      "base_pass": true,
+      "loop_pass": true,
+      "base_steps": 7,
+      "loop_steps": 5,
+      "base_tokens": 60095,
+      "loop_tokens": 38595,
+      "base_seconds": 56.767,
+      "loop_seconds": 78.911
+    },
+    {
+      "question": "Q02",
+      "base_pass": true,
+      "loop_pass": true,
+      "base_steps": 3,
+      "loop_steps": 4,
+      "base_tokens": 25480,
+      "loop_tokens": 26054,
+      "base_seconds": 22.202,
+      "loop_seconds": 52.069
+    },
+    {
+      "question": "Q03",
+      "base_pass": true,
+      "loop_pass": true,
+      "base_steps": 2,
+      "loop_steps": 3,
+      "base_tokens": 21114,
+      "loop_tokens": 26048,
+      "base_seconds": 24.109,
+      "loop_seconds": 55.646
+    },
+    {
+      "question": "Q04F",
+      "base_pass": true,
+      "loop_pass": true,
+      "base_steps": 2,
+      "loop_steps": 2,
+      "base_tokens": 16486,
+      "loop_tokens": 16022,
+      "base_seconds": 15.43,
+      "loop_seconds": 27.03
+    },
+    {
+      "question": "Q04",
+      "base_pass": true,
+      "loop_pass": true,
+      "base_steps": 4,
+      "loop_steps": 3,
+      "base_tokens": 31051,
+      "loop_tokens": 24147,
+      "base_seconds": 25.589,
+      "loop_seconds": 34.028
+    },
+    {
+      "question": "Q05",
+      "base_pass": true,
+      "loop_pass": true,
+      "base_steps": 5,
+      "loop_steps": 4,
+      "base_tokens": 31642,
+      "loop_tokens": 32036,
+      "base_seconds": 37.562,
+      "loop_seconds": 79.417
+    },
+    {
+      "question": "Q06",
+      "base_pass": true,
+      "loop_pass": true,
+      "base_steps": 6,
+      "loop_steps": 4,
+      "base_tokens": 41302,
+      "loop_tokens": 26182,
+      "base_seconds": 46.872,
+      "loop_seconds": 50.806
+    },
+    {
+      "question": "Q07F",
+      "base_pass": false,
+      "loop_pass": false,
+      "base_steps": 1,
+      "loop_steps": 3,
+      "base_tokens": 11292,
+      "loop_tokens": 22312,
+      "base_seconds": 10.925,
+      "loop_seconds": 36.541
+    },
+    {
+      "question": "Q07",
+      "base_pass": true,
+      "loop_pass": true,
+      "base_steps": 5,
+      "loop_steps": 4,
+      "base_tokens": 36425,
+      "loop_tokens": 29197,
+      "base_seconds": 31.186,
+      "loop_seconds": 64.855
+    },
+    {
+      "question": "Q08",
+      "base_pass": true,
+      "loop_pass": true,
+      "base_steps": 4,
+      "loop_steps": 3,
+      "base_tokens": 30443,
+      "loop_tokens": 22123,
+      "base_seconds": 39.789,
+      "loop_seconds": 53.203
+    },
+    {
+      "question": "Q09",
+      "base_pass": true,
+      "loop_pass": true,
+      "base_steps": 4,
+      "loop_steps": 5,
+      "base_tokens": 33630,
+      "loop_tokens": 57979,
+      "base_seconds": 50.513,
+      "loop_seconds": 316.973
+    },
+    {
+      "question": "Q10",
+      "base_pass": true,
+      "loop_pass": false,
+      "base_steps": 3,
+      "loop_steps": 3,
+      "base_tokens": 31297,
+      "loop_tokens": 28514,
+      "base_seconds": 25.848,
+      "loop_seconds": 113.021
+    },
+    {
+      "question": "Q11",
+      "base_pass": false,
+      "loop_pass": false,
+      "base_steps": 1,
+      "loop_steps": 1,
+      "base_tokens": 15691,
+      "loop_tokens": 10070,
+      "base_seconds": 17.17,
+      "loop_seconds": 24.061
+    },
+    {
+      "question": "Q12",
+      "base_pass": false,
+      "loop_pass": true,
+      "base_steps": 6,
+      "loop_steps": 6,
+      "base_tokens": 42268,
+      "loop_tokens": 40508,
+      "base_seconds": 52.38,
+      "loop_seconds": 102.434
+    },
+    {
+      "question": "Q13",
+      "base_pass": true,
+      "loop_pass": true,
+      "base_steps": 4,
+      "loop_steps": 2,
+      "base_tokens": 38395,
+      "loop_tokens": 15253,
+      "base_seconds": 41.28,
+      "loop_seconds": 36.29
+    },
+    {
+      "question": "Q14",
+      "base_pass": true,
+      "loop_pass": true,
+      "base_steps": 4,
+      "loop_steps": 3,
+      "base_tokens": 28065,
+      "loop_tokens": 28716,
+      "base_seconds": 33.104,
+      "loop_seconds": 99.685
+    },
+    {
+      "question": "Q15",
+      "base_pass": false,
+      "loop_pass": true,
+      "base_steps": 0,
+      "loop_steps": 3,
+      "base_tokens": 5066,
+      "loop_tokens": 25053,
+      "base_seconds": 7.784,
+      "loop_seconds": 74.603
+    },
+    {
+      "question": "Q16",
+      "base_pass": true,
+      "loop_pass": false,
+      "base_steps": 2,
+      "loop_steps": 2,
+      "base_tokens": 17461,
+      "loop_tokens": 22421,
+      "base_seconds": 34.943,
+      "loop_seconds": 60.561
+    },
+    {
+      "question": "Q17",
+      "base_pass": true,
+      "loop_pass": true,
+      "base_steps": 4,
+      "loop_steps": 2,
+      "base_tokens": 33238,
+      "loop_tokens": 16206,
+      "base_seconds": 32.943,
+      "loop_seconds": 39.634
+    },
+    {
+      "question": "Q18F",
+      "base_pass": true,
+      "loop_pass": true,
+      "base_steps": 3,
+      "loop_steps": 4,
+      "base_tokens": 25864,
+      "loop_tokens": 26348,
+      "base_seconds": 21.798,
+      "loop_seconds": 54.75
+    },
+    {
+      "question": "Q18",
+      "base_pass": false,
+      "loop_pass": true,
+      "base_steps": 3,
+      "loop_steps": 4,
+      "base_tokens": 19484,
+      "loop_tokens": 30697,
+      "base_seconds": 16.822,
+      "loop_seconds": 63.775
+    },
+    {
+      "question": "Q19",
+      "base_pass": true,
+      "loop_pass": true,
+      "base_steps": 3,
+      "loop_steps": 4,
+      "base_tokens": 26857,
+      "loop_tokens": 27375,
+      "base_seconds": 35.225,
+      "loop_seconds": 61.082
+    },
+    {
+      "question": "Q20",
+      "base_pass": true,
+      "loop_pass": true,
+      "base_steps": 3,
+      "loop_steps": 4,
+      "base_tokens": 30168,
+      "loop_tokens": 57996,
+      "base_seconds": 77.273,
+      "loop_seconds": 285.464
+    },
+    {
+      "question": "Q21F",
+      "base_pass": true,
+      "loop_pass": true,
+      "base_steps": 1,
+      "loop_steps": 1,
+      "base_tokens": 12959,
+      "loop_tokens": 12538,
+      "base_seconds": 20.569,
+      "loop_seconds": 42.738
+    },
+    {
+      "question": "Q21",
+      "base_pass": true,
+      "loop_pass": true,
+      "base_steps": 3,
+      "loop_steps": 3,
+      "base_tokens": 29586,
+      "loop_tokens": 33265,
+      "base_seconds": 40.397,
+      "loop_seconds": 145.353
+    },
+    {
+      "question": "Q22",
+      "base_pass": true,
+      "loop_pass": true,
+      "base_steps": 1,
+      "loop_steps": 2,
+      "base_tokens": 15284,
+      "loop_tokens": 20425,
+      "base_seconds": 17.715,
+      "loop_seconds": 38.891
+    },
+    {
+      "question": "Q23",
+      "base_pass": true,
+      "loop_pass": true,
+      "base_steps": 1,
+      "loop_steps": 4,
+      "base_tokens": 10751,
+      "loop_tokens": 28433,
+      "base_seconds": 16.597,
+      "loop_seconds": 69.403
+    },
+    {
+      "question": "Q24",
+      "base_pass": false,
+      "loop_pass": false,
+      "base_steps": 4,
+      "loop_steps": 4,
+      "base_tokens": 27032,
+      "loop_tokens": 27798,
+      "base_seconds": 25.555,
+      "loop_seconds": 68.608
+    }
+  ]
+}

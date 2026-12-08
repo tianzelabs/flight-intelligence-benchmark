@@ -86,6 +86,12 @@ On the official Strata 0.2.28 engine with the official Balanced pack (28 items p
 
 The equivalents fact moved Q13/Q14, the role-playing time-block views moved Q07/Q08, and a short-network/component label fix moved Q01/Q02/Q04/Q11/Q16. This is one tier and 28 items, so the +3 over raw_semantic is inside noise; the +9 over the original star is the clearer signal. [Design](dot/round2/experiments/star_v3/DESIGN.md) · [Result](dot/round2/experiments/star_v3/RESULT.md)
 
+### Engine upgrade and the Loop
+
+Strata 0.2.29 upgraded the stack in place: control 0.1.77, Qwen3.8 engine 0.1.73, Qwen4 engine 0.1.76 (newest AMD build), refreshed Qwen4 MTP. On the production preset the new engine measured 71.5 vs 69.0 tok/s decode and **93.3 vs 51.3 tok/s prefill** with identical VRAM, and production was switched to it with 0.1.69 kept for rollback.
+
+The Qwen4 Loop (2 passes, official `Qwen4-35B-A3B-Loop.safetensors`) was measured on the same 28 items: **23/28 vs 22/28**, at **2.2× wall-clock and 2.4× GPU seconds per correct answer**. Three items gained and two lost. One caveat: control 0.1.77 drops the MTP drafter while the Loop is active, so the Loop arm also lost speculative decoding — the speed penalty is not purely the Loop's. The accuracy difference is inside the 28-item noise band, so the Loop is not enabled by default.
+
 ## The four products
 
 All four read the same 24 months of BTS On-Time Performance data (13,926,960 operating rows; 14,825,707 marketing rows; 2023-01 to 2024-12) through DuckDB, call a local Qwen endpoint from SQL (`ai_provider_call`), and execute the returned SQL behind a read-only guard.
