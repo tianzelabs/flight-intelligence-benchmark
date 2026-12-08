@@ -1,0 +1,272 @@
+{
+  "batch": "star_v4",
+  "profile": "loop2_compact",
+  "products": {
+    "star_v4": {
+      "items": 28,
+      "passes": 21,
+      "accuracy": 0.75,
+      "total_tokens": 686278,
+      "tokens_per_correct": 32679.9,
+      "mean_steps": 2.75,
+      "median_seconds": 60.857,
+      "p95_seconds": 143.895,
+      "gpu_seconds": 1802.4,
+      "gpu_seconds_per_correct": 85.8,
+      "per_item": [
+        {
+          "question": "Q01",
+          "pass": true,
+          "status": "ok",
+          "steps": 5,
+          "tokens": 43820,
+          "seconds": 95.84,
+          "error_type": null
+        },
+        {
+          "question": "Q02",
+          "pass": true,
+          "status": "ok",
+          "steps": 4,
+          "tokens": 32168,
+          "seconds": 72.472,
+          "error_type": null
+        },
+        {
+          "question": "Q03",
+          "pass": false,
+          "status": "ok",
+          "steps": 3,
+          "tokens": 33996,
+          "seconds": 71.939,
+          "error_type": "result_shape"
+        },
+        {
+          "question": "Q04F",
+          "pass": true,
+          "status": "ok",
+          "steps": 2,
+          "tokens": 17507,
+          "seconds": 46.028,
+          "error_type": null
+        },
+        {
+          "question": "Q04",
+          "pass": true,
+          "status": "ok",
+          "steps": 3,
+          "tokens": 20179,
+          "seconds": 49.611,
+          "error_type": null
+        },
+        {
+          "question": "Q05",
+          "pass": true,
+          "status": "ok",
+          "steps": 4,
+          "tokens": 27042,
+          "seconds": 76.679,
+          "error_type": null
+        },
+        {
+          "question": "Q06",
+          "pass": false,
+          "status": "ok",
+          "steps": 4,
+          "tokens": 27109,
+          "seconds": 56.262,
+          "error_type": "result_shape"
+        },
+        {
+          "question": "Q07F",
+          "pass": false,
+          "status": "failed",
+          "steps": 1,
+          "tokens": 11219,
+          "seconds": 24.542,
+          "error_type": "query_execution"
+        },
+        {
+          "question": "Q07",
+          "pass": true,
+          "status": "ok",
+          "steps": 2,
+          "tokens": 16448,
+          "seconds": 40.073,
+          "error_type": null
+        },
+        {
+          "question": "Q08",
+          "pass": true,
+          "status": "ok",
+          "steps": 2,
+          "tokens": 15934,
+          "seconds": 40.234,
+          "error_type": null
+        },
+        {
+          "question": "Q09",
+          "pass": true,
+          "status": "ok",
+          "steps": 5,
+          "tokens": 53040,
+          "seconds": 185.238,
+          "error_type": null
+        },
+        {
+          "question": "Q10",
+          "pass": true,
+          "status": "ok",
+          "steps": 2,
+          "tokens": 17945,
+          "seconds": 39.344,
+          "error_type": null
+        },
+        {
+          "question": "Q11",
+          "pass": false,
+          "status": "ok",
+          "steps": 1,
+          "tokens": 10058,
+          "seconds": 23.924,
+          "error_type": "result_shape"
+        },
+        {
+          "question": "Q12",
+          "pass": false,
+          "status": "ok",
+          "steps": 5,
+          "tokens": 33159,
+          "seconds": 79.874,
+          "error_type": "business_grain"
+        },
+        {
+          "question": "Q13",
+          "pass": true,
+          "status": "ok",
+          "steps": 3,
+          "tokens": 36536,
+          "seconds": 65.732,
+          "error_type": null
+        },
+        {
+          "question": "Q14",
+          "pass": true,
+          "status": "ok",
+          "steps": 2,
+          "tokens": 17307,
+          "seconds": 64.765,
+          "error_type": null
+        },
+        {
+          "question": "Q15",
+          "pass": true,
+          "status": "ok",
+          "steps": 3,
+          "tokens": 23280,
+          "seconds": 60.857,
+          "error_type": null
+        },
+        {
+          "question": "Q16",
+          "pass": true,
+          "status": "ok",
+          "steps": 2,
+          "tokens": 26509,
+          "seconds": 58.137,
+          "error_type": null
+        },
+        {
+          "question": "Q17",
+          "pass": true,
+          "status": "ok",
+          "steps": 3,
+          "tokens": 23117,
+          "seconds": 61.305,
+          "error_type": null
+        },
+        {
+          "question": "Q18F",
+          "pass": true,
+          "status": "ok",
+          "steps": 1,
+          "tokens": 10961,
+          "seconds": 29.095,
+          "error_type": null
+        },
+        {
+          "question": "Q18",
+          "pass": true,
+          "status": "ok",
+          "steps": 1,
+          "tokens": 14889,
+          "seconds": 30.733,
+          "error_type": null
+        },
+        {
+          "question": "Q19",
+          "pass": true,
+          "status": "ok",
+          "steps": 4,
+          "tokens": 33493,
+          "seconds": 69.728,
+          "error_type": null
+        },
+        {
+          "question": "Q20",
+          "pass": true,
+          "status": "ok",
+          "steps": 3,
+          "tokens": 25906,
+          "seconds": 114.917,
+          "error_type": null
+        },
+        {
+          "question": "Q21F",
+          "pass": true,
+          "status": "ok",
+          "steps": 1,
+          "tokens": 13917,
+          "seconds": 63.255,
+          "error_type": null
+        },
+        {
+          "question": "Q21",
+          "pass": false,
+          "status": "ok",
+          "steps": 5,
+          "tokens": 36794,
+          "seconds": 143.895,
+          "error_type": "result_shape"
+        },
+        {
+          "question": "Q22",
+          "pass": true,
+          "status": "ok",
+          "steps": 2,
+          "tokens": 30046,
+          "seconds": 47.247,
+          "error_type": null
+        },
+        {
+          "question": "Q23",
+          "pass": true,
+          "status": "ok",
+          "steps": 3,
+          "tokens": 22083,
+          "seconds": 44.497,
+          "error_type": null
+        },
+        {
+          "question": "Q24",
+          "pass": false,
+          "status": "failed",
+          "steps": 1,
+          "tokens": 11816,
+          "seconds": 46.184,
+          "error_type": "query_execution"
+        }
+      ]
+    }
+  }
+}

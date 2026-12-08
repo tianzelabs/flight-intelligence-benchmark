@@ -1,0 +1,332 @@
+{
+  "baseline_no_loop": {
+    "items": 28,
+    "passes": 22,
+    "accuracy": 0.7857,
+    "total_tokens": 748426,
+    "tokens_per_correct": 34019.4,
+    "mean_steps": 3.18,
+    "median_seconds": 31.186,
+    "p95_seconds": 56.767,
+    "gpu_seconds": 878.3,
+    "gpu_seconds_per_correct": 39.9
+  },
+  "reference_loop2_official_0229": {
+    "items": 28,
+    "passes": 23,
+    "accuracy": 0.8214,
+    "total_tokens": 772311,
+    "tokens_per_correct": 33578.7,
+    "mean_steps": 3.29,
+    "median_seconds": 61.082,
+    "p95_seconds": 285.464,
+    "gpu_seconds": 2229.8,
+    "gpu_seconds_per_correct": 96.9
+  },
+  "arms": {
+    "loop2_universal": {
+      "summary": {
+        "items": 28,
+        "passes": 23,
+        "accuracy": 0.8214,
+        "total_tokens": 738451,
+        "tokens_per_correct": 32106.6,
+        "mean_steps": 3.11,
+        "median_seconds": 64.238,
+        "p95_seconds": 283.779,
+        "gpu_seconds": 2340.2,
+        "gpu_seconds_per_correct": 101.7
+      },
+      "delta_passes_vs_no_loop": 1,
+      "flips_vs_no_loop": [
+        {
+          "question": "Q03",
+          "baseline": true,
+          "arm": false,
+          "direction": "lost"
+        },
+        {
+          "question": "Q15",
+          "baseline": false,
+          "arm": true,
+          "direction": "gained"
+        },
+        {
+          "question": "Q18",
+          "baseline": false,
+          "arm": true,
+          "direction": "gained"
+        }
+      ],
+      "sidecar": {
+        "vram_peak_run": 24338755584,
+        "mem_available_min_run": 237436756
+      }
+    },
+    "loop2_compact": {
+      "summary": {
+        "items": 28,
+        "passes": 21,
+        "accuracy": 0.75,
+        "total_tokens": 686278,
+        "tokens_per_correct": 32679.9,
+        "mean_steps": 2.75,
+        "median_seconds": 60.857,
+        "p95_seconds": 143.895,
+        "gpu_seconds": 1802.4,
+        "gpu_seconds_per_correct": 85.8
+      },
+      "delta_passes_vs_no_loop": -1,
+      "flips_vs_no_loop": [
+        {
+          "question": "Q03",
+          "baseline": true,
+          "arm": false,
+          "direction": "lost"
+        },
+        {
+          "question": "Q06",
+          "baseline": true,
+          "arm": false,
+          "direction": "lost"
+        },
+        {
+          "question": "Q15",
+          "baseline": false,
+          "arm": true,
+          "direction": "gained"
+        },
+        {
+          "question": "Q18",
+          "baseline": false,
+          "arm": true,
+          "direction": "gained"
+        },
+        {
+          "question": "Q21",
+          "baseline": true,
+          "arm": false,
+          "direction": "lost"
+        }
+      ],
+      "sidecar": {
+        "vram_peak_run": 24470917120,
+        "mem_available_min_run": 237522076
+      }
+    },
+    "loop3": {
+      "summary": {
+        "items": 28,
+        "passes": 21,
+        "accuracy": 0.75,
+        "total_tokens": 790088,
+        "tokens_per_correct": 37623.2,
+        "mean_steps": 2.89,
+        "median_seconds": 87.625,
+        "p95_seconds": 280.326,
+        "gpu_seconds": 2826.3,
+        "gpu_seconds_per_correct": 134.6
+      },
+      "delta_passes_vs_no_loop": -1,
+      "flips_vs_no_loop": [
+        {
+          "question": "Q02",
+          "baseline": true,
+          "arm": false,
+          "direction": "lost"
+        },
+        {
+          "question": "Q03",
+          "baseline": true,
+          "arm": false,
+          "direction": "lost"
+        },
+        {
+          "question": "Q06",
+          "baseline": true,
+          "arm": false,
+          "direction": "lost"
+        },
+        {
+          "question": "Q07F",
+          "baseline": false,
+          "arm": true,
+          "direction": "gained"
+        },
+        {
+          "question": "Q18",
+          "baseline": false,
+          "arm": true,
+          "direction": "gained"
+        }
+      ],
+      "sidecar": {
+        "vram_peak_run": 24618160128,
+        "mem_available_min_run": 237058516
+      }
+    },
+    "loop2_mtp": {
+      "summary": {
+        "items": 28,
+        "passes": 22,
+        "accuracy": 0.7857,
+        "total_tokens": 781973,
+        "tokens_per_correct": 35544.2,
+        "mean_steps": 3.14,
+        "median_seconds": 64.364,
+        "p95_seconds": 231.287,
+        "gpu_seconds": 2523.4,
+        "gpu_seconds_per_correct": 114.7
+      },
+      "delta_passes_vs_no_loop": 0,
+      "flips_vs_no_loop": [
+        {
+          "question": "Q03",
+          "baseline": true,
+          "arm": false,
+          "direction": "lost"
+        },
+        {
+          "question": "Q07F",
+          "baseline": false,
+          "arm": true,
+          "direction": "gained"
+        },
+        {
+          "question": "Q15",
+          "baseline": false,
+          "arm": true,
+          "direction": "gained"
+        },
+        {
+          "question": "Q16",
+          "baseline": true,
+          "arm": false,
+          "direction": "lost"
+        },
+        {
+          "question": "Q17",
+          "baseline": true,
+          "arm": false,
+          "direction": "lost"
+        },
+        {
+          "question": "Q18",
+          "baseline": false,
+          "arm": true,
+          "direction": "gained"
+        }
+      ],
+      "sidecar": {
+        "vram_peak_run": 24418770944,
+        "mem_available_min_run": 237127124
+      }
+    }
+  },
+  "notes": [],
+  "pareto_front": [
+    "no_loop_baseline",
+    "loop2_official_0229",
+    "noloop_mtp_rerun"
+  ],
+  "pareto_points": {
+    "no_loop_baseline": {
+      "passes": 22,
+      "gpu_seconds_per_correct": 39.9
+    },
+    "loop2_official_0229": {
+      "passes": 23,
+      "gpu_seconds_per_correct": 96.9
+    },
+    "loop2_universal": {
+      "passes": 23,
+      "gpu_seconds_per_correct": 101.7
+    },
+    "loop2_compact": {
+      "passes": 21,
+      "gpu_seconds_per_correct": 85.8
+    },
+    "loop3": {
+      "passes": 21,
+      "gpu_seconds_per_correct": 134.6
+    },
+    "loop2_mtp": {
+      "passes": 22,
+      "gpu_seconds_per_correct": 114.7
+    },
+    "noloop_mtp_rerun": {
+      "passes": 21,
+      "gpu_seconds_per_correct": 36.3
+    }
+  },
+  "one_shot": {
+    "items": 28,
+    "passes": 17,
+    "accuracy": 0.6071,
+    "prompt_tokens": 122715,
+    "completion_tokens": 83779,
+    "total_tokens": 206494,
+    "tokens_per_correct": 4928.2,
+    "median_seconds": 8.532,
+    "p95_seconds": 95.81,
+    "gpu_seconds": 637.1,
+    "gpu_seconds_per_correct": 37.5,
+    "output_tokens_per_second": 131.51,
+    "flips_vs_no_loop": [
+      {
+        "question": "Q02",
+        "baseline": true,
+        "arm": false,
+        "direction": "lost"
+      },
+      {
+        "question": "Q03",
+        "baseline": true,
+        "arm": false,
+        "direction": "lost"
+      },
+      {
+        "question": "Q06",
+        "baseline": true,
+        "arm": false,
+        "direction": "lost"
+      },
+      {
+        "question": "Q15",
+        "baseline": false,
+        "arm": true,
+        "direction": "gained"
+      },
+      {
+        "question": "Q18F",
+        "baseline": true,
+        "arm": false,
+        "direction": "lost"
+      },
+      {
+        "question": "Q18",
+        "baseline": false,
+        "arm": true,
+        "direction": "gained"
+      },
+      {
+        "question": "Q20",
+        "baseline": true,
+        "arm": false,
+        "direction": "lost"
+      },
+      {
+        "question": "Q21F",
+        "baseline": true,
+        "arm": false,
+        "direction": "lost"
+      },
+      {
+        "question": "Q21",
+        "baseline": true,
+        "arm": false,
+        "direction": "lost"
+      }
+    ]
+  }
+}

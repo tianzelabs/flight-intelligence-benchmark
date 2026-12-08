@@ -92,6 +92,29 @@ Strata 0.2.29 upgraded the stack in place: control 0.1.77, Qwen3.8 engine 0.1.73
 
 The Qwen4 Loop (2 passes, official `Qwen4-35B-A3B-Loop.safetensors`) was measured on the same 28 items: **23/28 vs 22/28**, at **2.2× wall-clock and 2.4× GPU seconds per correct answer**. Three items gained and two lost. One caveat: control 0.1.77 drops the MTP drafter while the Loop is active, so the Loop arm also lost speculative decoding — the speed penalty is not purely the Loop's. The accuracy difference is inside the 28-item noise band, so the Loop is not enabled by default.
 
+### The workbench vs one-shot, and the Loop
+
+Same warehouse (star v4), same engine, same 28 items — only the protocol differs:
+
+| Protocol | Passes / 28 | GPU s / correct | Output tok/s | Completion tokens / correct |
+|---|---:|---:|---:|---:|
+| Workbench (up to 8 queries, temp state, error feedback) | **21–22** | **36.3** | — | 35,822 |
+| One-shot (one request, one SQL) | 17 | 37.5 | 131.5 | 4,928 |
+
+The workbench buys **+4–5 correct answers at essentially the same GPU seconds per correct answer**, at roughly seven times the completion-token volume (it re-reads context and retries). One-shot is faster per question (8.5 s median vs 31 s) and cheaper in tokens; the workbench converts tokens into accuracy.
+
+Loop sweep (same tier, same 28 items):
+
+| Configuration | Passes | GPU s / correct | Notes |
+|---|---:|---:|---|
+| no-loop + MTP | 21–22 | 36–40 | Pareto front |
+| Loop 2 | **23** | 97–102 | +1, inside ±5 noise |
+| Loop 2 compact | 21 | 86 | dominated |
+| Loop 3 | 21 | 135 | dominated |
+| Loop 2 + MTP | — | — | **refused by the engine** (compiled gate) |
+
+MTP-only shows 73.6% draft acceptance at 124–128 tok/s. On the official 0.1.76 AMD build the Loop/MTP exclusion is compiled into `strata-q4-lite` (gate `main+0x24ae`, forced `loop_passes=2`, zero accepted drafts in a full run), so the community RDNA4 result is not transferable to this card. Full table and evidence: [experiments/loop_tune/PARETO.md](dot/round2/experiments/loop_tune/PARETO.md).
+
 ## The four products
 
 All four read the same 24 months of BTS On-Time Performance data (13,926,960 operating rows; 14,825,707 marketing rows; 2023-01 to 2024-12) through DuckDB, call a local Qwen endpoint from SQL (`ai_provider_call`), and execute the returned SQL behind a read-only guard.

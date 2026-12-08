@@ -1,0 +1,274 @@
+{
+  "batch": "one_shot",
+  "profile": "noloop_mtp",
+  "products": {
+    "star_v4": {
+      "items": 28,
+      "passes": 17,
+      "accuracy": 0.6071,
+      "prompt_tokens": 122715,
+      "completion_tokens": 83779,
+      "total_tokens": 206494,
+      "tokens_per_correct": 4928.2,
+      "median_seconds": 8.532,
+      "p95_seconds": 95.81,
+      "gpu_seconds": 637.1,
+      "gpu_seconds_per_correct": 37.5,
+      "output_tokens_per_second": 131.51,
+      "per_item": [
+        {
+          "question": "Q01",
+          "pass": true,
+          "status": "ok",
+          "prompt_tokens": 4307,
+          "completion_tokens": 1599,
+          "seconds": 11.604,
+          "error_type": "continuity"
+        },
+        {
+          "question": "Q02",
+          "pass": false,
+          "status": "ok",
+          "prompt_tokens": 4300,
+          "completion_tokens": 652,
+          "seconds": 5.996,
+          "error_type": "continuity"
+        },
+        {
+          "question": "Q03",
+          "pass": false,
+          "status": "ok",
+          "prompt_tokens": 4308,
+          "completion_tokens": 1109,
+          "seconds": 8.309,
+          "error_type": "continuity"
+        },
+        {
+          "question": "Q04F",
+          "pass": true,
+          "status": "ok",
+          "prompt_tokens": 4948,
+          "completion_tokens": 703,
+          "seconds": 6.514,
+          "error_type": "continuity"
+        },
+        {
+          "question": "Q04",
+          "pass": true,
+          "status": "ok",
+          "prompt_tokens": 4311,
+          "completion_tokens": 815,
+          "seconds": 6.985,
+          "error_type": "continuity"
+        },
+        {
+          "question": "Q05",
+          "pass": true,
+          "status": "ok",
+          "prompt_tokens": 4304,
+          "completion_tokens": 1655,
+          "seconds": 12.043,
+          "error_type": "continuity"
+        },
+        {
+          "question": "Q06",
+          "pass": false,
+          "status": "ok",
+          "prompt_tokens": 4331,
+          "completion_tokens": 10518,
+          "seconds": 77.466,
+          "error_type": "continuity"
+        },
+        {
+          "question": "Q07F",
+          "pass": false,
+          "status": "failed",
+          "prompt_tokens": 4892,
+          "completion_tokens": 459,
+          "seconds": 4.83,
+          "error_type": "query_execution"
+        },
+        {
+          "question": "Q07",
+          "pass": true,
+          "status": "ok",
+          "prompt_tokens": 4313,
+          "completion_tokens": 1166,
+          "seconds": 8.532,
+          "error_type": "continuity"
+        },
+        {
+          "question": "Q08",
+          "pass": true,
+          "status": "ok",
+          "prompt_tokens": 4326,
+          "completion_tokens": 904,
+          "seconds": 7.078,
+          "error_type": "continuity"
+        },
+        {
+          "question": "Q09",
+          "pass": true,
+          "status": "ok",
+          "prompt_tokens": 4313,
+          "completion_tokens": 1149,
+          "seconds": 9.243,
+          "error_type": "continuity"
+        },
+        {
+          "question": "Q10",
+          "pass": true,
+          "status": "ok",
+          "prompt_tokens": 4333,
+          "completion_tokens": 1320,
+          "seconds": 10.138,
+          "error_type": "continuity"
+        },
+        {
+          "question": "Q11",
+          "pass": false,
+          "status": "ok",
+          "prompt_tokens": 4296,
+          "completion_tokens": 579,
+          "seconds": 5.733,
+          "error_type": "continuity"
+        },
+        {
+          "question": "Q12",
+          "pass": false,
+          "status": "failed",
+          "prompt_tokens": 4314,
+          "completion_tokens": 980,
+          "seconds": 8.071,
+          "error_type": "query_execution"
+        },
+        {
+          "question": "Q13",
+          "pass": true,
+          "status": "ok",
+          "prompt_tokens": 4306,
+          "completion_tokens": 782,
+          "seconds": 6.917,
+          "error_type": "continuity"
+        },
+        {
+          "question": "Q14",
+          "pass": true,
+          "status": "ok",
+          "prompt_tokens": 4310,
+          "completion_tokens": 841,
+          "seconds": 7.034,
+          "error_type": "continuity"
+        },
+        {
+          "question": "Q15",
+          "pass": true,
+          "status": "ok",
+          "prompt_tokens": 4310,
+          "completion_tokens": 5344,
+          "seconds": 37.314,
+          "error_type": "continuity"
+        },
+        {
+          "question": "Q16",
+          "pass": true,
+          "status": "ok",
+          "prompt_tokens": 4297,
+          "completion_tokens": 545,
+          "seconds": 5.265,
+          "error_type": "continuity"
+        },
+        {
+          "question": "Q17",
+          "pass": true,
+          "status": "ok",
+          "prompt_tokens": 4309,
+          "completion_tokens": 7218,
+          "seconds": 48.005,
+          "error_type": "continuity"
+        },
+        {
+          "question": "Q18F",
+          "pass": false,
+          "status": "failed",
+          "prompt_tokens": 4652,
+          "completion_tokens": 427,
+          "seconds": 4.569,
+          "error_type": "query_execution"
+        },
+        {
+          "question": "Q18",
+          "pass": true,
+          "status": "ok",
+          "prompt_tokens": 4296,
+          "completion_tokens": 447,
+          "seconds": 4.574,
+          "error_type": "continuity"
+        },
+        {
+          "question": "Q19",
+          "pass": true,
+          "status": "ok",
+          "prompt_tokens": 4318,
+          "completion_tokens": 7701,
+          "seconds": 56.455,
+          "error_type": "continuity"
+        },
+        {
+          "question": "Q20",
+          "pass": false,
+          "status": "rejected",
+          "prompt_tokens": 4338,
+          "completion_tokens": 4858,
+          "seconds": 36.418,
+          "error_type": "request_or_sql_rejection"
+        },
+        {
+          "question": "Q21F",
+          "pass": false,
+          "status": "rejected",
+          "prompt_tokens": 4723,
+          "completion_tokens": 4620,
+          "seconds": 32.11,
+          "error_type": "request_or_sql_rejection"
+        },
+        {
+          "question": "Q21",
+          "pass": false,
+          "status": "ok",
+          "prompt_tokens": 4327,
+          "completion_tokens": 12652,
+          "seconds": 101.954,
+          "error_type": "continuity"
+        },
+        {
+          "question": "Q22",
+          "pass": true,
+          "status": "ok",
+          "prompt_tokens": 4303,
+          "completion_tokens": 880,
+          "seconds": 6.731,
+          "error_type": "continuity"
+        },
+        {
+          "question": "Q23",
+          "pass": true,
+          "status": "ok",
+          "prompt_tokens": 4314,
+          "completion_tokens": 1336,
+          "seconds": 11.356,
+          "error_type": "continuity"
+        },
+        {
+          "question": "Q24",
+          "pass": false,
+          "status": "ok",
+          "prompt_tokens": 4316,
+          "completion_tokens": 12520,
+          "seconds": 95.81,
+          "error_type": "continuity"
+        }
+      ]
+    }
+  }
+}
