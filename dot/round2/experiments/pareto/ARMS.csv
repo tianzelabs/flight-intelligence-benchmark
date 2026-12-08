@@ -1,0 +1,13 @@
+arm,model,quant,engine,passes,accuracy,median_seconds,p95_seconds,output_tok_s,tokens_per_correct,gpu_seconds,gpu_seconds_per_correct,vram_peak_gib,delta_vs_star_v4_baseline,pareto_front
+qwen38,Qwen3.8 Flash Next,UD-IQ4_XS v31 (production pack),Strata 0.1.73 (production endpoint),18,0.6429,108.11,176.82,69.72,21582.4,2871.9,159.6,23.07,-4,False
+qwen4_balanced,Qwen4 35B-A3B,Balanced (.strata pack),official strata-q4-lite 0.1.76,19,0.6786,25.89,61.56,115.7,33396.3,817.5,43.0,23.32,-3,False
+poly_iq3xxs,Qwen4 35B-A3B,Unsloth UD-IQ3_XXS,PolyStrata 472e96d (generic GGUF),21,0.75,13.75,42.62,176.28,28382.8,532.7,25.4,18.9,-1,True
+poly_iq4xs,Qwen4 35B-A3B,Unsloth UD-IQ4_XS,PolyStrata 472e96d (generic GGUF),18,0.6429,17.9,44.55,174.13,30636.9,531.4,29.5,21.84,-4,False
+poly_q4kxl,Qwen4 35B-A3B,Unsloth UD-Q4_K_XL,PolyStrata 472e96d (generic GGUF),21,0.75,21.14,95.08,136.49,25872.8,906.7,43.2,22.52,-1,False
+poly_q5kxl,Qwen4 35B-A3B,Unsloth UD-Q5_K_XL,PolyStrata 472e96d (generic GGUF),21,0.75,23.07,99.68,131.52,25933.3,890.7,42.4,22.54,-1,False
+poly_q6kxl,Qwen4 35B-A3B,Unsloth UD-Q6_K_XL,PolyStrata 472e96d (generic GGUF),20,0.7143,21.28,117.69,118.86,26632.1,983.7,49.2,22.54,-2,False
+llama_iq3xxs,Qwen4 35B-A3B,Unsloth UD-IQ3_XXS,llama.cpp Unsloth HIP 12966,22,0.7857,40.66,166.7,53.66,23814.5,1525.0,69.3,12.15,0,False
+llama_iq4xs,Qwen4 35B-A3B,Unsloth UD-IQ4_XS,llama.cpp Unsloth HIP 12966,24,0.8571,27.51,76.27,105.08,25014.4,891.3,37.1,22.3,2,True
+llama_q4kxl,Qwen4 35B-A3B,Unsloth UD-Q4_K_XL,llama.cpp Unsloth HIP 12966,22,0.7857,34.16,103.79,83.18,27447.6,1114.1,50.6,22.97,0,False
+llama_q5kxl,Qwen4 35B-A3B,Unsloth UD-Q5_K_XL,llama.cpp Unsloth HIP 12966,21,0.75,45.8,211.5,65.26,22679.3,1819.6,86.6,22.46,-1,False
+llama_q6kxl,Qwen4 35B-A3B,Unsloth UD-Q6_K_XL,llama.cpp Unsloth HIP 12966,21,0.75,58.22,217.84,57.86,26838.9,2244.1,106.9,22.05,-1,False

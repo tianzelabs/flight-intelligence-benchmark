@@ -115,6 +115,27 @@ Loop sweep (same tier, same 28 items):
 
 MTP-only shows 73.6% draft acceptance at 124–128 tok/s. On the official 0.1.76 AMD build the Loop/MTP exclusion is compiled into `strata-q4-lite` (gate `main+0x24ae`, forced `loop_passes=2`, zero accepted drafts in a full run), so the community RDNA4 result is not transferable to this card. Full table and evidence: [experiments/loop_tune/PARETO.md](dot/round2/experiments/loop_tune/PARETO.md).
 
+### Twelve deployment arms on the workbench
+
+Same warehouse (star v4.1), same 28 items, same workbench, different deployments. Full table: [experiments/pareto/REPORT.md](dot/round2/experiments/pareto/REPORT.md).
+
+| Arm | Passes | GPU-s / correct | Median |
+|---|---:|---:|---:|
+| **llama.cpp IQ4_XS** | **24/28** | 37.1 | 27.5 s |
+| llama.cpp IQ3_XXS | 22/28 | 69.3 | 40.7 s |
+| llama.cpp Q4_K_XL | 22/28 | 50.6 | 34.2 s |
+| **PolyStrata IQ3_XXS** | 21/28 | **25.4** | 13.8 s |
+| PolyStrata Q4_K_XL | 21/28 | 43.2 | 21.1 s |
+| PolyStrata Q5_K_XL | 21/28 | 42.4 | 23.1 s |
+| PolyStrata Q6_K_XL | 20/28 | 49.2 | 21.3 s |
+| llama.cpp Q5_K_XL | 21/28 | 86.6 | 45.8 s |
+| llama.cpp Q6_K_XL | 21/28 | 106.9 | 58.2 s |
+| Qwen4 Balanced (official) | 19/28 | 43.0 | 25.9 s |
+| PolyStrata IQ4_XS | 18/28 | 29.5 | 17.9 s |
+| Qwen3.8 Flash Next (production) | 18/28 | 159.6 | 108.1 s |
+
+Every accuracy difference sits inside the ±5-item band, so the robust ordering is **cost**, not accuracy: the two cheapest correct answers cost 25 and 37 GPU seconds; everything else costs 42–160. The Pareto front is PolyStrata IQ3_XXS (cheapest) and llama.cpp IQ4_XS (highest score). Q24 failed on all twelve arms because the models returned a carrier name where the question asks for a code and added extra columns; Qwen3.8 also recorded one production engine fault on Q02.
+
 ## The four products
 
 All four read the same 24 months of BTS On-Time Performance data (13,926,960 operating rows; 14,825,707 marketing rows; 2023-01 to 2024-12) through DuckDB, call a local Qwen endpoint from SQL (`ai_provider_call`), and execute the returned SQL behind a read-only guard.
