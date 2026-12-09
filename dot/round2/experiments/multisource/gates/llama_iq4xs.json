@@ -1,0 +1,12 @@
+{
+ "arm": "llama_iq4xs",
+ "base_url": "http://127.0.0.1:18715/v1",
+ "models": [
+  "qwen4-35b-a3b-unsloth-ud-iq4-xs"
+ ],
+ "completion": "GATE",
+ "finish": "stop",
+ "elapsed": 1.2,
+ "pid": 3050436,
+ "at": "2026-12-09T00:55:44Z"
+}

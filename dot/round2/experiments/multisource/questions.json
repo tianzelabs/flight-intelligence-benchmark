@@ -1,0 +1,75 @@
+[
+  {
+    "id": "Q01",
+    "source": [
+      "flights",
+      "weather"
+    ],
+    "question": "At Atlanta (ATL) in July 2024, compare scheduled departures made in thunderstorm hours with those in dry hours, using the reporting-carrier basis and the 06:00-23:59 scheduled departure blocks. Return basis (THUNDERSTORM or DRY), scheduled departures, on-time departures and the on-time percent rounded to 2 decimals, sorted by basis."
+  },
+  {
+    "id": "Q02",
+    "source": [
+      "flights",
+      "weather"
+    ],
+    "question": "Across the 15 weather-panel airports, in July 2024 and the 06:00-23:59 scheduled departure blocks, which airport had the largest drop in departure on-time percent in thunderstorm hours versus dry hours? Return airport, thunderstorm scheduled departures, thunderstorm on-time percent, dry on-time percent, and dry minus thunderstorm points, percentages and points rounded to 2 decimals."
+  },
+  {
+    "id": "Q03",
+    "source": [
+      "flights",
+      "traffic"
+    ],
+    "question": "For American, Delta, United and Southwest in July 2024, divide net arrival delay minutes (ArrDelay, early arrivals negative, reporting-carrier basis) by 1,000 T-100 domestic segment seats. Return carrier, scheduled flights, arrival delay minutes rounded to a whole minute, T-100 seats, and delay minutes per 1,000 seats rounded to 2 decimals, sorted by carrier."
+  },
+  {
+    "id": "Q04",
+    "source": [
+      "weather",
+      "traffic"
+    ],
+    "question": "Rank the 15 weather-panel airports by weather-exposed T-100 departures in July 2024, where weather-exposed departures is the airport's share of local July station-hours with measurable precipitation multiplied by its T-100 departures performed. Return the top 5 with airport, precipitation-hour percent rounded to 1 decimal, T-100 departures, and exposed departures rounded to a whole departure, highest exposure first, ties by airport."
+  },
+  {
+    "id": "Q05",
+    "source": [
+      "flights",
+      "weather"
+    ],
+    "question": "Across the 15 weather-panel airports, in July 2024 and the 06:00-23:59 scheduled arrival blocks, which destination airport had the largest drop in arrival on-time percent in thunderstorm hours versus dry hours? Count a scheduled arrival as on time when it is neither cancelled nor diverted and ArrDel15 is zero. Return destination airport, thunderstorm scheduled arrivals, thunderstorm on-time percent, dry on-time percent, and dry minus thunderstorm points, percentages and points rounded to 2 decimals."
+  },
+  {
+    "id": "Q06",
+    "source": [
+      "flights",
+      "traffic"
+    ],
+    "question": "For the 15 weather-panel airports in July 2024, compare T-100 domestic segment departures performed with the BTS scheduled departure count. Return airport, BTS scheduled departures, T-100 departures, the difference (T-100 minus BTS), and the T-100-to-BTS ratio rounded to 3 decimals, highest ratio first, ties by airport."
+  },
+  {
+    "id": "Q07",
+    "source": [
+      "flights",
+      "traffic"
+    ],
+    "question": "Among the five carriers with the most T-100 domestic segment seats in July 2024, which had the highest seats per departure, and what was that carrier's July on-time arrival percent on the reporting-carrier basis? Return carrier, T-100 seats, T-100 departures, seats per departure rounded to 2 decimals, and on-time percent rounded to 2 decimals."
+  },
+  {
+    "id": "Q08",
+    "source": [
+      "flights",
+      "traffic"
+    ],
+    "question": "At Denver (DEN) in July 2024, divide the total extreme-weather attributed delay minutes on departing flights by 1,000 T-100 departures performed at DEN. Return airport, weather delay minutes rounded to a whole minute, T-100 departures, and minutes per 1,000 departures rounded to 2 decimals."
+  },
+  {
+    "id": "Q09",
+    "source": [
+      "flights",
+      "weather",
+      "traffic"
+    ],
+    "question": "For American, Delta, United and Southwest in July 2024, split net arrival delay minutes (ArrDelay, early arrivals negative) by whether the scheduled arrival block (06:00-23:59) fell in a thunderstorm hour at the destination airport, then divide each by that carrier's total July T-100 domestic segment seats per 1,000. Return carrier, basis (THUNDERSTORM or DRY), net arrival delay minutes rounded to a whole minute, the carrier's July T-100 seats, and delay minutes per 1,000 monthly T-100 seats rounded to 2 decimals, sorted by carrier then basis."
+  }
+]

@@ -1,0 +1,119 @@
+{
+  "batch": "ms_poly_iq4xs__star_semantic",
+  "profile": "poly_iq4xs",
+  "product": "star_v5",
+  "summary": {
+    "items": 9,
+    "passes": 4,
+    "accuracy": 0.4444,
+    "total_tokens": 310966,
+    "tokens_per_correct": 77741.5,
+    "mean_steps": 3.78,
+    "median_seconds": 31.687,
+    "p95_seconds": 101.146,
+    "seconds_per_correct": 111.0,
+    "per_item": [
+      {
+        "question": "Q01",
+        "pass": false,
+        "status": "ok",
+        "steps": 2,
+        "tokens": 26440,
+        "seconds": 28.692,
+        "failures": [
+          "row 0 col 1: 702 != 26345",
+          "row 0 col 2: 277 != 16440",
+          "row 0 col 3: 39.46 != 62.4"
+        ]
+      },
+      {
+        "question": "Q02",
+        "pass": false,
+        "status": "ok",
+        "steps": 3,
+        "tokens": 23210,
+        "seconds": 28.747,
+        "failures": [
+          "row 0 col 3: 67.21 != 71.37",
+          "row 0 col 4: 43.52 != 47.68"
+        ]
+      },
+      {
+        "question": "Q03",
+        "pass": true,
+        "status": "ok",
+        "steps": 5,
+        "tokens": 43755,
+        "seconds": 101.146,
+        "failures": []
+      },
+      {
+        "question": "Q04",
+        "pass": false,
+        "status": "ok",
+        "steps": 4,
+        "tokens": 28512,
+        "seconds": 29.834,
+        "failures": [
+          "shape 15x[4, 4, 4, 4] != 5x4"
+        ]
+      },
+      {
+        "question": "Q05",
+        "pass": true,
+        "status": "ok",
+        "steps": 5,
+        "tokens": 50662,
+        "seconds": 83.975,
+        "failures": []
+      },
+      {
+        "question": "Q06",
+        "pass": true,
+        "status": "ok",
+        "steps": 4,
+        "tokens": 48562,
+        "seconds": 48.235,
+        "failures": []
+      },
+      {
+        "question": "Q07",
+        "pass": false,
+        "status": "ok",
+        "steps": 3,
+        "tokens": 22771,
+        "seconds": 15.965,
+        "failures": [
+          "shape 5x[5, 5, 5, 5] != 1x5"
+        ]
+      },
+      {
+        "question": "Q08",
+        "pass": true,
+        "status": "ok",
+        "steps": 4,
+        "tokens": 31230,
+        "seconds": 31.687,
+        "failures": []
+      },
+      {
+        "question": "Q09",
+        "pass": false,
+        "status": "ok",
+        "steps": 4,
+        "tokens": 35824,
+        "seconds": 75.644,
+        "failures": [
+          "row 0 col 2: 1296422 != 1276793",
+          "row 0 col 4: 88.59 != 87.24",
+          "row 2 col 2: 888959 != 876830",
+          "row 2 col 4: 62.1 != 61.26",
+          "row 4 col 2: 416405 != 409945",
+          "row 4 col 4: 38.8 != 38.2",
+          "row 6 col 2: 349892 != 343970",
+          "row 6 col 4: 17.23 != 16.94"
+        ]
+      }
+    ]
+  }
+}

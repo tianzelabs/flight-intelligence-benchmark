@@ -136,6 +136,25 @@ Same warehouse (star v4.1), same 28 items, same workbench, different deployments
 
 Every accuracy difference sits inside the ±5-item band, so the robust ordering is **cost**, not accuracy: the two cheapest correct answers cost 25 and 37 GPU seconds; everything else costs 42–160. The Pareto front is PolyStrata IQ3_XXS (cheapest) and llama.cpp IQ4_XS (highest score). Q24 failed on all twelve arms because the models returned a carrier name where the question asks for a code and added extra columns; Qwen3.8 also recorded one production engine fault on Q02.
 
+### Multi-source POC: when integration is the job
+
+The single-fact benchmark cannot test Kimball integration, because the two flight universes share keys and the dimensions are tiny. This POC adds two genuinely different sources for July 2024 and nine questions that need at least two of them:
+
+- **NOAA ISD/ASOS** hourly weather: 17,212 reports → 11,156 station-hours across 15 airports, 271 thunderstorm hours.
+- **BTS T-100** domestic segments: 38,032 segments, 790,376 departures, 94.4 M seats.
+- Flights as before; a first-class IATA ↔ ICAO ↔ USAF/WBAN ↔ DOT mapping.
+
+Star v5 adds `dim_weather_station` plus a bridge, conformed `dim_airport`/`dim_carrier`/`dim_date`, and two new facts at native grains; flight facts are measure-identical to v4.1 and both new sources reconcile exactly. MetricFlow validates clean with two cross-source saved queries.
+
+Two semantic scenarios on the workbench, same nine questions:
+
+| Tier | star_semantic | raw_semantic_v5 | Tokens per correct (star / raw) |
+|---|---:|---:|---:|
+| PolyStrata IQ4_XS | **4/9** | 1/9 | 77,742 / 601,669 |
+| llama.cpp IQ4_XS | **6/9** | 4/9 | 47,241 / 141,822 |
+
+The raw product spends turns rebuilding the station→airport and UTC→local bridges and still mis-joins them (Q01, Q02, Q04, Q05, Q09). The star separates by 2–3 items and costs 3–7.7× fewer tokens per correct answer. Nine items cannot establish significance — this is a directional result — but the failure pattern is exactly the integration work the star exists to remove. [Report](dot/round2/experiments/multisource/REPORT.md)
+
 ## The four products
 
 All four read the same 24 months of BTS On-Time Performance data (13,926,960 operating rows; 14,825,707 marketing rows; 2023-01 to 2024-12) through DuckDB, call a local Qwen endpoint from SQL (`ai_provider_call`), and execute the returned SQL behind a read-only guard.

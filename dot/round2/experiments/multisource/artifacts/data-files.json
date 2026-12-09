@@ -1,0 +1,172 @@
+[
+  {
+    "file": "data/noaa/72205012815-2024.csv",
+    "bytes": 7791574,
+    "sha256": "23eb91e7fa7ce463090b9821d1e4b19b6f49e521cef33903a096d5ed0a6d47e8"
+  },
+  {
+    "file": "data/noaa/72219013874-2024.csv",
+    "bytes": 8371968,
+    "sha256": "cc2d1ce4b1209a7d8718173828cbd30781070d2efe01f332e76af02b6090f7ae"
+  },
+  {
+    "file": "data/noaa/72259003927-2024.csv",
+    "bytes": 7808227,
+    "sha256": "acec0cb05e221539870d6821817424efb5b4e49f9776466aa30cb98cd2618cc7"
+  },
+  {
+    "file": "data/noaa/72278023183-2024.csv",
+    "bytes": 6792888,
+    "sha256": "731fe6f8cbd06aee799bf88dc2f4b89e6396b297ada7c13b500900901701ad05"
+  },
+  {
+    "file": "data/noaa/72295023174-2024.csv",
+    "bytes": 8164095,
+    "sha256": "509265f8e35d389fb02f66604cc5df20be3ca10868a27cb5202fbdd2b24b28b4"
+  },
+  {
+    "file": "data/noaa/72314013881-2024.csv",
+    "bytes": 8133162,
+    "sha256": "2b3b6890dd4493bf2f8b50056bd215a2683456a5d1e7225c4a405d16cc3ff6d9"
+  },
+  {
+    "file": "data/noaa/72386023169-2024.csv",
+    "bytes": 6892139,
+    "sha256": "de9736755b2826fba88f76fe0c8f93ea1eaae1612fbe254d52d63ee652048132"
+  },
+  {
+    "file": "data/noaa/72405013743-2024.csv",
+    "bytes": 8601276,
+    "sha256": "4d6ebc0a1e20ad4a438acba3e25fb323512a190a41a6a17b8bc79c4d458579b0"
+  },
+  {
+    "file": "data/noaa/72494023234-2024.csv",
+    "bytes": 7505017,
+    "sha256": "d88a869e9a37e80c94a70d8dc038038f75d58146b2c752a2a3fb6c8f36bf0dcd"
+  },
+  {
+    "file": "data/noaa/72503014732-2024.csv",
+    "bytes": 7965128,
+    "sha256": "ea2d3858502e476ddea25f9165dfd378b64f3d0bc4f5090be872cd9730b54150"
+  },
+  {
+    "file": "data/noaa/72509014739-2024.csv",
+    "bytes": 8387857,
+    "sha256": "be1ddf31fabe9aeeeeaca7d10867ce44a46eef73676d8ac52b521fe321dfa586"
+  },
+  {
+    "file": "data/noaa/72530094846-2024.csv",
+    "bytes": 8451465,
+    "sha256": "1f21901ce9998830e7078d28fbad99fc626d409d413d7d34c986b66a3df70176"
+  },
+  {
+    "file": "data/noaa/72565003017-2024.csv",
+    "bytes": 8087888,
+    "sha256": "74c90ee0f7d82d7ebe7a1e64daefe945ec3dfa2e8973d8ca73b2ec5cfec5683d"
+  },
+  {
+    "file": "data/noaa/72658014922-2024.csv",
+    "bytes": 8448489,
+    "sha256": "2c39672cdeda60fb9331fbcd199544af44c69e338f4ff45fabb639025aa1e515"
+  },
+  {
+    "file": "data/noaa/72793024233-2024.csv",
+    "bytes": 8118926,
+    "sha256": "b7eb152f6195402a3104b57b4a08a47df3251d215a88adf5152f2e921c9a7898"
+  },
+  {
+    "file": "data/noaa-july/KATL-72219013874-2024-07.csv",
+    "bytes": 789936,
+    "sha256": "9532b81f4efbfcd384fdbc8547300bf64a8a84abc87684229739beb5101d8ddf"
+  },
+  {
+    "file": "data/noaa-july/KBOS-72509014739-2024-07.csv",
+    "bytes": 686783,
+    "sha256": "85fc7516fbcea88d0df90683063dcbd70a8ac971e13b76875cbf166669591223"
+  },
+  {
+    "file": "data/noaa-july/KCLT-72314013881-2024-07.csv",
+    "bytes": 758836,
+    "sha256": "3b17242cf1c989caea83b2a0fba7baf442ba8e80eab180d10ed27dc826453738"
+  },
+  {
+    "file": "data/noaa-july/KDCA-72405013743-2024-07.csv",
+    "bytes": 721382,
+    "sha256": "74caa643759a03e7d1bf21349be9bd5cb7f93d7ae2318b49254d013b7f73f340"
+  },
+  {
+    "file": "data/noaa-july/KDEN-72565003017-2024-07.csv",
+    "bytes": 629421,
+    "sha256": "b66fb2e700798eb106c1057fbc005d49bf13585b9ca0b221d945d2721f72fa14"
+  },
+  {
+    "file": "data/noaa-july/KDFW-72259003927-2024-07.csv",
+    "bytes": 627261,
+    "sha256": "a8067e4876bae1f063c905a8c9d58ba757a8e1c64b42ef914a3cecb5b7cb0ee2"
+  },
+  {
+    "file": "data/noaa-july/KLAS-72386023169-2024-07.csv",
+    "bytes": 588995,
+    "sha256": "31ca1b4a3616330015358851031bb269403083b9241177ba70c4b719b4d8bae8"
+  },
+  {
+    "file": "data/noaa-july/KLAX-72295023174-2024-07.csv",
+    "bytes": 704952,
+    "sha256": "487aceaaa628f76276b73f6ba8b20d526e1ce90c7e96aba98b6dfaff74282c39"
+  },
+  {
+    "file": "data/noaa-july/KLGA-72503014732-2024-07.csv",
+    "bytes": 665210,
+    "sha256": "309a34e0ef6a79df4112d4ef5b28492a4a4fb61c5f479f57c27cee9f6c2d079e"
+  },
+  {
+    "file": "data/noaa-july/KMCO-72205012815-2024-07.csv",
+    "bytes": 659003,
+    "sha256": "b8c6873235d41e0df12922197c87c4bb52972999e3004e91b6da7b0619d50e36"
+  },
+  {
+    "file": "data/noaa-july/KMSP-72658014922-2024-07.csv",
+    "bytes": 711985,
+    "sha256": "8c37963262fe7c91934b9f63b96a52c63d27a469862f771a8c30a4fd7370fbf7"
+  },
+  {
+    "file": "data/noaa-july/KORD-72530094846-2024-07.csv",
+    "bytes": 693232,
+    "sha256": "98946ab2afa6d511fd7746179f311a3ebe52dbe0e2a01f304a047dbd5a3c3ca8"
+  },
+  {
+    "file": "data/noaa-july/KPHX-72278023183-2024-07.csv",
+    "bytes": 609876,
+    "sha256": "5c3694c1b7b3f4a30f3630ee5b1a51bce32310b2f2a0e3edd90e9ca6d84cea16"
+  },
+  {
+    "file": "data/noaa-july/KSEA-72793024233-2024-07.csv",
+    "bytes": 576415,
+    "sha256": "f7ca3163deba4d6349edf83179c3972d9c04de408ade6e34104cd783ab258e52"
+  },
+  {
+    "file": "data/noaa-july/KSFO-72494023234-2024-07.csv",
+    "bytes": 590286,
+    "sha256": "cc4b6ccf90537d85d507842ee82ac6d11b0e2443a2c9e868f31391f18d9e3c58"
+  },
+  {
+    "file": "data/noaa-meta.json",
+    "bytes": 6241,
+    "sha256": "7db726c3bb127930f7b54c3df96e833d2ce31aff84a9001099cb50c9fc7132c7"
+  },
+  {
+    "file": "data/t100/Documentation.csv",
+    "bytes": 3858,
+    "sha256": "b3ea4c0379fe748487258e30029ca10f7acecf67864bc0c8340c0d2de2529960"
+  },
+  {
+    "file": "data/t100/T_T100D_SEGMENT_US_CARRIER_ONLY.csv",
+    "bytes": 10530617,
+    "sha256": "bcdca57b33ce5e05c48efc4e4e5e3eb638a82204fcb913967b5828bedb78ac4c"
+  },
+  {
+    "file": "data/t100-domestic-segment-2024-07.zip",
+    "bytes": 1351175,
+    "sha256": "203f13f3f23a49d7a4ffc7f2953383fa17a73a4f6a4c574b6f5b950fa5c60c50"
+  }
+]

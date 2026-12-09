@@ -1,0 +1,118 @@
+{
+  "batch": "ms_llama_iq4xs__star_semantic",
+  "profile": "llama_iq4xs",
+  "product": "star_v5",
+  "summary": {
+    "items": 9,
+    "passes": 6,
+    "accuracy": 0.6667,
+    "total_tokens": 283446,
+    "tokens_per_correct": 47241.0,
+    "mean_steps": 3.22,
+    "median_seconds": 45.595,
+    "p95_seconds": 131.706,
+    "seconds_per_correct": 95.5,
+    "per_item": [
+      {
+        "question": "Q01",
+        "pass": true,
+        "status": "ok",
+        "steps": 2,
+        "tokens": 13844,
+        "seconds": 15.965,
+        "failures": []
+      },
+      {
+        "question": "Q02",
+        "pass": true,
+        "status": "ok",
+        "steps": 2,
+        "tokens": 24473,
+        "seconds": 108.011,
+        "failures": []
+      },
+      {
+        "question": "Q03",
+        "pass": false,
+        "status": "ok",
+        "steps": 7,
+        "tokens": 77399,
+        "seconds": 66.563,
+        "failures": [
+          "row 0 col 1: 246508472 != 88291",
+          "row 0 col 2: 7605983152 != 2724206",
+          "row 0 col 3: 1292102409108.0 != 14634588",
+          "row 0 col 4: 5.89 != 186.15",
+          "row 1 col 1: 272365496 != 92296",
+          "row 1 col 2: 5729829807 != 1941657",
+          "row 1 col 3: 1321132050792.0 != 14314077",
+          "row 1 col 4: 4.34 != 135.65",
+          "row 2 col 1: 252294402 != 65463",
+          "row 2 col 2: 4247747764 != 1102166",
+          "row 2 col 3: 702559651932.0 != 10732164",
+          "row 2 col 4: 6.05 != 102.7"
+        ]
+      },
+      {
+        "question": "Q04",
+        "pass": true,
+        "status": "ok",
+        "steps": 3,
+        "tokens": 22585,
+        "seconds": 42.245,
+        "failures": []
+      },
+      {
+        "question": "Q05",
+        "pass": true,
+        "status": "ok",
+        "steps": 1,
+        "tokens": 22928,
+        "seconds": 131.706,
+        "failures": []
+      },
+      {
+        "question": "Q06",
+        "pass": true,
+        "status": "ok",
+        "steps": 4,
+        "tokens": 32160,
+        "seconds": 45.595,
+        "failures": []
+      },
+      {
+        "question": "Q07",
+        "pass": false,
+        "status": "ok",
+        "steps": 3,
+        "tokens": 32488,
+        "seconds": 24.187,
+        "failures": [
+          "shape 5x[5, 5, 5, 5] != 1x5"
+        ]
+      },
+      {
+        "question": "Q08",
+        "pass": false,
+        "status": "ok",
+        "steps": 3,
+        "tokens": 17328,
+        "seconds": 16.013,
+        "failures": [
+          "row 0 col 1: 13198248 != 11368",
+          "row 0 col 2: 823771005.0 != 29005",
+          "row 0 col 3: 16.02 != 391.93"
+        ]
+      },
+      {
+        "question": "Q09",
+        "pass": true,
+        "status": "ok",
+        "steps": 4,
+        "tokens": 40241,
+        "seconds": 122.897,
+        "failures": []
+      }
+    ]
+  }
+}

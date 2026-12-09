@@ -1,0 +1,260 @@
+{
+  "star_results": {
+    "P01": [
+      [
+        "ATL",
+        15.1,
+        28869,
+        4369
+      ],
+      [
+        "CLT",
+        15.5,
+        22069,
+        3430
+      ],
+      [
+        "ORD",
+        10.7,
+        28762,
+        3075
+      ],
+      [
+        "DFW",
+        8.0,
+        29639,
+        2366
+      ],
+      [
+        "DEN",
+        6.4,
+        29005,
+        1845
+      ]
+    ],
+    "P02": [
+      [
+        "DRY",
+        26345,
+        16440,
+        62.4
+      ],
+      [
+        "THUNDERSTORM",
+        3436,
+        1453,
+        42.29
+      ]
+    ],
+    "P03": [
+      [
+        "AA",
+        88291,
+        2724206,
+        14634588,
+        186.15
+      ],
+      [
+        "DL",
+        92296,
+        1941657,
+        14314077,
+        135.65
+      ],
+      [
+        "UA",
+        65463,
+        1102166,
+        10732164,
+        102.7
+      ],
+      [
+        "WN",
+        127642,
+        1536360,
+        20305996,
+        75.66
+      ]
+    ],
+    "P05": [
+      [
+        "ORD",
+        455,
+        17.36,
+        69.81,
+        52.45
+      ]
+    ],
+    "P06": [
+      [
+        "ORD",
+        24531,
+        28762,
+        4231,
+        1.172
+      ],
+      [
+        "BOS",
+        12953,
+        15113,
+        2160,
+        1.167
+      ],
+      [
+        "CLT",
+        19043,
+        22069,
+        3026,
+        1.159
+      ],
+      [
+        "SEA",
+        16198,
+        18729,
+        2531,
+        1.156
+      ],
+      [
+        "MSP",
+        11786,
+        13358,
+        1572,
+        1.133
+      ],
+      [
+        "PHX",
+        15733,
+        16695,
+        962,
+        1.061
+      ],
+      [
+        "LAX",
+        17518,
+        18325,
+        807,
+        1.046
+      ],
+      [
+        "LAS",
+        16285,
+        16994,
+        709,
+        1.044
+      ],
+      [
+        "MCO",
+        13337,
+        13887,
+        550,
+        1.041
+      ],
+      [
+        "DEN",
+        28401,
+        29005,
+        604,
+        1.021
+      ],
+      [
+        "DFW",
+        29084,
+        29639,
+        555,
+        1.019
+      ],
+      [
+        "SFO",
+        11828,
+        12013,
+        185,
+        1.016
+      ],
+      [
+        "DCA",
+        11948,
+        11834,
+        -114,
+        0.99
+      ],
+      [
+        "ATL",
+        30072,
+        28869,
+        -1203,
+        0.96
+      ],
+      [
+        "LGA",
+        14343,
+        13631,
+        -712,
+        0.95
+      ]
+    ],
+    "P04": [
+      [
+        "AA",
+        88291,
+        14634588,
+        169.13,
+        60.23
+      ],
+      [
+        "DL",
+        92296,
+        14314077,
+        164.67,
+        65.23
+      ],
+      [
+        "UA",
+        65463,
+        10732164,
+        168.95,
+        68.29
+      ],
+      [
+        "WN",
+        127642,
+        20305996,
+        159.41,
+        70.56
+      ]
+    ]
+  },
+  "comparison": {
+    "P01": {
+      "rows": 5,
+      "matches_gold": true,
+      "differences": []
+    },
+    "P02": {
+      "rows": 2,
+      "matches_gold": true,
+      "differences": []
+    },
+    "P03": {
+      "rows": 4,
+      "matches_gold": true,
+      "differences": []
+    },
+    "P04": {
+      "rows": 4,
+      "matches_gold": true,
+      "differences": []
+    },
+    "P05": {
+      "rows": 1,
+      "matches_gold": true,
+      "differences": []
+    },
+    "P06": {
+      "rows": 15,
+      "matches_gold": true,
+      "differences": []
+    }
+  },
+  "all_match": true,
+  "p04_sql": "\n    WITH f AS (SELECT c.carrier_code AS code, sum(fo.scheduled_flights) AS scheduled,\n                      sum(fo.arr_on_time) AS on_time\n               FROM analytics.fct_flight_operations fo\n               JOIN analytics.dim_carrier c ON c.carrier_key = fo.carrier_key\n               WHERE fo.date_key BETWEEN 20240701 AND 20240731 GROUP BY 1),\n    t AS (SELECT c.carrier_code AS code, sum(s.seats) AS seats,\n                 sum(s.departures_performed) AS departures\n          FROM analytics.fct_segment_traffic s\n          JOIN analytics.dim_carrier c ON c.carrier_key = s.carrier_key GROUP BY 1)\n    SELECT f.code AS carrier_code, f.scheduled AS scheduled_flights,\n           CAST(round(t.seats, 0) AS BIGINT) AS t100_seats,\n           round(t.seats / t.departures, 2) AS seats_per_departure,\n           round(100.0 * f.on_time / f.scheduled, 2) AS on_time_percent\n    FROM f JOIN t USING (code) WHERE f.code IN ('AA','DL','UA','WN') ORDER BY f.code"
+}

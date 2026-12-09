@@ -1,0 +1,50 @@
+[
+  {
+    "id": "P01",
+    "source": [
+      "weather",
+      "traffic"
+    ],
+    "question": "Rank the 15 weather-panel airports by weather-exposed T-100 departures in July 2024, where weather-exposed departures is the airport's share of local July station-hours with measurable precipitation multiplied by its T-100 departures performed. Return the top 5 with airport, precipitation-hour percent rounded to 1 decimal, T-100 departures, and exposed departures rounded to a whole departure, highest exposure first, ties by airport."
+  },
+  {
+    "id": "P02",
+    "source": [
+      "flights",
+      "weather"
+    ],
+    "question": "At Atlanta (ATL) in July 2024, compare scheduled departures made in thunderstorm hours with those in dry hours, using the reporting-carrier basis and the 06:00-23:59 scheduled departure blocks. Return basis (THUNDERSTORM or DRY), scheduled departures, on-time departures and the on-time percent rounded to 2 decimals, sorted by basis."
+  },
+  {
+    "id": "P03",
+    "source": [
+      "flights",
+      "traffic"
+    ],
+    "question": "For American, Delta, United and Southwest in July 2024, divide net arrival delay minutes (ArrDelay, early arrivals negative, reporting-carrier basis) by 1,000 T-100 domestic segment seats. Return carrier, scheduled flights, arrival delay minutes rounded to a whole minute, T-100 seats, and delay minutes per 1,000 seats rounded to 2 decimals, sorted by carrier."
+  },
+  {
+    "id": "P04",
+    "source": [
+      "flights",
+      "traffic"
+    ],
+    "question": "The July 2024 T-100 domestic segment file identifies carriers by legal name (American Airlines Inc., Delta Air Lines Inc., United Air Lines Inc., Southwest Airlines Co.), while BTS On-Time identifies them by a two-letter reporting code. For those four carriers in July 2024, return the reporting code, scheduled flights, T-100 seats, T-100 seats per departure rounded to 2 decimals, and the on-time arrival percent on the reporting-carrier basis rounded to 2 decimals, sorted by reporting code."
+  },
+  {
+    "id": "P05",
+    "source": [
+      "flights",
+      "weather"
+    ],
+    "question": "Across the 15 weather-panel airports, in July 2024 and the 06:00-23:59 scheduled arrival blocks, which destination airport had the largest drop in arrival on-time percent in thunderstorm hours versus dry hours? Count a scheduled arrival as on time when it is neither cancelled nor diverted and ArrDel15 is zero. Return destination airport, thunderstorm scheduled arrivals, thunderstorm on-time percent, dry on-time percent, and dry minus thunderstorm points, percentages and points rounded to 2 decimals."
+  },
+  {
+    "id": "P06",
+    "source": [
+      "flights",
+      "traffic"
+    ],
+    "question": "For the 15 weather-panel airports in July 2024, compare T-100 domestic segment departures performed with the BTS scheduled departure count. Return airport, BTS scheduled departures, T-100 departures, the difference (T-100 minus BTS), and the T-100-to-BTS ratio rounded to 3 decimals, highest ratio first, ties by airport."
+  }
+]

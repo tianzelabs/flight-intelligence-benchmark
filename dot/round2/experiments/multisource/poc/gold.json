@@ -1,0 +1,240 @@
+{
+  "period": "2024-07",
+  "answers": {
+    "P01": [
+      {
+        "airport": "ATL",
+        "precipitation_hour_percent": 15.1,
+        "t100_departures": 28869,
+        "exposed_departures": 4369
+      },
+      {
+        "airport": "CLT",
+        "precipitation_hour_percent": 15.5,
+        "t100_departures": 22069,
+        "exposed_departures": 3430
+      },
+      {
+        "airport": "ORD",
+        "precipitation_hour_percent": 10.7,
+        "t100_departures": 28762,
+        "exposed_departures": 3075
+      },
+      {
+        "airport": "DFW",
+        "precipitation_hour_percent": 8.0,
+        "t100_departures": 29639,
+        "exposed_departures": 2366
+      },
+      {
+        "airport": "DEN",
+        "precipitation_hour_percent": 6.4,
+        "t100_departures": 29005,
+        "exposed_departures": 1845
+      }
+    ],
+    "P02": [
+      {
+        "basis": "DRY",
+        "scheduled_departures": 26345,
+        "on_time_departures": 16440,
+        "on_time_percent": 62.4
+      },
+      {
+        "basis": "THUNDERSTORM",
+        "scheduled_departures": 3436,
+        "on_time_departures": 1453,
+        "on_time_percent": 42.29
+      }
+    ],
+    "P03": [
+      {
+        "carrier": "AA",
+        "scheduled_flights": 88291,
+        "arrival_delay_minutes": 2724206,
+        "t100_seats": 14634588,
+        "minutes_per_1000_seats": 186.15
+      },
+      {
+        "carrier": "DL",
+        "scheduled_flights": 92296,
+        "arrival_delay_minutes": 1941657,
+        "t100_seats": 14314077,
+        "minutes_per_1000_seats": 135.65
+      },
+      {
+        "carrier": "UA",
+        "scheduled_flights": 65463,
+        "arrival_delay_minutes": 1102166,
+        "t100_seats": 10732164,
+        "minutes_per_1000_seats": 102.7
+      },
+      {
+        "carrier": "WN",
+        "scheduled_flights": 127642,
+        "arrival_delay_minutes": 1536360,
+        "t100_seats": 20305996,
+        "minutes_per_1000_seats": 75.66
+      }
+    ],
+    "P04": [
+      {
+        "carrier_code": "AA",
+        "scheduled_flights": 88291,
+        "t100_seats": 14634588,
+        "seats_per_departure": 169.13,
+        "on_time_percent": 60.23
+      },
+      {
+        "carrier_code": "DL",
+        "scheduled_flights": 92296,
+        "t100_seats": 14314077,
+        "seats_per_departure": 164.67,
+        "on_time_percent": 65.23
+      },
+      {
+        "carrier_code": "UA",
+        "scheduled_flights": 65463,
+        "t100_seats": 10732164,
+        "seats_per_departure": 168.95,
+        "on_time_percent": 68.29
+      },
+      {
+        "carrier_code": "WN",
+        "scheduled_flights": 127642,
+        "t100_seats": 20305996,
+        "seats_per_departure": 159.41,
+        "on_time_percent": 70.56
+      }
+    ],
+    "P05": [
+      {
+        "airport": "ORD",
+        "thunderstorm_scheduled": 455,
+        "thunderstorm_rate": 17.36,
+        "dry_rate": 69.81,
+        "gap_points": 52.45
+      }
+    ],
+    "P06": [
+      {
+        "airport": "ORD",
+        "bts_scheduled_departures": 24531,
+        "t100_departures": 28762,
+        "difference": 4231,
+        "ratio": 1.172
+      },
+      {
+        "airport": "BOS",
+        "bts_scheduled_departures": 12953,
+        "t100_departures": 15113,
+        "difference": 2160,
+        "ratio": 1.167
+      },
+      {
+        "airport": "CLT",
+        "bts_scheduled_departures": 19043,
+        "t100_departures": 22069,
+        "difference": 3026,
+        "ratio": 1.159
+      },
+      {
+        "airport": "SEA",
+        "bts_scheduled_departures": 16198,
+        "t100_departures": 18729,
+        "difference": 2531,
+        "ratio": 1.156
+      },
+      {
+        "airport": "MSP",
+        "bts_scheduled_departures": 11786,
+        "t100_departures": 13358,
+        "difference": 1572,
+        "ratio": 1.133
+      },
+      {
+        "airport": "PHX",
+        "bts_scheduled_departures": 15733,
+        "t100_departures": 16695,
+        "difference": 962,
+        "ratio": 1.061
+      },
+      {
+        "airport": "LAX",
+        "bts_scheduled_departures": 17518,
+        "t100_departures": 18325,
+        "difference": 807,
+        "ratio": 1.046
+      },
+      {
+        "airport": "LAS",
+        "bts_scheduled_departures": 16285,
+        "t100_departures": 16994,
+        "difference": 709,
+        "ratio": 1.044
+      },
+      {
+        "airport": "MCO",
+        "bts_scheduled_departures": 13337,
+        "t100_departures": 13887,
+        "difference": 550,
+        "ratio": 1.041
+      },
+      {
+        "airport": "DEN",
+        "bts_scheduled_departures": 28401,
+        "t100_departures": 29005,
+        "difference": 604,
+        "ratio": 1.021
+      },
+      {
+        "airport": "DFW",
+        "bts_scheduled_departures": 29084,
+        "t100_departures": 29639,
+        "difference": 555,
+        "ratio": 1.019
+      },
+      {
+        "airport": "SFO",
+        "bts_scheduled_departures": 11828,
+        "t100_departures": 12013,
+        "difference": 185,
+        "ratio": 1.016
+      },
+      {
+        "airport": "DCA",
+        "bts_scheduled_departures": 11948,
+        "t100_departures": 11834,
+        "difference": -114,
+        "ratio": 0.99
+      },
+      {
+        "airport": "ATL",
+        "bts_scheduled_departures": 30072,
+        "t100_departures": 28869,
+        "difference": -1203,
+        "ratio": 0.96
+      },
+      {
+        "airport": "LGA",
+        "bts_scheduled_departures": 14343,
+        "t100_departures": 13631,
+        "difference": -712,
+        "ratio": 0.95
+      }
+    ]
+  },
+  "reconciliation": {
+    "flights_july_rows": 634613,
+    "weather_observations": 17212,
+    "weather_station_hours": 11156,
+    "thunderstorm_station_hours": 271,
+    "t100_rows": 38032,
+    "t100_departures": 790376.0,
+    "t100_seats": 94367355.0,
+    "Q01_scheduled": 29781,
+    "Q03_scheduled": 373692,
+    "Q03_seats": 59986825,
+    "Q05_scheduled": 455
+  }
+}

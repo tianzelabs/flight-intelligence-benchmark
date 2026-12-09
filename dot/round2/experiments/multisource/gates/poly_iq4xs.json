@@ -1,0 +1,12 @@
+{
+ "arm": "poly_iq4xs",
+ "base_url": "http://127.0.0.1:18801/v1",
+ "models": [
+  "qwen4-iq4xs-strata"
+ ],
+ "completion": "GATE",
+ "finish": "stop",
+ "elapsed": 0.35,
+ "pid": 3029322,
+ "at": "2026-12-09T00:30:20Z"
+}

@@ -1,0 +1,339 @@
+{
+  "questions": {
+    "Q01": "\nWITH f AS (\n    SELECT fo.*, a.airport_code AS origin_code, b.departure_block_hour, b.departure_is_overnight\n    FROM analytics.fct_flight_operations fo\n    JOIN analytics.dim_scheduled_departure_block b\n      ON b.scheduled_departure_block_key = fo.scheduled_departure_block_key\n    JOIN analytics.dim_airport a ON a.airport_key = fo.origin_airport_key\n    WHERE fo.date_key BETWEEN 20240701 AND 20240731),\norigin_wx AS (\n    SELECT f.*, w.is_thunderstorm\n    FROM f JOIN analytics.bridge_airport_weather br ON br.airport_key = f.origin_airport_key\n    JOIN analytics.fct_hourly_weather w ON w.station_key = br.station_key\n      AND w.local_date_key = f.date_key AND w.local_hour = f.departure_block_hour)\n\n    SELECT CASE WHEN is_thunderstorm THEN 'THUNDERSTORM' ELSE 'DRY' END AS basis,\n           sum(scheduled_flights) AS scheduled_departures,\n           sum(dep_on_time) AS on_time_departures,\n           round(100.0 * sum(dep_on_time) / sum(scheduled_flights), 2) AS on_time_percent\n    FROM origin_wx WHERE origin_code = 'ATL' AND departure_block_hour BETWEEN 6 AND 23\n    GROUP BY 1 ORDER BY 1",
+    "Q02": "\nWITH f AS (\n    SELECT fo.*, a.airport_code AS origin_code, b.departure_block_hour, b.departure_is_overnight\n    FROM analytics.fct_flight_operations fo\n    JOIN analytics.dim_scheduled_departure_block b\n      ON b.scheduled_departure_block_key = fo.scheduled_departure_block_key\n    JOIN analytics.dim_airport a ON a.airport_key = fo.origin_airport_key\n    WHERE fo.date_key BETWEEN 20240701 AND 20240731),\norigin_wx AS (\n    SELECT f.*, w.is_thunderstorm\n    FROM f JOIN analytics.bridge_airport_weather br ON br.airport_key = f.origin_airport_key\n    JOIN analytics.fct_hourly_weather w ON w.station_key = br.station_key\n      AND w.local_date_key = f.date_key AND w.local_hour = f.departure_block_hour)\n\n    , rates AS (\n        SELECT origin_code AS airport,\n               sum(CASE WHEN is_thunderstorm THEN scheduled_flights ELSE 0 END) AS ts_scheduled,\n               round(100.0 * sum(CASE WHEN is_thunderstorm THEN dep_on_time ELSE 0 END)\n                     / nullif(sum(CASE WHEN is_thunderstorm THEN scheduled_flights ELSE 0 END), 0), 2)\n                   AS thunderstorm_rate,\n               round(100.0 * sum(CASE WHEN NOT is_thunderstorm THEN dep_on_time ELSE 0 END)\n                     / nullif(sum(CASE WHEN NOT is_thunderstorm THEN scheduled_flights ELSE 0 END), 0), 2)\n                   AS dry_rate\n        FROM origin_wx\n        WHERE origin_code IN ('ATL','DFW','DEN','ORD','CLT','LAX','LAS','SEA','PHX','LGA','MCO','BOS','DCA','SFO','MSP') AND departure_block_hour BETWEEN 6 AND 23\n            GROUP BY 1)\n    SELECT airport, ts_scheduled AS thunderstorm_scheduled, thunderstorm_rate, dry_rate,\n           round(dry_rate - thunderstorm_rate, 2) AS gap_points\n    FROM rates WHERE ts_scheduled > 0 ORDER BY gap_points DESC, airport LIMIT 1",
+    "Q03": "\n    WITH f AS (SELECT c.carrier_code AS carrier, sum(fo.scheduled_flights) AS scheduled_flights,\n                      sum(coalesce(fo.arr_delay_minutes, 0)) AS arrival_delay_minutes\n               FROM analytics.fct_flight_operations fo\n               JOIN analytics.dim_carrier c ON c.carrier_key = fo.carrier_key\n               WHERE fo.date_key BETWEEN 20240701 AND 20240731\n               GROUP BY 1),\n    t AS (SELECT c.carrier_code AS carrier, sum(s.seats) AS seats\n          FROM analytics.fct_segment_traffic s\n          JOIN analytics.dim_carrier c ON c.carrier_key = s.carrier_key GROUP BY 1)\n    SELECT f.carrier, f.scheduled_flights,\n           CAST(round(f.arrival_delay_minutes, 0) AS BIGINT) AS arrival_delay_minutes,\n           CAST(round(t.seats, 0) AS BIGINT) AS t100_seats,\n           round(f.arrival_delay_minutes / (t.seats / 1000.0), 2) AS minutes_per_1000_seats\n    FROM f JOIN t USING (carrier) WHERE f.carrier IN ('AA','DL','UA','WN') ORDER BY f.carrier",
+    "Q04": "\n    WITH wx AS (SELECT a.airport_code AS airport, count(*) AS hours,\n                       sum(CASE WHEN w.is_precipitation THEN 1 ELSE 0 END) AS precipitation_hours\n                FROM analytics.fct_hourly_weather w\n                JOIN analytics.bridge_airport_weather br ON br.station_key = w.station_key\n                JOIN analytics.dim_airport a ON a.airport_key = br.airport_key\n                WHERE w.local_date_key BETWEEN 20240701 AND 20240731\n                GROUP BY 1),\n    t AS (SELECT a.airport_code AS airport, sum(s.departures_performed) AS departures\n          FROM analytics.fct_segment_traffic s\n          JOIN analytics.dim_airport a ON a.airport_key = s.origin_airport_key GROUP BY 1)\n    SELECT wx.airport,\n           round(100.0 * wx.precipitation_hours / wx.hours, 1) AS precipitation_hour_percent,\n           CAST(round(t.departures, 0) AS BIGINT) AS t100_departures,\n           CAST(round(wx.precipitation_hours * 1.0 / wx.hours * t.departures, 0) AS BIGINT)\n               AS exposed_departures\n    FROM wx JOIN t USING (airport)\n    ORDER BY exposed_departures DESC, airport LIMIT 5",
+    "Q05": "\nWITH f AS (\n    SELECT fo.*, a.airport_code AS dest_code, b.departure_block_hour, ab.arrival_block_hour,\n           ab.arrival_is_overnight\n    FROM analytics.fct_flight_operations fo\n    JOIN analytics.dim_scheduled_departure_block b\n      ON b.scheduled_departure_block_key = fo.scheduled_departure_block_key\n    JOIN analytics.dim_scheduled_arrival_block ab\n      ON ab.scheduled_arrival_block_key = fo.scheduled_arrival_block_key\n    JOIN analytics.dim_airport a ON a.airport_key = fo.destination_airport_key\n    WHERE fo.date_key BETWEEN 20240701 AND 20240731),\ndest_wx AS (\n    SELECT f.*, w.is_thunderstorm\n    FROM f JOIN analytics.bridge_airport_weather br ON br.airport_key = f.destination_airport_key\n    JOIN analytics.fct_hourly_weather w ON w.station_key = br.station_key\n      AND w.local_date_key = f.date_key AND w.local_hour = f.arrival_block_hour)\n\n    , rates AS (\n        SELECT dest_code AS airport,\n               sum(CASE WHEN is_thunderstorm THEN scheduled_flights ELSE 0 END) AS ts_scheduled,\n               round(100.0 * sum(CASE WHEN is_thunderstorm THEN arr_on_time ELSE 0 END)\n                     / nullif(sum(CASE WHEN is_thunderstorm THEN scheduled_flights ELSE 0 END), 0), 2)\n                   AS thunderstorm_rate,\n               round(100.0 * sum(CASE WHEN NOT is_thunderstorm THEN arr_on_time ELSE 0 END)\n                     / nullif(sum(CASE WHEN NOT is_thunderstorm THEN scheduled_flights ELSE 0 END), 0), 2)\n                   AS dry_rate\n        FROM dest_wx\n        WHERE dest_code IN ('ATL','DFW','DEN','ORD','CLT','LAX','LAS','SEA','PHX','LGA','MCO','BOS','DCA','SFO','MSP') AND arrival_block_hour BETWEEN 6 AND 23\n        GROUP BY 1)\n    SELECT airport, ts_scheduled AS thunderstorm_scheduled, thunderstorm_rate, dry_rate,\n           round(dry_rate - thunderstorm_rate, 2) AS gap_points\n    FROM rates WHERE ts_scheduled > 0 ORDER BY gap_points DESC, airport LIMIT 1",
+    "Q06": "\n    WITH b AS (SELECT a.airport_code AS airport, sum(fo.scheduled_flights) AS scheduled\n               FROM analytics.fct_flight_operations fo\n               JOIN analytics.dim_airport a ON a.airport_key = fo.origin_airport_key\n               WHERE fo.date_key BETWEEN 20240701 AND 20240731 GROUP BY 1),\n    t AS (SELECT a.airport_code AS airport, sum(s.departures_performed) AS departures\n          FROM analytics.fct_segment_traffic s\n          JOIN analytics.dim_airport a ON a.airport_key = s.origin_airport_key GROUP BY 1)\n    SELECT b.airport, b.scheduled AS bts_scheduled_departures,\n           CAST(round(t.departures, 0) AS BIGINT) AS t100_departures,\n           CAST(round(t.departures, 0) AS BIGINT) - b.scheduled AS difference,\n           round(t.departures / b.scheduled, 3) AS ratio\n    FROM b JOIN t USING (airport)\n    WHERE b.airport IN ('ATL','DFW','DEN','ORD','CLT','LAX','LAS','SEA','PHX','LGA','MCO','BOS','DCA','SFO','MSP') ORDER BY ratio DESC, airport",
+    "Q07": "\n    WITH top AS (SELECT c.carrier_code AS carrier, sum(s.seats) AS seats,\n                        sum(s.departures_performed) AS departures\n                 FROM analytics.fct_segment_traffic s\n                 JOIN analytics.dim_carrier c ON c.carrier_key = s.carrier_key\n                 GROUP BY 1 ORDER BY seats DESC, carrier LIMIT 5),\n    f AS (SELECT c.carrier_code AS carrier, sum(fo.scheduled_flights) AS scheduled,\n                 sum(fo.arr_on_time) AS on_time\n          FROM analytics.fct_flight_operations fo\n          JOIN analytics.dim_carrier c ON c.carrier_key = fo.carrier_key\n          WHERE fo.date_key BETWEEN 20240701 AND 20240731 GROUP BY 1)\n    SELECT top.carrier, CAST(round(top.seats, 0) AS BIGINT) AS t100_seats,\n           CAST(round(top.departures, 0) AS BIGINT) AS t100_departures,\n           round(top.seats / top.departures, 2) AS seats_per_departure,\n           round(100.0 * f.on_time / f.scheduled, 2) AS on_time_percent\n    FROM top JOIN f USING (carrier)\n    ORDER BY seats_per_departure DESC, top.carrier LIMIT 1",
+    "Q08": "\n    WITH f AS (SELECT sum(fo.weather_delay_minutes) AS minutes\n               FROM analytics.fct_flight_operations fo\n               JOIN analytics.dim_airport a ON a.airport_key = fo.origin_airport_key\n               WHERE a.airport_code = 'DEN' AND fo.date_key BETWEEN 20240701 AND 20240731),\n    t AS (SELECT sum(s.departures_performed) AS departures\n          FROM analytics.fct_segment_traffic s\n          JOIN analytics.dim_airport a ON a.airport_key = s.origin_airport_key\n          WHERE a.airport_code = 'DEN')\n    SELECT 'DEN' AS airport, CAST(round(f.minutes, 0) AS BIGINT) AS weather_delay_minutes,\n           CAST(round(t.departures, 0) AS BIGINT) AS t100_departures,\n           round(f.minutes / (t.departures / 1000.0), 2) AS minutes_per_1000_departures\n    FROM f CROSS JOIN t",
+    "Q09": "\nWITH f AS (\n    SELECT fo.*, a.airport_code AS dest_code, b.departure_block_hour, ab.arrival_block_hour,\n           ab.arrival_is_overnight\n    FROM analytics.fct_flight_operations fo\n    JOIN analytics.dim_scheduled_departure_block b\n      ON b.scheduled_departure_block_key = fo.scheduled_departure_block_key\n    JOIN analytics.dim_scheduled_arrival_block ab\n      ON ab.scheduled_arrival_block_key = fo.scheduled_arrival_block_key\n    JOIN analytics.dim_airport a ON a.airport_key = fo.destination_airport_key\n    WHERE fo.date_key BETWEEN 20240701 AND 20240731),\ndest_wx AS (\n    SELECT f.*, w.is_thunderstorm\n    FROM f JOIN analytics.bridge_airport_weather br ON br.airport_key = f.destination_airport_key\n    JOIN analytics.fct_hourly_weather w ON w.station_key = br.station_key\n      AND w.local_date_key = f.date_key AND w.local_hour = f.arrival_block_hour)\n\n    , agg AS (\n        SELECT c.carrier_code AS carrier,\n               CASE WHEN is_thunderstorm THEN 'THUNDERSTORM' ELSE 'DRY' END AS basis,\n               sum(coalesce(arr_delay_minutes, 0)) AS delay_minutes\n        FROM dest_wx\n        JOIN analytics.dim_carrier c ON c.carrier_key = dest_wx.carrier_key\n        WHERE dest_code IN ('ATL','DFW','DEN','ORD','CLT','LAX','LAS','SEA','PHX','LGA','MCO','BOS','DCA','SFO','MSP') AND arrival_block_hour BETWEEN 6 AND 23\n          AND c.carrier_code IN ('AA','DL','UA','WN')\n        GROUP BY 1, 2),\n    t AS (SELECT c.carrier_code AS carrier, sum(s.seats) AS seats\n          FROM analytics.fct_segment_traffic s\n          JOIN analytics.dim_carrier c ON c.carrier_key = s.carrier_key GROUP BY 1)\n    SELECT agg.carrier, agg.basis,\n           CAST(round(agg.delay_minutes, 0) AS BIGINT) AS arrival_delay_minutes,\n           CAST(round(t.seats, 0) AS BIGINT) AS t100_seats,\n           round(agg.delay_minutes / (t.seats / 1000.0), 2) AS minutes_per_1000_monthly_seats\n    FROM agg JOIN t USING (carrier) ORDER BY agg.carrier, agg.basis"
+  },
+  "star_results": {
+    "Q01": [
+      {
+        "basis": "DRY",
+        "scheduled_departures": 26345,
+        "on_time_departures": 16440,
+        "on_time_percent": 62.4
+      },
+      {
+        "basis": "THUNDERSTORM",
+        "scheduled_departures": 3436,
+        "on_time_departures": 1453,
+        "on_time_percent": 42.29
+      }
+    ],
+    "Q02": [
+      {
+        "airport": "ORD",
+        "thunderstorm_scheduled": 363,
+        "thunderstorm_rate": 23.69,
+        "dry_rate": 71.37,
+        "gap_points": 47.68
+      }
+    ],
+    "Q03": [
+      {
+        "carrier": "AA",
+        "scheduled_flights": 88291,
+        "arrival_delay_minutes": 2724206,
+        "t100_seats": 14634588,
+        "minutes_per_1000_seats": 186.15
+      },
+      {
+        "carrier": "DL",
+        "scheduled_flights": 92296,
+        "arrival_delay_minutes": 1941657,
+        "t100_seats": 14314077,
+        "minutes_per_1000_seats": 135.65
+      },
+      {
+        "carrier": "UA",
+        "scheduled_flights": 65463,
+        "arrival_delay_minutes": 1102166,
+        "t100_seats": 10732164,
+        "minutes_per_1000_seats": 102.7
+      },
+      {
+        "carrier": "WN",
+        "scheduled_flights": 127642,
+        "arrival_delay_minutes": 1536360,
+        "t100_seats": 20305996,
+        "minutes_per_1000_seats": 75.66
+      }
+    ],
+    "Q04": [
+      {
+        "airport": "ATL",
+        "precipitation_hour_percent": 15.1,
+        "t100_departures": 28869,
+        "exposed_departures": 4369
+      },
+      {
+        "airport": "CLT",
+        "precipitation_hour_percent": 15.5,
+        "t100_departures": 22069,
+        "exposed_departures": 3430
+      },
+      {
+        "airport": "ORD",
+        "precipitation_hour_percent": 10.7,
+        "t100_departures": 28762,
+        "exposed_departures": 3075
+      },
+      {
+        "airport": "DFW",
+        "precipitation_hour_percent": 8.0,
+        "t100_departures": 29639,
+        "exposed_departures": 2366
+      },
+      {
+        "airport": "DEN",
+        "precipitation_hour_percent": 6.4,
+        "t100_departures": 29005,
+        "exposed_departures": 1845
+      }
+    ],
+    "Q05": [
+      {
+        "airport": "ORD",
+        "thunderstorm_scheduled": 455,
+        "thunderstorm_rate": 17.36,
+        "dry_rate": 69.81,
+        "gap_points": 52.45
+      }
+    ],
+    "Q06": [
+      {
+        "airport": "ORD",
+        "bts_scheduled_departures": 24531,
+        "t100_departures": 28762,
+        "difference": 4231,
+        "ratio": 1.172
+      },
+      {
+        "airport": "BOS",
+        "bts_scheduled_departures": 12953,
+        "t100_departures": 15113,
+        "difference": 2160,
+        "ratio": 1.167
+      },
+      {
+        "airport": "CLT",
+        "bts_scheduled_departures": 19043,
+        "t100_departures": 22069,
+        "difference": 3026,
+        "ratio": 1.159
+      },
+      {
+        "airport": "SEA",
+        "bts_scheduled_departures": 16198,
+        "t100_departures": 18729,
+        "difference": 2531,
+        "ratio": 1.156
+      },
+      {
+        "airport": "MSP",
+        "bts_scheduled_departures": 11786,
+        "t100_departures": 13358,
+        "difference": 1572,
+        "ratio": 1.133
+      },
+      {
+        "airport": "PHX",
+        "bts_scheduled_departures": 15733,
+        "t100_departures": 16695,
+        "difference": 962,
+        "ratio": 1.061
+      },
+      {
+        "airport": "LAX",
+        "bts_scheduled_departures": 17518,
+        "t100_departures": 18325,
+        "difference": 807,
+        "ratio": 1.046
+      },
+      {
+        "airport": "LAS",
+        "bts_scheduled_departures": 16285,
+        "t100_departures": 16994,
+        "difference": 709,
+        "ratio": 1.044
+      },
+      {
+        "airport": "MCO",
+        "bts_scheduled_departures": 13337,
+        "t100_departures": 13887,
+        "difference": 550,
+        "ratio": 1.041
+      },
+      {
+        "airport": "DEN",
+        "bts_scheduled_departures": 28401,
+        "t100_departures": 29005,
+        "difference": 604,
+        "ratio": 1.021
+      },
+      {
+        "airport": "DFW",
+        "bts_scheduled_departures": 29084,
+        "t100_departures": 29639,
+        "difference": 555,
+        "ratio": 1.019
+      },
+      {
+        "airport": "SFO",
+        "bts_scheduled_departures": 11828,
+        "t100_departures": 12013,
+        "difference": 185,
+        "ratio": 1.016
+      },
+      {
+        "airport": "DCA",
+        "bts_scheduled_departures": 11948,
+        "t100_departures": 11834,
+        "difference": -114,
+        "ratio": 0.99
+      },
+      {
+        "airport": "ATL",
+        "bts_scheduled_departures": 30072,
+        "t100_departures": 28869,
+        "difference": -1203,
+        "ratio": 0.96
+      },
+      {
+        "airport": "LGA",
+        "bts_scheduled_departures": 14343,
+        "t100_departures": 13631,
+        "difference": -712,
+        "ratio": 0.95
+      }
+    ],
+    "Q07": [
+      {
+        "carrier": "NK",
+        "t100_seats": 4504846,
+        "t100_departures": 23562,
+        "seats_per_departure": 191.19,
+        "on_time_percent": 61.07
+      }
+    ],
+    "Q08": [
+      {
+        "airport": "DEN",
+        "weather_delay_minutes": 11368,
+        "t100_departures": 29005,
+        "minutes_per_1000_departures": 391.93
+      }
+    ],
+    "Q09": [
+      {
+        "carrier": "AA",
+        "basis": "DRY",
+        "arrival_delay_minutes": 1276793,
+        "t100_seats": 14634588,
+        "minutes_per_1000_monthly_seats": 87.24
+      },
+      {
+        "carrier": "AA",
+        "basis": "THUNDERSTORM",
+        "arrival_delay_minutes": 104387,
+        "t100_seats": 14634588,
+        "minutes_per_1000_monthly_seats": 7.13
+      },
+      {
+        "carrier": "DL",
+        "basis": "DRY",
+        "arrival_delay_minutes": 876830,
+        "t100_seats": 14314077,
+        "minutes_per_1000_monthly_seats": 61.26
+      },
+      {
+        "carrier": "DL",
+        "basis": "THUNDERSTORM",
+        "arrival_delay_minutes": 120226,
+        "t100_seats": 14314077,
+        "minutes_per_1000_monthly_seats": 8.4
+      },
+      {
+        "carrier": "UA",
+        "basis": "DRY",
+        "arrival_delay_minutes": 409945,
+        "t100_seats": 10732164,
+        "minutes_per_1000_monthly_seats": 38.2
+      },
+      {
+        "carrier": "UA",
+        "basis": "THUNDERSTORM",
+        "arrival_delay_minutes": 31045,
+        "t100_seats": 10732164,
+        "minutes_per_1000_monthly_seats": 2.89
+      },
+      {
+        "carrier": "WN",
+        "basis": "DRY",
+        "arrival_delay_minutes": 343970,
+        "t100_seats": 20305996,
+        "minutes_per_1000_monthly_seats": 16.94
+      },
+      {
+        "carrier": "WN",
+        "basis": "THUNDERSTORM",
+        "arrival_delay_minutes": 47593,
+        "t100_seats": 20305996,
+        "minutes_per_1000_monthly_seats": 2.34
+      }
+    ]
+  },
+  "comparison": {
+    "Q01": {
+      "rows": 2,
+      "matches_gold": true,
+      "differences": []
+    },
+    "Q02": {
+      "rows": 1,
+      "matches_gold": true,
+      "differences": []
+    },
+    "Q03": {
+      "rows": 4,
+      "matches_gold": true,
+      "differences": []
+    },
+    "Q04": {
+      "rows": 5,
+      "matches_gold": true,
+      "differences": []
+    },
+    "Q05": {
+      "rows": 1,
+      "matches_gold": true,
+      "differences": []
+    },
+    "Q06": {
+      "rows": 15,
+      "matches_gold": true,
+      "differences": []
+    },
+    "Q07": {
+      "rows": 1,
+      "matches_gold": true,
+      "differences": []
+    },
+    "Q08": {
+      "rows": 1,
+      "matches_gold": true,
+      "differences": []
+    },
+    "Q09": {
+      "rows": 8,
+      "matches_gold": true,
+      "differences": []
+    }
+  },
+  "all_match": true
+}

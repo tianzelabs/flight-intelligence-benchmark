@@ -1,0 +1,35 @@
+{
+  "qwen4_balanced": {
+    "base_url": "http://127.0.0.1:18802/v1",
+    "model": "qwen4-balanced-strata",
+    "parameters": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 16384,
+      "reasoning_effort": "high"
+    },
+    "api_key_env": "DOT_QWEN4_API_KEY"
+  },
+  "poly_iq4xs": {
+    "base_url": "http://127.0.0.1:18801/v1",
+    "model": "qwen4-iq4xs-strata",
+    "parameters": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 16384,
+      "reasoning_effort": "high"
+    },
+    "api_key_env": "DOT_UNSLOTH_API_KEY"
+  },
+  "llama_iq4xs": {
+    "base_url": "http://127.0.0.1:18715/v1",
+    "model": "qwen4-35b-a3b-unsloth-ud-iq4-xs",
+    "parameters": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 16384,
+      "reasoning_effort": "high"
+    },
+    "api_key_env": "DOT_UNSLOTH_API_KEY"
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "flight_facts": {
+    "fct_flight_operations": {
+      "star_v5": [
+        13926960,
+        13926960,
+        10871985,
+        10915184,
+        2836665,
+        184258,
+        34051,
+        94130409,
+        171654071,
+        11609090385
+      ],
+      "v4.1": [
+        13926960,
+        13926960,
+        10871985,
+        10915184,
+        2836665,
+        184258,
+        34051,
+        94130409,
+        171654071,
+        11609090385
+      ],
+      "equal": true
+    },
+    "fct_marketing_operations": {
+      "star_v5": [
+        14825707,
+        14825707,
+        11596654,
+        11658171,
+        2995619,
+        196805,
+        36628,
+        99502032,
+        180880377
+      ],
+      "v4.1": [
+        14825707,
+        14825707,
+        11596654,
+        11658171,
+        2995619,
+        196805,
+        36628,
+        99502032,
+        180880377
+      ],
+      "equal": true
+    },
+    "fct_delay_equivalents": {
+      "star_v5": [
+        4594247,
+        2836661.0,
+        199492836
+      ],
+      "v4.1": [
+        4594247,
+        2836661.0,
+        199492836
+      ],
+      "equal": true
+    },
+    "fct_marketing_delay_equivalents": {
+      "star_v5": [
+        4849561,
+        2995614.0,
+        212606532
+      ],
+      "v4.1": [
+        4849561,
+        2995614.0,
+        212606532
+      ],
+      "equal": true
+    },
+    "fct_tarmac_incident": {
+      "star_v5": [
+        687,
+        142174
+      ],
+      "v4.1": [
+        687,
+        142174
+      ],
+      "equal": true
+    }
+  },
+  "weather": {
+    "source_observations": 17212,
+    "source_station_hours": 11156,
+    "source_thunderstorm_hours": 271,
+    "fact_rows": 11156,
+    "fact_observations": 17212,
+    "fact_station_hours": 11156,
+    "fact_thunderstorm_hours": 271,
+    "fact_temp_sum": 294319.3,
+    "fact_precip_sum": 2556.1,
+    "stations": 15,
+    "reconciled": true
+  },
+  "segments": {
+    "source": [
+      38032,
+      790376.0,
+      94367355.0,
+      79510743.0,
+      28331667.0,
+      83457362.0
+    ],
+    "fact": [
+      38032,
+      790376.0,
+      94367355.0,
+      79510743.0,
+      28331667.0,
+      83457362.0
+    ],
+    "reconciled": true
+  },
+  "dimensions": {
+    "airport_origin": 0,
+    "airport_destination": 0,
+    "carrier": 0,
+    "segment_carrier": 0,
+    "segment_origin": 0,
+    "segment_destination": 0,
+    "weather_station": 0,
+    "weather_bridge": 0,
+    "weather_local_date": 0,
+    "segment_month": 0,
+    "all_resolved": true
+  },
+  "passed": true
+}

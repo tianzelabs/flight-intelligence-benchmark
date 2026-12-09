@@ -1,0 +1,152 @@
+{
+  "batch": "ms_poly_iq4xs__raw_semantic_v5",
+  "profile": "poly_iq4xs",
+  "product": "raw_semantic_v5",
+  "summary": {
+    "items": 9,
+    "passes": 1,
+    "accuracy": 0.1111,
+    "total_tokens": 601669,
+    "tokens_per_correct": 601669.0,
+    "mean_steps": 4.0,
+    "median_seconds": 141.432,
+    "p95_seconds": 339.731,
+    "seconds_per_correct": 1022.9,
+    "per_item": [
+      {
+        "question": "Q01",
+        "pass": false,
+        "status": "ok",
+        "steps": 5,
+        "tokens": 96659,
+        "seconds": 145.481,
+        "failures": [
+          "row 0 col 1: 26585 != 26345",
+          "row 0 col 2: 16492 != 16440",
+          "row 0 col 3: 62.03 != 62.4",
+          "row 1 col 1: 3373 != 3436",
+          "row 1 col 2: 1516 != 1453",
+          "row 1 col 3: 44.95 != 42.29"
+        ]
+      },
+      {
+        "question": "Q02",
+        "pass": false,
+        "status": "ok",
+        "steps": 7,
+        "tokens": 148420,
+        "seconds": 339.731,
+        "failures": [
+          "row 0 col 1: 456 != 363",
+          "row 0 col 2: 20.61 != 23.69",
+          "row 0 col 3: 67.44 != 71.37",
+          "row 0 col 4: 46.83 != 47.68"
+        ]
+      },
+      {
+        "question": "Q03",
+        "pass": false,
+        "status": "ok",
+        "steps": 4,
+        "tokens": 36137,
+        "seconds": 25.152,
+        "failures": [
+          "row 0 col 1: 246508472 != 88291",
+          "row 0 col 2: 7605983152 != 2724206",
+          "row 0 col 3: 1292102409108 != 14634588",
+          "row 0 col 4: 5.89 != 186.15",
+          "row 1 col 1: 272365496 != 92296",
+          "row 1 col 2: 5729829807 != 1941657",
+          "row 1 col 3: 1321132050792 != 14314077",
+          "row 1 col 4: 4.34 != 135.65",
+          "row 2 col 1: 252294402 != 65463",
+          "row 2 col 2: 4247747764 != 1102166",
+          "row 2 col 3: 702559651932 != 10732164",
+          "row 2 col 4: 6.05 != 102.7"
+        ]
+      },
+      {
+        "question": "Q04",
+        "pass": false,
+        "status": "ok",
+        "steps": 3,
+        "tokens": 83949,
+        "seconds": 163.017,
+        "failures": [
+          "row 0 col 3: 4359 != 4369",
+          "row 1 col 1: 15.7 != 15.5",
+          "row 1 col 3: 3465 != 3430",
+          "row 2 col 1: 10.6 != 10.7",
+          "row 2 col 3: 3049 != 3075",
+          "row 3 col 1: 7.9 != 8.0",
+          "row 3 col 3: 2341 != 2366",
+          "row 4 col 1: 6.5 != 6.4",
+          "row 4 col 3: 1885 != 1845"
+        ]
+      },
+      {
+        "question": "Q05",
+        "pass": false,
+        "status": "ok",
+        "steps": 4,
+        "tokens": 69906,
+        "seconds": 141.432,
+        "failures": [
+          "row 0 col 3: 70.08 != 69.81",
+          "row 0 col 4: 52.71 != 52.45"
+        ]
+      },
+      {
+        "question": "Q06",
+        "pass": true,
+        "status": "ok",
+        "steps": 2,
+        "tokens": 22060,
+        "seconds": 12.436,
+        "failures": []
+      },
+      {
+        "question": "Q07",
+        "pass": false,
+        "status": "rejected",
+        "steps": 4,
+        "tokens": 31951,
+        "seconds": 8.111,
+        "failures": [
+          "shape 0x[] != 1x5"
+        ]
+      },
+      {
+        "question": "Q08",
+        "pass": false,
+        "status": "rejected",
+        "steps": 1,
+        "tokens": 14908,
+        "seconds": 5.916,
+        "failures": [
+          "shape 0x[] != 1x4"
+        ]
+      },
+      {
+        "question": "Q09",
+        "pass": false,
+        "status": "ok",
+        "steps": 6,
+        "tokens": 97679,
+        "seconds": 181.602,
+        "failures": [
+          "row 0 col 2: 2476756 != 1276793",
+          "row 0 col 4: 169.24 != 87.24",
+          "row 1 col 2: 130444 != 104387",
+          "row 1 col 4: 8.91 != 7.13",
+          "row 2 col 2: 1727289 != 876830",
+          "row 2 col 4: 120.67 != 61.26",
+          "row 3 col 2: 140018 != 120226",
+          "row 3 col 4: 9.78 != 8.4",
+          "row 4 col 2: 1040889 != 409945",
+          "row 4 col 4: 96.99 != 38.2"
+        ]
+      }
+    ]
+  }
+}
